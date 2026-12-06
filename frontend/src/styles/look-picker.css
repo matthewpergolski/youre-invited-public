@@ -1,0 +1,478 @@
+/* ---- The look picker (LookPicker.tsx), in the Practice bar and in the Event panel. It wears the colours of the place
+   it is in: the card's, the panel's, and the ink's. Its button, its short list of the common looks, and every look in
+   a dialog of mascot cards. ---- */
+/* A name breaks only between its words, also inside the card, whose words may break anywhere. A word breaks only when
+   it is wider than its box, as it is at a large text size. */
+.look-picker {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.look-picker :focus-visible,
+.look-dialog :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.look-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  height: 44px;
+  padding: 0 12px 0 5px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .look-open:hover {
+    border-color: var(--line);
+  }
+}
+
+.look-open-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The place's word for a look, quiet, over the look's name (the Practice bar's fields). */
+.look-open-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.look-open-label {
+  color: var(--quiet-text);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.look-caret {
+  display: grid;
+  flex: none;
+  margin-left: auto;
+  color: var(--soft-text);
+}
+
+.look-caret svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* A look's mascot on its own ground, or its emoji until the mascots come. */
+.look-chip {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  border-radius: 9px;
+  background: var(--panel);
+}
+
+.look-chip svg {
+  width: 30px;
+  height: 30px;
+}
+
+.look-all .look-chip svg {
+  width: 18px;
+  height: 18px;
+}
+
+.look-emoji {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.look-menu {
+  position: absolute;
+  z-index: 45;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(20rem, calc(100vw - 16px));
+  /* The wide Practice bar stays at the top as the page scrolls, and its list starts 56 px down: on a short window the list
+     scrolls in itself, and ends 12 px above the screen's foot. The narrow bar has its own rule. In the Event panel the page
+     scrolls to it. */
+  max-height: calc(100dvh - 68px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--serif);
+  text-align: left;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+.look-menu hr {
+  margin: 6px 4px;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.look-menu-words {
+  padding: 6px 10px 4px;
+  color: var(--soft-text);
+  font-size: 0.85rem;
+}
+
+.look-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px 6px 6px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.look-row:hover,
+.look-row:focus-visible {
+  background: var(--panel);
+}
+
+.look-menu .look-row:focus-visible {
+  outline-offset: -3px;
+}
+
+.look-check {
+  display: grid;
+  margin-left: auto;
+}
+
+.look-check svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Every look: over the page on a computer, the whole screen on a phone. */
+.look-dialog {
+  width: min(900px, calc(100vw - 32px));
+  max-width: none;
+  height: calc(100dvh - 80px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  font: 1rem / 1.3 var(--serif);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.look-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.look-dialog::backdrop {
+  background: rgba(8, 10, 14, 0.6);
+}
+
+.look-dialog-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.look-dialog h2 {
+  flex: 1;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+
+.look-find {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 260px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  /* The card: soft words are 4.5 to 1 on it in every look (themes.test.tsx), and the example is in soft words. */
+  background: var(--card);
+  color: var(--soft-text);
+}
+
+.look-find:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.look-find svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* 16px: a phone does not zoom in on it. The box's ring shows the focus, so the box itself has none. */
+.look-dialog .look-find input:focus-visible {
+  outline: none;
+}
+
+.look-find input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 1rem var(--serif);
+  outline: none;
+}
+
+.look-find input::placeholder {
+  color: var(--soft-text);
+  opacity: 1;
+}
+
+.look-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+  color: inherit;
+  cursor: pointer;
+}
+
+.look-close svg {
+  width: 20px;
+  height: 20px;
+}
+
+.look-dialog-body {
+  flex: 1;
+  overflow: auto;
+  padding: 4px 20px 24px;
+}
+
+.look-dialog h3 {
+  margin: 18px 0 10px;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.look-count {
+  color: var(--soft-text);
+  font-weight: 400;
+}
+
+/* A card is as wide as its words need: with large text, fewer cards to a row. */
+.look-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.look-grid > li {
+  display: flex;
+}
+
+.look-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 5px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.look-card[aria-current="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.look-card-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--line-soft);
+}
+
+.look-card-art svg {
+  width: 62%;
+  height: 62%;
+}
+
+.look-card-art .look-emoji {
+  font-size: 2.4rem;
+}
+
+.look-card-name {
+  padding: 8px 4px 3px;
+  font-size: 0.98rem;
+  line-height: 1.2;
+}
+
+/* The mascot's words, whole, in the picture's top corner: inside the picture, so never over the card's name. Smaller on
+   a phone, where the picture is small, so that they leave most of the mascot in sight. */
+.look-says {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  max-width: calc(100% - 12px);
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: #fffaf3;
+  color: #2a160c;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+  opacity: 0;
+}
+
+@media (max-width: 720px) {
+  .look-says {
+    font-size: 0.62rem;
+  }
+}
+
+.look-card:focus-visible .look-says {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .look-card:hover {
+    border-color: var(--line);
+  }
+
+  .look-card:hover .look-says {
+    opacity: 1;
+  }
+}
+
+.look-showing {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #fbfbfc;
+  color: #20262e;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.look-none {
+  padding: 24px 0;
+  color: var(--soft-text);
+}
+
+.look-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .look-dialog {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .look-dialog-head {
+    padding: 10px 12px 12px 16px;
+  }
+
+  .look-find {
+    order: 3;
+    width: 100%;
+  }
+
+  .look-dialog-body {
+    container-type: inline-size;
+    padding: 4px 16px 24px;
+  }
+
+  .look-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .look-card-art {
+    aspect-ratio: 1;
+  }
+
+  .look-card-name {
+    padding: 6px 2px 2px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Three cards to a row on a phone need about 19rem: below it (the narrowest phone, or a large text size), two. Two need
+   about 12rem: below it (large text on the narrowest phone), one, as wide as the room: in Safari a plain `1fr` kept the
+   width it had before the screen narrowed. */
+@container (max-width: 19rem) {
+  .look-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container (max-width: 12rem) {
+  .look-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* In the Event panel: the width of the row, as a box of words is. */
+.event-rows .look-picker {
+  flex: 1 0 100%;
+}
+
+.event-rows .look-open {
+  width: 100%;
+  height: 2.9rem;
+  border-color: var(--line);
+  background: var(--field);
+}

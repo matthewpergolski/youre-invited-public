@@ -1,0 +1,36 @@
+[project]
+name = "invitations-backend"
+version = "0.4.0"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.1.1",
+    "django-ninja>=1.7.1",
+    # 2.14+ ships current pydantic-core wheels; older cores can build from source and fail to load.
+    "pydantic>=2.14.1",
+    "pillow>=12.3.0",
+    "psycopg[binary]>=3.3.6",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.16.10",
+]
+
+# The host. Vercel finds manage.py, installs the packages with uv, runs the build below, and then
+# collects the static files itself (STATIC_ROOT) and serves them from its CDN. The site's root is this folder.
+[tool.vercel]
+entrypoint = "config.wsgi:application"
+
+[tool.vercel.scripts]
+# The frontend is built in the same deployment, into web_build (see frontend/vite.config.ts).
+# The host's own Bun can be older than the lock file's, so the build uses the version this repo names.
+build = "cd ../frontend && npx --yes bun@$(cat .bun-version) install --frozen-lockfile && npx --yes bun@$(cat .bun-version) run build"
+
+# The linter's own rules, with this folder's packages known as its own (for the order of imports).
+[tool.ruff]
+src = ["."]
+
+[tool.ruff.lint.extend-per-file-ignores]
+# Written by Django's makemigrations. A generated file is not edited by hand.
+"*/migrations/*" = ["RUF012"]
+

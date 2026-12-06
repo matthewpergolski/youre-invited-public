@@ -1,0 +1,40 @@
+{
+  "name": "invitations-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "bun check && vite build",
+    "watch": "vite build --watch",
+    "types": "bun check",
+    "lint": "biome check src e2e",
+    "format": "biome check --write src",
+    "test": "bun test",
+    "themes": "bun src/themes/generate.ts",
+    "api": "cd ../backend && uv run python manage.py export_api ../frontend/src/api/openapi.json && cd ../frontend && openapi-typescript src/api/openapi.json -o src/api/schema.d.ts",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build --quiet",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.15",
+    "@happy-dom/global-registrator": "^20.14.5",
+    "@playwright/test": "^1.63.0",
+    "@storybook/react-vite": "^10.6.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/bun": "^1.4.2",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "openapi-typescript": "^7.13.0",
+    "storybook": "^10.6.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  }
+}

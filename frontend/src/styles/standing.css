@@ -1,0 +1,39 @@
+/* The host's Standing (Standing.tsx): under the bar, over the card's lines, the card's width and in the card's own
+   colours. Its line, the counts under it, and its one next step, the filled button, under both. */
+.standing {
+  margin: 0 0 1.1rem;
+  padding: 0.7rem min(0.9rem, 14.4px) 0.8rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+}
+
+.standing p {
+  margin: 0;
+}
+
+.standing-line,
+.standing-counts {
+  display: block;
+}
+
+.standing-line {
+  font-weight: 600;
+}
+
+/* "4 replied ·", "3 coming ·", "11 people": a part of the counts line (CountsLine, in the strip and on the admin's tile)
+   goes to the next line whole, and breaks inside only when it alone is wider than its box. */
+.counts-part {
+  display: inline-block;
+}
+
+.standing-counts {
+  margin-top: 0.2rem;
+  color: var(--quiet-text);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.standing .next {
+  min-height: 44px;
+  margin-top: 0.6rem;
+}

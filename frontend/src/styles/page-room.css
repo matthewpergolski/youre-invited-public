@@ -1,0 +1,18 @@
+@media (max-width: 420px) {
+  /* The gutters keep their width when the text is large: the room goes to the words. */
+  .page {
+    padding: 4vh min(1rem, 16px) 8vh;
+  }
+}
+
+/* On a phone, the page has most of a screen of room under the card for as long as the reply form is on it. A
+   keyboard covers more than half of the screen, and the page must be able to scroll until the box that has
+   the cursor is in the middle of what is left, also when that box is the lowest one of a long card.
+   The room does not come and go with the cursor: a page that loses it between two boxes is pulled back up,
+   and must be brought down again for the next box. */
+@media (pointer: coarse) {
+  .page:has(#reply-form) {
+    min-height: 150vh;
+    padding-bottom: 75vh;
+  }
+}

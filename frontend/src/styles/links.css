@@ -1,0 +1,304 @@
+/* Its side room stops growing at a large text size, as the panel's does, so the masked link has the line it needs. */
+.send-text {
+  padding: 0.6rem min(0.75rem, 12px);
+  border-radius: 12px;
+  background: var(--field);
+  border: 1px solid var(--line-soft);
+  font-size: 0.92rem;
+}
+
+.send-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+/* Links' ways to send the message (Share where the browser has a sheet, Email, Text, Copy): all on one line where they
+   fit; else, for four, two by two; else one on each line, the full width, as a card's main button. Every line holds as
+   many as the others. The panel's width picks the shape, in rem, so the shape holds with large text: each width is
+   what the buttons need side by side, with Copy as wide as "Copied ✓" (measured: Share and Copy 5.6rem, "Copied ✓"
+   5.8rem, Email 4.3rem, Text 3.6rem, and 0.5rem between). */
+.links-panel {
+  container: links / inline-size;
+}
+
+.send-ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container links (min-width: 12.5rem) {
+  .send-ways:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container links (min-width: 15.2rem) {
+  .send-ways:not(:has(> :nth-child(4))) {
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+
+@container links (min-width: 21rem) {
+  .send-ways:has(> :nth-child(4)) {
+    grid-template-columns: repeat(4, max-content);
+  }
+}
+
+/* "Send a reminder": its button, and its two choices under it once it is open. In Links, a small title over it and a
+   line of help beside it. */
+.reminder-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  align-items: baseline;
+  min-width: 0;
+  margin: 0.9rem 0 0.4rem;
+  padding: 0;
+  border: 0;
+}
+
+.reminder-title {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+.reminder-choices {
+  min-width: 0;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+/* In Links, the help stays beside the button, and the choices open on a line of their own under both. */
+.reminder-row .reminder {
+  display: contents;
+}
+
+.reminder-row .reminder-choices {
+  flex: 1 1 100%;
+  order: 1;
+}
+
+.links-rule {
+  margin: 1rem 0 0.8rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* A part of the links: a group with a name, and no frame of its own. The other site's part is folded: its title opens
+   it, with a small arrow that turns. */
+.link-part {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.other-site > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin: 0.2rem 0 0;
+  /* Room for the turned arrow's corners, at the end of a full line. */
+  padding-inline-end: 0.3em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.other-site > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Folded, its cards take no box at all: Safari's engine gives the words of a closed fold a place it does not paint. */
+.other-site:not([open]) > :not(summary) {
+  display: none;
+}
+
+.other-site > summary::after {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  margin-top: -0.25em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.other-site[open] > summary::after {
+  margin-top: 0.15em;
+  transform: rotate(225deg);
+}
+
+/* One link's card: its name (with a lock when it is to keep to yourself), whom it is for, the link with its codes
+   masked, one main button the card's full width, and quiet words for the rest under it. Every card's main button has
+   the same place and width, so the eye goes down one line. A word breaks anywhere where it is wider than the card, as
+   a link can be at a large text size. */
+.link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  margin: 0 0 0.7rem;
+  padding: 0.75rem min(0.85rem, 13.6px) 0.55rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.link-card > p {
+  margin: 0;
+}
+
+.link-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+
+.link-lock {
+  flex: none;
+  width: 0.85em;
+  height: 0.85em;
+}
+
+.hostpanel .link-says {
+  font-size: 0.9rem;
+  color: var(--soft-text);
+}
+
+.hostpanel .link-masked {
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--soft-text);
+}
+
+.link-main {
+  width: 100%;
+}
+
+/* A button of the panel has round ends on one line, and round corners where large text wraps its words: a pill of
+   three lines reads as a circle. */
+.links-panel :is(.copy, .open) {
+  border-radius: 1.4rem;
+}
+
+.masked-part {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* The quiet words under the main button: side by side from the card's start, and under each other where they have no
+   room, never one alone at the far end. Room between their lines, so two links do not read as one. */
+.link-quiet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+}
+
+.quiet {
+  padding: 0 0.3rem;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+/* Where replies also go, at the foot of the host link's card, under a rule. */
+.link-card .reply-to-line {
+  margin-top: 0.3rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* The whole link (or message) after a Copy the browser refused: a box to select from, as tall as its words at every
+   width and text size. A hidden copy of the words, in the same cell with the same font and room, sets the cell's
+   height, and the box fills the cell. */
+.link-by-hand {
+  display: grid;
+}
+
+.link-by-hand > textarea,
+.link-by-hand::after {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  font-size: max(1rem, 16px);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.link-by-hand::after {
+  content: attr(data-text) " ";
+  visibility: hidden;
+}
+
+.link-by-hand > textarea {
+  overflow: hidden;
+  background: var(--field);
+  color: inherit;
+  resize: none;
+}
+
+/* The link to the counts of visits: the link, then one line that says what it opens. */
+.numbers-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.6rem;
+  align-items: baseline;
+  margin: 0 0 0.7rem;
+}
+
+/* The admin's buttons for an invitation's own host link, and the question before a new one. */
+.host-link-ask {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  border: 0;
+}
+
+.host-link-ask p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+/* A question takes the focus when it opens, for a screen reader. After a tap it shows no ring; for a keyboard it shows
+   the site's own ring (:focus-visible, at the top). */
+.host-link-ask p:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.host-link-ask button {
+  min-height: 44px;
+}
+
+/* A question in a card takes the card's width, its words over its buttons, each button the full width. */
+.link-card .host-link-ask {
+  flex: 1 1 100%;
+  margin: 0.2rem 0 0;
+}
+
+.link-card .host-link-ask > * {
+  flex: 1 1 100%;
+}

@@ -1,0 +1,166 @@
+/* The Questions panel: a line for each question, with one label; with Edit, what changes it opens under it. */
+.questions {
+  list-style: none;
+  /* Room under the title and its Edit button: the first row has an edge of its own. */
+  margin: 0.6rem 0 0.4rem;
+}
+
+/* A row's words, with its mark and its arrow at the end. Where the words' longest word has no room beside them (a large
+   text size, a link), the mark and the arrow go under the words. */
+.question-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+
+.question-words {
+  flex: 1;
+  max-width: 100%;
+}
+
+button.question-line {
+  cursor: pointer;
+}
+
+.question-line[aria-expanded="true"] .question-words {
+  font-weight: bold;
+}
+
+.question-line.add {
+  color: var(--accent-text);
+}
+
+/* A question that is not asked. */
+.questions .off .question-words {
+  color: var(--faint);
+}
+
+.question-count,
+.question-choices,
+.event-also {
+  display: block;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--soft-text);
+}
+
+.questions .menu-controls {
+  margin-bottom: 0.6rem;
+}
+
+.question-note {
+  flex: 1 0 100%;
+  margin-top: 0;
+}
+
+.menu-controls select,
+.menu-controls textarea {
+  flex: 1 0 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+/* Each question is a row with a soft edge, read only too. With Edit a row is a button, with an arrow at its end. */
+.questions .question {
+  margin-bottom: 6px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+}
+
+.questions .question .question-line {
+  padding: 0.55rem 0.7rem;
+}
+
+.questions.editing .question:has(> [aria-expanded="true"]) {
+  border-color: var(--amber-deep);
+  box-shadow: 0 0 0 1px var(--amber-deep);
+}
+
+/* The arrow is drawn: two edges of a small square. It points right, and down while the row is open. */
+.question-arrow {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: 0 0.25rem 0 0.1rem;
+  border-right: 2px solid var(--accent-text);
+  border-bottom: 2px solid var(--accent-text);
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+
+.question-line[aria-expanded="true"] .question-arrow,
+button.household-row[aria-expanded="true"] .question-arrow {
+  transform: translateY(-0.15rem) rotate(45deg);
+}
+
+/* The row that adds a question is not one yet: a dashed edge, its words in the middle. */
+.questions.editing .question.adds {
+  border-style: dashed;
+  border-color: var(--accent-line);
+  background: transparent;
+}
+
+.questions.editing .add {
+  justify-content: center;
+}
+
+.questions.editing .add .question-words {
+  text-align: center;
+}
+
+/* Required, Optional, Not asked: one choice, as small pills. */
+.menu-controls .needs {
+  flex: 1 0 100%;
+  gap: 6px;
+  margin-top: 0;
+}
+
+/* The choices share the row in equal parts, so that three fit on a phone. A pill is never narrower than its words and its
+   check mark on one line, unless they do not fit the row: then it is as wide as the row, and they wrap inside it. A
+   picked "Not asked" ran 17 px past its row at 320 px with text at 200% (2026-12-03). */
+.menu-controls .needs label {
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  min-width: fit-content;
+  justify-content: center;
+  padding: 0.3rem 0.3rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* Three choices are one group too: they share the row when all three fit on it, and else each has a line of its own,
+   never two and one ("Not asked" alone, 2026-11-29). The basis is below 0, so 0, while the row is wider than 16rem +
+   18px, and far wider than the row when the row is narrower. 16rem + 18px holds Required, Optional and Not asked, one of
+   them chosen, with about a tenth more for a wider font: the pills and their padding grow with the text, the borders and
+   gaps do not. */
+.menu-controls .needs:has(> label:nth-of-type(3)) label {
+  flex-basis: calc((16rem + 18px - 100%) * 9999);
+}
+
+.menu-acts .help {
+  margin-top: 0;
+}
+
+/* The open question's controls sit inside its row: the row has the edge. */
+.questions.editing .menu-controls {
+  margin: 0;
+  border: none;
+  border-top: 1px solid var(--line-soft);
+  border-radius: 0 0 12px 12px;
+  background: transparent;
+}

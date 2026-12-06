@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Set up the email</title>
+  <style>
+    /* The same colours as the card, cream and dark. This page is for the host only. */
+    :root {
+      --card: #f6efe2;
+      --panel: #fbf5ea;
+      --ink: #2a160c;
+      --soft-text: #5c4030;
+      --accent-text: #8a4e12;
+      --line-soft: rgba(42, 22, 12, 0.16);
+      --code: rgba(42, 22, 12, 0.08);
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --card: #1e1510;
+      --panel: #271c15;
+      --ink: #f3e9d8;
+      --soft-text: #cdbfa9;
+      --accent-text: #e8b15a;
+      --line-soft: rgba(243, 233, 216, 0.16);
+      --code: rgba(243, 233, 216, 0.1);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.25rem 1rem 3rem;
+      background: var(--card);
+      color: var(--ink);
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    main { max-width: 40rem; margin: 0 auto; }
+    h1 { margin: 0 0 0.3rem; font-size: 1.7rem; }
+    h2 { margin: 2rem 0 0.4rem; font-size: 1.2rem; }
+    h3 { margin: 1.1rem 0 0.2rem; font-size: 1rem; }
+    p { margin: 0 0 0.7rem; }
+    .lead, .note { color: var(--soft-text); }
+    .note { font-size: 0.95rem; }
+    a { color: var(--accent-text); }
+    ol, ul { margin: 0 0 0.7rem; padding-left: 1.3rem; }
+    li { margin-bottom: 0.3rem; }
+    code, pre { border-radius: 6px; background: var(--code); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; }
+    code { padding: 0.1rem 0.3rem; }
+    pre { margin: 0 0 0.7rem; padding: 0.7rem 0.8rem; overflow-x: auto; }
+    pre code { padding: 0; background: none; }
+    .box { margin: 0 0 0.9rem; padding: 0.8rem 0.9rem 0.3rem; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--panel); }
+    .box h3 { margin-top: 0; }
+    table { width: 100%; margin: 0 0 0.7rem; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { padding: 0.35rem 0.5rem 0.35rem 0; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+    th { color: var(--soft-text); font-weight: normal; font-style: italic; }
+  </style>
+  <script>
+    // The look the host chose on the card, or else the device's own setting. Set before the page is drawn.
+    (function () {
+      var saved = null;
+      try {
+        saved = localStorage.getItem("look");
+      } catch (err) {
+        saved = null;
+      }
+      var dark = saved === "dark" || (saved !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+</head>
+<body>
+  <main>
+    <h1>Set up the email</h1>
+    <p class="lead">The site can email you each time a family replies. It sends through your own mail account, so it needs three things: the mail server's name, your address there, and a password made for this one use. About five minutes.</p>
+
+    <h2>1. Get an app password</h2>
+    <p>An app password is a second password that only sends mail. It is not your normal password, and you can take it away at any time. Your mail service makes it for you.</p>
+
+    <div class="box">
+      <h3>iCloud Mail</h3>
+      <ol>
+        <li>Open <a href="https://account.apple.com" target="_blank" rel="noopener">account.apple.com</a> and sign in. Your account needs two-factor authentication.</li>
+        <li>Go to <b>Sign-In and Security</b>, then <b>App-Specific Passwords</b>.</li>
+        <li>Choose <b>Generate an app-specific password</b>, give it a name such as "Invitation", and copy what it shows.</li>
+      </ol>
+      <p class="note">Apple's own steps: <a href="https://support.apple.com/102654" target="_blank" rel="noopener">app-specific passwords</a> and <a href="https://support.apple.com/102525" target="_blank" rel="noopener">iCloud Mail server settings</a>.</p>
+    </div>
+
+    <div class="box">
+      <h3>Gmail</h3>
+      <ol>
+        <li>Turn on 2-Step Verification for your Google Account, if it is not on.</li>
+        <li>Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a>.</li>
+        <li>Give the app password a name such as "Invitation", and copy the 16 letters it shows.</li>
+      </ol>
+      <p class="note">Google's own steps: <a href="https://support.google.com/mail/answer/185833" target="_blank" rel="noopener">sign in with app passwords</a>.</p>
+    </div>
+
+    <table>
+      <tr><th>Mail service</th><th>Server name</th><th>Your user name</th></tr>
+      <tr><td>iCloud Mail</td><td><code>smtp.mail.me.com</code></td><td>Your full iCloud address</td></tr>
+      <tr><td>Gmail</td><td><code>smtp.gmail.com</code></td><td>Your full Gmail address</td></tr>
+      <tr><td>Another one</td><td>Look for its "SMTP settings"</td><td>Most often your full address</td></tr>
+    </table>
+    <p class="note">These steps were checked against Apple's and Google's pages in October 2026. If a screen looks different, follow the service's own page.</p>
+
+    <h2>2. Load the settings</h2>
+    <h3>The fast way: one command</h3>
+    <p>In the project's folder, with the Vercel command-line tool signed in:</p>
+    <pre><code>uv run tools/mail_settings.py --project &lt;your Vercel project&gt;</code></pre>
+    <p>It asks for your mail service, your address, and the app password. The password does not show as you type. It signs in to the mail server first, so a wrong password stops there. Then it saves the settings and starts a new deployment. Name <code>--project</code> once for each site.</p>
+    <p>To use the settings another Vercel project already has, add <code>--from &lt;that project&gt;</code>. It asks nothing.</p>
+
+    <h3>By hand</h3>
+    <ol>
+      <li>In Vercel, open the project, then <b>Settings</b>, then <b>Environment Variables</b>.</li>
+      <li>Add these three for <b>Production</b>:
+        <ul>
+          <li><code>SMTP_HOST</code>: the server name from the table</li>
+          <li><code>SMTP_USER</code>: your address</li>
+          <li><code>SMTP_PASSWORD</code>: the app password</li>
+        </ul>
+      </li>
+      <li>Redeploy the project. A setting takes effect only in a new deployment.</li>
+    </ol>
+    <p class="note">Three more are optional: <code>SMTP_TO</code> (where the emails go; your address when blank), <code>SMTP_FROM</code> (who they come from; your address when blank), and <code>SMTP_PORT</code> (587 when blank).</p>
+
+    <h2>3. Turn on the switch</h2>
+    <p>Go back to the invitation and reload it. In host mode, open <b>Replies</b>. The switch <b>Email me when a family replies</b> is no longer locked. Turn it on: a test email arrives. <b>Send a test email</b> sends another at any time.</p>
+    <p class="note">A reply that you save in host mode sends no email. To see a real one, reply from a private window with the guest link.</p>
+  </main>
+</body>
+</html>

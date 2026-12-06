@@ -1,0 +1,28 @@
+/* A person who asked for less motion: the photo, the pumpkin, and the card are still; nothing falls or walks. */
+@media (prefers-reduced-motion: reduce) {
+  .leaf,
+  .strutter,
+  .replay-line {
+    display: none;
+  }
+
+  .pumpkin,
+  .pumpkin.fly,
+  .pumpkin.fall,
+  .pumpkin.home,
+  .mini-turkey svg,
+  .mini-turkey .speech,
+  .bigcount-tiles b.turn,
+  .step,
+  .thanks,
+  .plate.landing,
+  .plate.mine svg {
+    animation: none;
+  }
+
+  /* It fades out of the card's way and comes back with no step between. */
+  .pumpkin,
+  .pumpkin.settling {
+    transition: none;
+  }
+}

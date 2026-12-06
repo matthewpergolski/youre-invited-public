@@ -1,0 +1,79 @@
+# The checks that need no browser and no secret. They run on a pull request that is ready
+# (not a draft), and on every push to a branch that deploys. The list lives in tools/check.py.
+# One job, so GitHub bills one rounded-up minute, not three. Each check is its own step, so a failure names it.
+name: checks
+
+on:
+  # Include `edited` so a PR-body-only change (e.g. Cursor footer re-injection after a
+  # green run) re-runs the body check and fails closed. Bare pull_request omits it.
+  # An edit changes no commit, so it runs only the body's checks, under the job name `description`:
+  # a green edit run must not stand in for the `checks` result of the commit.
+  # A draft starts no job (the job's `if`); `ready_for_review` runs the checks when the lead marks it ready.
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  push:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+# A newer commit on a pull request cancels the older run; an edit cancels only an older edit's run.
+# A push to dev or main gets a group of its own, so nothing cancels it, not even while it waits.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}-{1}', github.event.pull_request.number, github.event.action == 'edited' && 'body' || 'code') || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: ${{ github.event.action == 'edited' && 'description' || 'checks' }}
+    # A skipped job gets no runner, so it bills nothing. It reports success, so a draft is never ready to merge on it.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tests/browser/package-lock.json
+      - name: Install
+        id: install
+        run: |
+          uv sync
+          npm ci --prefix tests/browser
+      - name: The checks
+        if: github.event.action != 'edited'
+        run: uv run tools/check.py root
+
+      # Gate author / committer / trailer lines, and the PR body (the template's
+      # headings in order, mermaid fence, no Cursor footers / model ids), and parse
+      # each of the body's diagrams with Mermaid, in Chrome, as GitHub draws them.
+      # Squash is the preferred merge method; see docs/working/merge-attribution.md.
+      # The body comes from the event's file (not gh), so it never reaches a shell string
+      # and the job needs only `contents: read`.
+      - name: The PR body
+        id: body
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        run: python -c "import json, pathlib, os; e=json.load(open(os.environ['GITHUB_EVENT_PATH'])); pathlib.Path('/tmp/pr-body.md').write_text(e.get('pull_request',{}).get('body') or '', encoding='utf-8')"
+      - name: Merge attribution
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.body.outcome == 'success' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: uv run tools/check_merge_attribution.py --base "$BASE_SHA" --head "$HEAD_SHA" --pr-body-file /tmp/pr-body.md
+      - name: The PR body's Mermaid diagrams parse
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.body.outcome == 'success' }}
+        run: node tests/browser/mermaid.mjs /tmp/pr-body.md
+
+      # A change to the site names its demo. Here a missing one is a warning; the release skill makes it a stop.
+      - name: A demo, or the reason for none
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && steps.body.outcome == 'success' && github.event.action != 'edited' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: uv run tools/check_demo.py --base "$BASE_SHA" --head "$HEAD_SHA" --pr-body-file /tmp/pr-body.md

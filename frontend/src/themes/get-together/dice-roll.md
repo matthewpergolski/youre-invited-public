@@ -1,0 +1,9 @@
+# dice-roll.m4a
+
+The capybara's pass (`index.tsx`, `recording`): dice that rattle in a cup, then roll out onto a table.
+
+- Sources, both by 2BACH on Freesound, from the pack "Dice sounds (yatzy style)":
+  - the rattle: "Dice (3) shake in cup.wav" (https://freesound.org/people/2BACH/sounds/185978/). The file used is Freesound's HQ preview of it (https://cdn.freesound.org/previews/185/185978_878622-hq.mp3), SHA-1 `9158b2f5913b076e03936bea05b4c7cc53ac7b67`.
+  - the roll: "Dice (3) pour on felt.wav" (https://freesound.org/people/2BACH/sounds/185970/). The file used is Freesound's HQ preview of it (https://cdn.freesound.org/previews/185/185970_878622-hq.mp3), SHA-1 `b8fa9654046a59f9e5082792b317c0d76ddaf99b`.
+- Licence: Creative Commons 0 (CC0 1.0), a public domain dedication, for both (each sound's Freesound page: "Creative Commons 0"). No credit is required; this note keeps the sources.
+- Made with: `ffmpeg -y -loglevel error -i 185978_878622-hq.mp3 -i 185970_878622-hq.mp3 -filter_complex "[0:a]aformat=channel_layouts=mono:sample_rates=44100,atrim=start=0.3:end=1.1,asetpts=PTS-STARTPTS,afade=t=in:d=0.05,afade=t=out:st=0.68:d=0.12[shake];[1:a]aformat=channel_layouts=mono:sample_rates=44100,atrim=start=7.92:end=8.85,asetpts=PTS-STARTPTS,afade=t=out:st=0.6:d=0.33[roll];[shake][roll]concat=n=2:v=0:a=1,acompressor=threshold=-30dB:ratio=6:attack=1:release=80:makeup=4,loudnorm=I=-20:TP=-2:LRA=11" -ac 1 -ar 44100 -c:a aac -b:a 64k dice-roll.m4a` (ffmpeg 9.0.2): 0.8 s of the rattle and the fourth of the pours, made mono, joined, and brought up with a gentle compressor as far as their peaks let them be (-25.7 LUFS, its peak at -1.9 dBFS: a die's click is short and sharp, so its loudness over the whole clip stays low, as the basketball's dribble does); 1.73 s and 15,421 bytes, SHA-1 `bb7f574da35f949978f6b5c56e3019ceb860e844`. Two runs of the command gave the same bytes.

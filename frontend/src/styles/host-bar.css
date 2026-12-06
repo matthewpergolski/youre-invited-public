@@ -1,0 +1,64 @@
+/* ---- Host mode. A guest's browser never shows any of this: the server sends it no host data. ---- */
+:root {
+  --panel: #fbf5ea; /* a host panel */
+  --title-text: #6b4a2a; /* small capital titles in a host panel */
+  --accent-line: rgba(138, 78, 18, 0.45);
+  --chip: rgba(232, 177, 90, 0.38); /* a small amber label */
+  --chip-off: var(--line-soft);
+  --good: #2f7d4f;
+}
+
+/* Two lines: the title, with the version at its end; then the four panel buttons, in one row on a phone too. */
+.hostbar {
+  display: grid;
+  /* Each button as wide as its word needs, and the five fill the row. */
+  grid-template-columns: repeat(5, auto);
+  align-items: center;
+  gap: 8px 4px;
+  margin: -0.5rem 0 1.1rem;
+  padding: 0.6rem 0.75rem 0.7rem;
+  border-radius: 12px;
+  background: var(--bar);
+  color: var(--cream);
+  font-size: 0.9rem;
+}
+
+/* The bar is dark in every occasion and look: a ring on it has the colour of its words. */
+.hostbar :focus-visible {
+  outline-color: var(--cream);
+}
+
+.hostbar strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.1rem 0.8rem;
+  grid-column: 1 / -1;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.host-site {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.74rem;
+}
+
+.host-title:focus,
+#invitations-title:focus {
+  outline: none;
+}
+
+.host-site {
+  opacity: 0.75;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}

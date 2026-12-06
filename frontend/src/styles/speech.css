@@ -1,0 +1,50 @@
+/* What a turkey says: a small bubble over it. Near white in the cream look; in the dark look a warm brown with
+   an edge, so that it is not the brightest thing on a dark card. */
+.speech {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  transform: translateX(-50%);
+  padding: 0.28rem 0.48rem;
+  border-radius: 12px;
+  background: var(--speech);
+  color: var(--speech-text);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 1px var(--speech-edge),
+    0 4px 10px rgba(0, 0, 0, 0.28);
+}
+
+/* The two small turkeys at the foot take turns to speak. A bubble too wide for the room beside its turkey (a large text
+   size) puts its words on two lines. With large text its words stop growing at 14 px, and its side padding at its normal
+   width: on the narrowest phone each look's longest word still fits the room beside the turkey, in three lines at most,
+   clear of the feedback button above. */
+.mini-turkey .speech {
+  width: max-content;
+  max-width: 30vw;
+  padding-right: min(0.48rem, 7.68px);
+  padding-left: min(0.48rem, 7.68px);
+  font-size: min(0.62rem, 14px);
+  text-align: center;
+  white-space: normal;
+  animation: say 4.4s ease-in-out infinite;
+}
+
+.speech::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  margin-left: -6px;
+  border-width: 7px 6px 0;
+  border-style: solid;
+  border-color: var(--speech) transparent transparent;
+}
+
+.turkey-right .speech {
+  animation-delay: -2.2s;
+}

@@ -1,0 +1,7 @@
+#!/bin/sh
+# Before every commit: stop a commit that holds the private memory (`memory-bank`), and run the memory check.
+# Switch it on once for each clone: README.md, under "Test it", says how.
+# It does nothing where the memory tool is not installed.
+# >>> project-memory >>>
+if command -v memory >/dev/null 2>&1; then memory hook pre-commit || exit 1; fi
+# <<< project-memory <<<

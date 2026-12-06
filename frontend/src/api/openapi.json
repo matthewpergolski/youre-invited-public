@@ -1,0 +1,5455 @@
+{
+  "components": {
+    "schemas": {
+      "AnswersIn": {
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Answers",
+            "type": "object"
+          },
+          "stamp": {
+            "title": "Stamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "answers",
+          "stamp"
+        ],
+        "title": "AnswersIn",
+        "type": "object"
+      },
+      "AnswersOut": {
+        "properties": {
+          "reply": {
+            "$ref": "#/components/schemas/ReplyOut"
+          }
+        },
+        "required": [
+          "reply"
+        ],
+        "title": "AnswersOut",
+        "type": "object"
+      },
+      "AwakeOut": {
+        "properties": {
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "title": "AwakeOut",
+        "type": "object"
+      },
+      "BroughtOut": {
+        "properties": {
+          "drawing": {
+            "title": "Drawing",
+            "type": "string"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "drawing"
+        ],
+        "title": "BroughtOut",
+        "type": "object"
+      },
+      "CalendarOut": {
+        "properties": {
+          "file": {
+            "title": "File",
+            "type": "string"
+          },
+          "google": {
+            "title": "Google",
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "google"
+        ],
+        "title": "CalendarOut",
+        "type": "object"
+      },
+      "ChosenOut": {
+        "properties": {
+          "hosting": {
+            "title": "Hosting",
+            "type": "boolean"
+          },
+          "opened": {
+            "title": "Opened",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "opened",
+          "hosting"
+        ],
+        "title": "ChosenOut",
+        "type": "object"
+      },
+      "CountOut": {
+        "description": "One question with a fixed set of answers: how many households gave each, and how many gave none.",
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "none": {
+            "title": "None",
+            "type": "integer"
+          },
+          "said": {
+            "items": {
+              "$ref": "#/components/schemas/SaidOut"
+            },
+            "title": "Said",
+            "type": "array"
+          },
+          "words": {
+            "title": "Words",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "words",
+          "said",
+          "none"
+        ],
+        "title": "CountOut",
+        "type": "object"
+      },
+      "CountingOut": {
+        "description": "Where a guest's page sends its counts: the script's address, and this site's id in the counting tool.",
+        "properties": {
+          "script": {
+            "title": "Script",
+            "type": "string"
+          },
+          "website": {
+            "title": "Website",
+            "type": "string"
+          }
+        },
+        "required": [
+          "script",
+          "website"
+        ],
+        "title": "CountingOut",
+        "type": "object"
+      },
+      "CreateIn": {
+        "description": "A new invitation: a copy of one row, or a theme's menu with the dishes the host kept (`keys`; it may be empty).",
+        "properties": {
+          "from": {
+            "enum": [
+              "copy",
+              "theme",
+              "no food"
+            ],
+            "title": "From",
+            "type": "string"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "keys": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keys"
+          }
+        },
+        "required": [
+          "from"
+        ],
+        "title": "CreateIn",
+        "type": "object"
+      },
+      "CreatedOut": {
+        "properties": {
+          "host": {
+            "$ref": "#/components/schemas/HostOut"
+          },
+          "invitations": {
+            "items": {
+              "$ref": "#/components/schemas/InvitationRowOut"
+            },
+            "title": "Invitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "host",
+          "invitations"
+        ],
+        "title": "CreatedOut",
+        "type": "object"
+      },
+      "DeleteForGoodIn": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 500,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "DeleteForGoodIn",
+        "type": "object"
+      },
+      "DeleteIn": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "title": "DeleteIn",
+        "type": "object"
+      },
+      "DeletedOut": {
+        "properties": {
+          "deleted": {
+            "title": "Deleted",
+            "type": "boolean"
+          },
+          "host": {
+            "$ref": "#/components/schemas/HostOut"
+          }
+        },
+        "required": [
+          "deleted",
+          "host"
+        ],
+        "title": "DeletedOut",
+        "type": "object"
+      },
+      "DishOut": {
+        "properties": {
+          "host": {
+            "title": "Host",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "shared": {
+            "title": "Shared",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "shared",
+          "host"
+        ],
+        "title": "DishOut",
+        "type": "object"
+      },
+      "EmailIn": {
+        "properties": {
+          "on": {
+            "title": "On",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "on"
+        ],
+        "title": "EmailIn",
+        "type": "object"
+      },
+      "EmailOut": {
+        "description": "The switch for the email about a reply. `to` has most of the address hidden.",
+        "properties": {
+          "on": {
+            "title": "On",
+            "type": "boolean"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          },
+          "to": {
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ready",
+          "on",
+          "to"
+        ],
+        "title": "EmailOut",
+        "type": "object"
+      },
+      "ErrorOut": {
+        "properties": {
+          "error": {
+            "title": "Error",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorOut",
+        "type": "object"
+      },
+      "EventIn": {
+        "description": "A change in the Event panel: the fields of its form that the host changed. A field that is left out stays\nas it is. A day is \"2031-10-03\" and a time is \"18:00\"; the rules are in `record`.",
+        "properties": {
+          "day": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day"
+          },
+          "gathering": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gathering"
+          },
+          "host_household": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Host Household"
+          },
+          "host_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Host Name"
+          },
+          "last_day": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Day"
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "place_line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Place Line"
+          },
+          "reply_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reply By"
+          },
+          "theme": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Theme"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time"
+          },
+          "time_zone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Zone"
+          },
+          "town": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Town"
+          }
+        },
+        "title": "EventIn",
+        "type": "object"
+      },
+      "EventOut": {
+        "properties": {
+          "framing": {
+            "$ref": "#/components/schemas/FramingOut"
+          },
+          "gathering": {
+            "enum": [
+              "families",
+              "friends",
+              "one"
+            ],
+            "title": "Gathering",
+            "type": "string"
+          },
+          "meal": {
+            "enum": [
+              "dinner",
+              "lunch",
+              "brunch",
+              "snacks",
+              "none"
+            ],
+            "title": "Meal",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "picture": {
+            "title": "Picture",
+            "type": "string"
+          },
+          "place_line": {
+            "title": "Place Line",
+            "type": "string"
+          },
+          "reply_by": {
+            "format": "date",
+            "title": "Reply By",
+            "type": "string"
+          },
+          "reply_line": {
+            "title": "Reply Line",
+            "type": "string"
+          },
+          "starts_at": {
+            "format": "date-time",
+            "title": "Starts At",
+            "type": "string"
+          },
+          "theme": {
+            "title": "Theme",
+            "type": "string"
+          },
+          "time_of_day": {
+            "enum": [
+              "day",
+              "evening"
+            ],
+            "title": "Time Of Day",
+            "type": "string"
+          },
+          "time_zone": {
+            "title": "Time Zone",
+            "type": "string"
+          },
+          "town": {
+            "$ref": "#/components/schemas/TownOut"
+          },
+          "when_line": {
+            "title": "When Line",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "when_line",
+          "place_line",
+          "reply_line",
+          "reply_by",
+          "starts_at",
+          "time_zone",
+          "picture",
+          "framing",
+          "theme",
+          "meal",
+          "gathering",
+          "town",
+          "time_of_day"
+        ],
+        "title": "EventOut",
+        "type": "object"
+      },
+      "EventRecordOut": {
+        "description": "The event as the Event panel's form holds it. The day and the time are the event's own, in its zone.",
+        "properties": {
+          "day": {
+            "title": "Day",
+            "type": "string"
+          },
+          "framing": {
+            "$ref": "#/components/schemas/FramingOut"
+          },
+          "gathering": {
+            "enum": [
+              "families",
+              "friends",
+              "one"
+            ],
+            "title": "Gathering",
+            "type": "string"
+          },
+          "host_household": {
+            "title": "Host Household",
+            "type": "string"
+          },
+          "host_name": {
+            "title": "Host Name",
+            "type": "string"
+          },
+          "last_day": {
+            "title": "Last Day",
+            "type": "string"
+          },
+          "map": {
+            "enum": [
+              "ready",
+              "missing"
+            ],
+            "title": "Map",
+            "type": "string"
+          },
+          "meal": {
+            "enum": [
+              "dinner",
+              "lunch",
+              "brunch",
+              "snacks",
+              "none"
+            ],
+            "title": "Meal",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "picture": {
+            "title": "Picture",
+            "type": "string"
+          },
+          "place_line": {
+            "title": "Place Line",
+            "type": "string"
+          },
+          "reply_by": {
+            "title": "Reply By",
+            "type": "string"
+          },
+          "theme": {
+            "title": "Theme",
+            "type": "string"
+          },
+          "time": {
+            "title": "Time",
+            "type": "string"
+          },
+          "time_zone": {
+            "title": "Time Zone",
+            "type": "string"
+          },
+          "town": {
+            "title": "Town",
+            "type": "string"
+          },
+          "town_says": {
+            "title": "Town Says",
+            "type": "string"
+          },
+          "when_line": {
+            "title": "When Line",
+            "type": "string"
+          },
+          "zones": {
+            "items": {
+              "$ref": "#/components/schemas/ZoneOut"
+            },
+            "title": "Zones",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "day",
+          "time",
+          "time_zone",
+          "zones",
+          "place_line",
+          "town",
+          "town_says",
+          "map",
+          "host_name",
+          "host_household",
+          "reply_by",
+          "last_day",
+          "when_line",
+          "picture",
+          "framing",
+          "theme",
+          "meal",
+          "gathering"
+        ],
+        "title": "EventRecordOut",
+        "type": "object"
+      },
+      "EventRefusedOut": {
+        "properties": {
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "field": {
+            "title": "Field",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "field"
+        ],
+        "title": "EventRefusedOut",
+        "type": "object"
+      },
+      "EventSavedOut": {
+        "description": "The host's view as it is now, with what the host's own card is made from: the page follows from this one answer.",
+        "properties": {
+          "calendar": {
+            "$ref": "#/components/schemas/CalendarOut"
+          },
+          "event": {
+            "$ref": "#/components/schemas/EventOut"
+          },
+          "host": {
+            "$ref": "#/components/schemas/HostOut"
+          }
+        },
+        "required": [
+          "host",
+          "event",
+          "calendar"
+        ],
+        "title": "EventSavedOut",
+        "type": "object"
+      },
+      "EventTriedOut": {
+        "description": "The event as it would be with the tried changes: as the Event panel's form holds it, and as a card says it; and\nthe form, its mark, and the table as they would be (the food changes them), for the host's card and a practice run.",
+        "properties": {
+          "asked": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionOut"
+            },
+            "title": "Asked",
+            "type": "array"
+          },
+          "event": {
+            "$ref": "#/components/schemas/EventOut"
+          },
+          "record": {
+            "$ref": "#/components/schemas/EventRecordOut"
+          },
+          "stamp": {
+            "title": "Stamp",
+            "type": "string"
+          },
+          "table": {
+            "items": {
+              "$ref": "#/components/schemas/SeatOut"
+            },
+            "title": "Table",
+            "type": "array"
+          }
+        },
+        "required": [
+          "record",
+          "event",
+          "asked",
+          "stamp",
+          "table"
+        ],
+        "title": "EventTriedOut",
+        "type": "object"
+      },
+      "EventTryIn": {
+        "description": "A change in the Event panel during a trial: the changes tried before it, and the new one. Nothing is saved.",
+        "properties": {
+          "change": {
+            "$ref": "#/components/schemas/EventIn"
+          },
+          "tried": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/EventIn"
+              }
+            ],
+            "default": {
+              "day": null,
+              "gathering": null,
+              "host_household": null,
+              "host_name": null,
+              "last_day": null,
+              "meal": null,
+              "name": null,
+              "place_line": null,
+              "reply_by": null,
+              "theme": null,
+              "time": null,
+              "time_zone": null,
+              "town": null
+            }
+          }
+        },
+        "required": [
+          "change"
+        ],
+        "title": "EventTryIn",
+        "type": "object"
+      },
+      "FeedbackIn": {
+        "description": "What the form sends. Who and version are set on the server from cookies and the build.",
+        "properties": {
+          "browser": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Browser"
+          },
+          "panel": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Panel"
+          },
+          "size": {
+            "enum": [
+              "phone",
+              "computer"
+            ],
+            "title": "Size",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "size"
+        ],
+        "title": "FeedbackIn",
+        "type": "object"
+      },
+      "FeedbackNoteOut": {
+        "description": "One note as Links shows it: when, who, the text, and the quiet context line.",
+        "properties": {
+          "body": {
+            "title": "Body",
+            "type": "string"
+          },
+          "browser": {
+            "title": "Browser",
+            "type": "string"
+          },
+          "panel": {
+            "title": "Panel",
+            "type": "string"
+          },
+          "size": {
+            "title": "Size",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "when": {
+            "title": "When",
+            "type": "string"
+          },
+          "who": {
+            "title": "Who",
+            "type": "string"
+          }
+        },
+        "required": [
+          "when",
+          "who",
+          "body",
+          "version",
+          "panel",
+          "size",
+          "browser"
+        ],
+        "title": "FeedbackNoteOut",
+        "type": "object"
+      },
+      "FeedbackOut": {
+        "properties": {
+          "note": {
+            "$ref": "#/components/schemas/FeedbackNoteOut"
+          }
+        },
+        "required": [
+          "note"
+        ],
+        "title": "FeedbackOut",
+        "type": "object"
+      },
+      "FrameOut": {
+        "description": "How the picture is framed on one screen (`picture.SCREENS`): where it sits across the room it has to move,\nfrom 0 to 1 each way, and how many times larger than the size that just fills the screen.",
+        "properties": {
+          "x": {
+            "title": "X",
+            "type": "number"
+          },
+          "y": {
+            "title": "Y",
+            "type": "number"
+          },
+          "zoom": {
+            "title": "Zoom",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "zoom"
+        ],
+        "title": "FrameOut",
+        "type": "object"
+      },
+      "FramingOut": {
+        "properties": {
+          "computer": {
+            "$ref": "#/components/schemas/FrameOut"
+          },
+          "phone": {
+            "$ref": "#/components/schemas/FrameOut"
+          }
+        },
+        "required": [
+          "phone",
+          "computer"
+        ],
+        "title": "FramingOut",
+        "type": "object"
+      },
+      "HiddenRowOut": {
+        "description": "One hidden invitation, under Hidden on the admin's list: what a delete would take, and whether it may go.",
+        "properties": {
+          "day": {
+            "title": "Day",
+            "type": "string"
+          },
+          "feedback": {
+            "title": "Feedback",
+            "type": "integer"
+          },
+          "has_copy": {
+            "title": "Has Copy",
+            "type": "boolean"
+          },
+          "hidden_on": {
+            "format": "date",
+            "title": "Hidden On",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "kept": {
+            "title": "Kept",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "picture": {
+            "title": "Picture",
+            "type": "boolean"
+          },
+          "replied": {
+            "title": "Replied",
+            "type": "integer"
+          },
+          "theme": {
+            "title": "Theme",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "day",
+          "theme",
+          "hidden_on",
+          "replied",
+          "feedback",
+          "picture",
+          "has_copy",
+          "kept"
+        ],
+        "title": "HiddenRowOut",
+        "type": "object"
+      },
+      "HideIn": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "HideIn",
+        "type": "object"
+      },
+      "HostLinkIn": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "HostLinkIn",
+        "type": "object"
+      },
+      "HostLinkOut": {
+        "description": "One invitation's own host link. It opens host mode of that invitation alone.",
+        "properties": {
+          "link": {
+            "title": "Link",
+            "type": "string"
+          }
+        },
+        "required": [
+          "link"
+        ],
+        "title": "HostLinkOut",
+        "type": "object"
+      },
+      "HostOut": {
+        "properties": {
+          "admin": {
+            "title": "Admin",
+            "type": "boolean"
+          },
+          "asked": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionOut"
+            },
+            "title": "Asked",
+            "type": "array"
+          },
+          "counts": {
+            "items": {
+              "$ref": "#/components/schemas/CountOut"
+            },
+            "title": "Counts",
+            "type": "array"
+          },
+          "dishes": {
+            "items": {
+              "$ref": "#/components/schemas/DishOut"
+            },
+            "title": "Dishes",
+            "type": "array"
+          },
+          "drawings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Drawings",
+            "type": "array"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EmailOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "event": {
+            "$ref": "#/components/schemas/EventRecordOut"
+          },
+          "feedback": {
+            "items": {
+              "$ref": "#/components/schemas/FeedbackNoteOut"
+            },
+            "title": "Feedback",
+            "type": "array"
+          },
+          "households": {
+            "items": {
+              "$ref": "#/components/schemas/HouseholdOut"
+            },
+            "title": "Households",
+            "type": "array"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "invitations": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Invitations"
+          },
+          "links": {
+            "$ref": "#/components/schemas/LinksOut"
+          },
+          "listed": {
+            "title": "Listed",
+            "type": "integer"
+          },
+          "menu": {
+            "items": {
+              "$ref": "#/components/schemas/MenuDishOut"
+            },
+            "title": "Menu",
+            "type": "array"
+          },
+          "message": {
+            "$ref": "#/components/schemas/MessageOut"
+          },
+          "open_dishes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Open Dishes",
+            "type": "array"
+          },
+          "own": {
+            "$ref": "#/components/schemas/OwnOut"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/HostQuestionOut"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "reply_to": {
+            "$ref": "#/components/schemas/ReplyToOut"
+          },
+          "site": {
+            "title": "Site",
+            "type": "string"
+          },
+          "stamp": {
+            "title": "Stamp",
+            "type": "string"
+          },
+          "standing": {
+            "$ref": "#/components/schemas/StandingOut"
+          },
+          "table": {
+            "items": {
+              "$ref": "#/components/schemas/SeatOut"
+            },
+            "title": "Table",
+            "type": "array"
+          },
+          "totals": {
+            "$ref": "#/components/schemas/TotalsOut"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "waiting": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Waiting",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "admin",
+          "invitations",
+          "event",
+          "households",
+          "own",
+          "email",
+          "reply_to",
+          "totals",
+          "standing",
+          "listed",
+          "waiting",
+          "open_dishes",
+          "counts",
+          "questions",
+          "asked",
+          "stamp",
+          "links",
+          "message",
+          "site",
+          "version",
+          "feedback",
+          "table",
+          "menu",
+          "dishes",
+          "drawings"
+        ],
+        "title": "HostOut",
+        "type": "object"
+      },
+      "HostQuestionOut": {
+        "description": "One question in the host's Questions panel, asked or not.",
+        "properties": {
+          "answered": {
+            "title": "Answered",
+            "type": "integer"
+          },
+          "asked": {
+            "title": "Asked",
+            "type": "boolean"
+          },
+          "choices": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Choices",
+            "type": "array"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "locked": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Locked"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "required": {
+            "title": "Required",
+            "type": "boolean"
+          },
+          "words": {
+            "title": "Words",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "words",
+          "kind",
+          "choices",
+          "asked",
+          "required",
+          "answered",
+          "locked",
+          "note"
+        ],
+        "title": "HostQuestionOut",
+        "type": "object"
+      },
+      "HostReplyIn": {
+        "properties": {
+          "answers": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers"
+          },
+          "coming": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coming"
+          },
+          "dishes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dishes"
+          },
+          "food_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Food Note"
+          },
+          "headcount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headcount"
+          },
+          "household": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "names": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Names"
+          },
+          "other_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Detail"
+          },
+          "stamp": {
+            "title": "Stamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stamp"
+        ],
+        "title": "HostReplyIn",
+        "type": "object"
+      },
+      "HostReplyOut": {
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Answers",
+            "type": "object"
+          },
+          "brings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Brings",
+            "type": "array"
+          },
+          "coming": {
+            "title": "Coming",
+            "type": "boolean"
+          },
+          "dishes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dishes",
+            "type": "array"
+          },
+          "food_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Food Note"
+          },
+          "headcount": {
+            "title": "Headcount",
+            "type": "integer"
+          },
+          "household": {
+            "title": "Household",
+            "type": "string"
+          },
+          "names": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Names"
+          },
+          "other_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Detail"
+          },
+          "replied": {
+            "format": "date",
+            "title": "Replied",
+            "type": "string"
+          }
+        },
+        "required": [
+          "household",
+          "coming",
+          "headcount",
+          "names",
+          "dishes",
+          "other_detail",
+          "food_note",
+          "answers",
+          "brings",
+          "replied"
+        ],
+        "title": "HostReplyOut",
+        "type": "object"
+      },
+      "HostSavedOut": {
+        "properties": {
+          "calendar": {
+            "$ref": "#/components/schemas/CalendarOut"
+          },
+          "event": {
+            "$ref": "#/components/schemas/EventOut"
+          },
+          "host": {
+            "$ref": "#/components/schemas/HostOut"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "reply": {
+            "$ref": "#/components/schemas/ReplyOut"
+          }
+        },
+        "required": [
+          "reply",
+          "key",
+          "host",
+          "event",
+          "calendar"
+        ],
+        "title": "HostSavedOut",
+        "type": "object"
+      },
+      "HouseholdOut": {
+        "description": "One household in the host's list: invited, or replied, or both.",
+        "properties": {
+          "household": {
+            "title": "Household",
+            "type": "string"
+          },
+          "invited": {
+            "title": "Invited",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "reply": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HostReplyOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "household",
+          "invited",
+          "reply"
+        ],
+        "title": "HouseholdOut",
+        "type": "object"
+      },
+      "InvitationRowOut": {
+        "description": "One row of Your invitations: the name, the day, the look, whether its last day is still to come, and whether its\nguest link can be shared yet.",
+        "properties": {
+          "day": {
+            "title": "Day",
+            "type": "string"
+          },
+          "gathering": {
+            "enum": [
+              "families",
+              "friends",
+              "one"
+            ],
+            "title": "Gathering",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "no_number": {
+            "title": "No Number",
+            "type": "integer"
+          },
+          "not_coming": {
+            "title": "Not Coming",
+            "type": "integer"
+          },
+          "open": {
+            "title": "Open",
+            "type": "boolean"
+          },
+          "people": {
+            "title": "People",
+            "type": "integer"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          },
+          "replied": {
+            "title": "Replied",
+            "type": "integer"
+          },
+          "share": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShareOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "still_to_reply": {
+            "title": "Still To Reply",
+            "type": "integer"
+          },
+          "theme": {
+            "title": "Theme",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "day",
+          "theme",
+          "open",
+          "ready",
+          "share",
+          "replied",
+          "people",
+          "not_coming",
+          "no_number",
+          "still_to_reply",
+          "gathering"
+        ],
+        "title": "InvitationRowOut",
+        "type": "object"
+      },
+      "InvitationsOut": {
+        "properties": {
+          "hidden": {
+            "items": {
+              "$ref": "#/components/schemas/HiddenRowOut"
+            },
+            "title": "Hidden",
+            "type": "array"
+          },
+          "invitations": {
+            "items": {
+              "$ref": "#/components/schemas/InvitationRowOut"
+            },
+            "title": "Invitations",
+            "type": "array"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/ThemeStartOut"
+            },
+            "title": "Suggestions",
+            "type": "array"
+          }
+        },
+        "required": [
+          "invitations",
+          "hidden",
+          "suggestions"
+        ],
+        "title": "InvitationsOut",
+        "type": "object"
+      },
+      "InviteOut": {
+        "properties": {
+          "calendar": {
+            "$ref": "#/components/schemas/CalendarOut"
+          },
+          "counting": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CountingOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "dishes": {
+            "items": {
+              "$ref": "#/components/schemas/DishOut"
+            },
+            "title": "Dishes",
+            "type": "array"
+          },
+          "event": {
+            "$ref": "#/components/schemas/EventOut"
+          },
+          "host": {
+            "title": "Host",
+            "type": "boolean"
+          },
+          "hosting": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hosting"
+          },
+          "invitation": {
+            "title": "Invitation",
+            "type": "integer"
+          },
+          "opened": {
+            "title": "Opened",
+            "type": "integer"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuestionOut"
+            },
+            "title": "Questions",
+            "type": "array"
+          },
+          "reply": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReplyOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stamp": {
+            "title": "Stamp",
+            "type": "string"
+          },
+          "table": {
+            "items": {
+              "$ref": "#/components/schemas/SeatOut"
+            },
+            "title": "Table",
+            "type": "array"
+          }
+        },
+        "required": [
+          "hosting",
+          "invitation",
+          "event",
+          "questions",
+          "dishes",
+          "table",
+          "calendar",
+          "stamp",
+          "reply",
+          "host",
+          "counting",
+          "opened"
+        ],
+        "title": "InviteOut",
+        "type": "object"
+      },
+      "InvitedIn": {
+        "description": "One change to the invited list: names to add, or a household to remove, or a household to move one place.",
+        "properties": {
+          "add": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Add"
+          },
+          "by": {
+            "anyOf": [
+              {
+                "enum": [
+                  -1,
+                  1
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "By"
+          },
+          "move": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Move"
+          },
+          "remove": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remove"
+          }
+        },
+        "title": "InvitedIn",
+        "type": "object"
+      },
+      "LeftOut": {
+        "properties": {
+          "left": {
+            "title": "Left",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "left"
+        ],
+        "title": "LeftOut",
+        "type": "object"
+      },
+      "LinksOut": {
+        "properties": {
+          "admin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Admin"
+          },
+          "dates_set": {
+            "title": "Dates Set",
+            "type": "boolean"
+          },
+          "guest": {
+            "title": "Guest",
+            "type": "string"
+          },
+          "host": {
+            "title": "Host",
+            "type": "string"
+          },
+          "numbers": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numbers"
+          },
+          "other": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/OtherLinksOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reminder_hold": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reminder Hold"
+          },
+          "share_hold": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Share Hold"
+          }
+        },
+        "required": [
+          "guest",
+          "host",
+          "admin",
+          "numbers",
+          "other",
+          "share_hold",
+          "dates_set",
+          "reminder_hold"
+        ],
+        "title": "LinksOut",
+        "type": "object"
+      },
+      "ListedOut": {
+        "properties": {
+          "host": {
+            "$ref": "#/components/schemas/HostOut"
+          }
+        },
+        "required": [
+          "host"
+        ],
+        "title": "ListedOut",
+        "type": "object"
+      },
+      "MapOut": {
+        "properties": {
+          "host": {
+            "$ref": "#/components/schemas/HostOut"
+          }
+        },
+        "required": [
+          "host"
+        ],
+        "title": "MapOut",
+        "type": "object"
+      },
+      "MenuChangedOut": {
+        "properties": {
+          "host": {
+            "$ref": "#/components/schemas/HostOut"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "required": [
+          "host",
+          "note"
+        ],
+        "title": "MenuChangedOut",
+        "type": "object"
+      },
+      "MenuDishOut": {
+        "description": "One dish in the host's Menu panel: what it is, and the households that bring it.",
+        "properties": {
+          "brought_by": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Brought By",
+            "type": "array"
+          },
+          "drawing": {
+            "title": "Drawing",
+            "type": "string"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "enum": [
+                  "thanksgiving",
+                  "christmas",
+                  "any"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group"
+          },
+          "group_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group Label"
+          },
+          "held": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Held"
+          },
+          "host": {
+            "title": "Host",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "on_menu": {
+            "title": "On Menu",
+            "type": "boolean"
+          },
+          "picked": {
+            "title": "Picked",
+            "type": "boolean"
+          },
+          "shared": {
+            "title": "Shared",
+            "type": "boolean"
+          },
+          "typed": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Typed",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "shared",
+          "host",
+          "on_menu",
+          "group",
+          "group_label",
+          "brought_by",
+          "typed",
+          "held",
+          "drawing",
+          "picked"
+        ],
+        "title": "MenuDishOut",
+        "type": "object"
+      },
+      "MenuIn": {
+        "description": "One change to the menu. `add` and `rename` take `label`; `share`, `host`, `on_menu`, and `group_on` take `on`;\n`move` and `move_group` take `by`; `picture` takes `drawing` (a picture's name, or an empty text for \"follow the\ndish's name\"); `group`, `group_on`, and `move_group` take `group`. `add` may also take `group`.",
+        "properties": {
+          "by": {
+            "anyOf": [
+              {
+                "enum": [
+                  -1,
+                  1
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "By"
+          },
+          "change": {
+            "enum": [
+              "add",
+              "rename",
+              "share",
+              "host",
+              "move",
+              "picture",
+              "on_menu",
+              "group",
+              "group_on",
+              "move_group"
+            ],
+            "title": "Change",
+            "type": "string"
+          },
+          "drawing": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Drawing"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "enum": [
+                  "thanksgiving",
+                  "christmas",
+                  "any"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "on": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On"
+          }
+        },
+        "required": [
+          "change"
+        ],
+        "title": "MenuIn",
+        "type": "object"
+      },
+      "MessageOut": {
+        "description": "The invitation as a message to send: its subject, and its words. The guest link goes after the words.",
+        "properties": {
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "text"
+        ],
+        "title": "MessageOut",
+        "type": "object"
+      },
+      "OpenedIn": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "OpenedIn",
+        "type": "object"
+      },
+      "OpenedOut": {
+        "properties": {
+          "invitations": {
+            "items": {
+              "$ref": "#/components/schemas/OpenedRowOut"
+            },
+            "title": "Invitations",
+            "type": "array"
+          }
+        },
+        "required": [
+          "invitations"
+        ],
+        "title": "OpenedOut",
+        "type": "object"
+      },
+      "OpenedRowOut": {
+        "description": "One tile of this browser's Your invitations: the name, the day, the look, whether it is over, whether this browser\nhosts it, and this browser's reply. A host's browser is tied to no reply.",
+        "properties": {
+          "day": {
+            "title": "Day",
+            "type": "string"
+          },
+          "hosted": {
+            "title": "Hosted",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "over": {
+            "title": "Over",
+            "type": "boolean"
+          },
+          "reply": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RepliedOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "theme": {
+            "title": "Theme",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "day",
+          "theme",
+          "over",
+          "hosted",
+          "reply"
+        ],
+        "title": "OpenedRowOut",
+        "type": "object"
+      },
+      "OtherLinksOut": {
+        "properties": {
+          "guest": {
+            "title": "Guest",
+            "type": "string"
+          },
+          "host": {
+            "title": "Host",
+            "type": "string"
+          },
+          "site": {
+            "title": "Site",
+            "type": "string"
+          }
+        },
+        "required": [
+          "site",
+          "guest",
+          "host"
+        ],
+        "title": "OtherLinksOut",
+        "type": "object"
+      },
+      "OwnIn": {
+        "properties": {
+          "headcount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headcount"
+          }
+        },
+        "required": [
+          "headcount"
+        ],
+        "title": "OwnIn",
+        "type": "object"
+      },
+      "OwnOut": {
+        "description": "The host's own household: its name, and how many people it is, when the host has set that.",
+        "properties": {
+          "headcount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headcount"
+          },
+          "household": {
+            "title": "Household",
+            "type": "string"
+          },
+          "twice": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Twice"
+          }
+        },
+        "required": [
+          "household",
+          "headcount",
+          "twice"
+        ],
+        "title": "OwnOut",
+        "type": "object"
+      },
+      "PracticeIn": {
+        "properties": {
+          "answers": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers"
+          },
+          "coming": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coming"
+          },
+          "dishes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dishes"
+          },
+          "food_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Food Note"
+          },
+          "gathering": {
+            "anyOf": [
+              {
+                "enum": [
+                  "families",
+                  "friends",
+                  "one"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gathering"
+          },
+          "headcount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headcount"
+          },
+          "household": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household"
+          },
+          "meal": {
+            "anyOf": [
+              {
+                "enum": [
+                  "dinner",
+                  "lunch",
+                  "brunch",
+                  "snacks",
+                  "none"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Meal"
+          },
+          "names": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Names"
+          },
+          "other_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Detail"
+          },
+          "stamp": {
+            "title": "Stamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stamp"
+        ],
+        "title": "PracticeIn",
+        "type": "object"
+      },
+      "QuestionOut": {
+        "properties": {
+          "choices": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Choices",
+            "type": "array"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "kind": {
+            "title": "Kind",
+            "type": "string"
+          },
+          "required": {
+            "title": "Required",
+            "type": "boolean"
+          },
+          "words": {
+            "title": "Words",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "words",
+          "kind",
+          "required",
+          "choices"
+        ],
+        "title": "QuestionOut",
+        "type": "object"
+      },
+      "QuestionsIn": {
+        "description": "One change to the questions. `add` takes `words`, `kind`, and `choices`; `words` takes `words`; `need` takes\n`need`; `ask` and `require` take `on`; `kind` takes `kind` and `choices`; `move` takes `by`; `remove` takes\n`on` (true: with its answers).",
+        "properties": {
+          "by": {
+            "anyOf": [
+              {
+                "enum": [
+                  -1,
+                  1
+                ],
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "By"
+          },
+          "change": {
+            "enum": [
+              "add",
+              "words",
+              "need",
+              "ask",
+              "require",
+              "kind",
+              "move",
+              "remove"
+            ],
+            "title": "Change",
+            "type": "string"
+          },
+          "choices": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Choices"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "yes_no",
+                  "text",
+                  "choice"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kind"
+          },
+          "need": {
+            "anyOf": [
+              {
+                "enum": [
+                  "required",
+                  "optional",
+                  "not asked"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Need"
+          },
+          "on": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "On"
+          },
+          "words": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Words"
+          }
+        },
+        "required": [
+          "change"
+        ],
+        "title": "QuestionsIn",
+        "type": "object"
+      },
+      "RefusedOut": {
+        "properties": {
+          "dishes": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/DishOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dishes"
+          },
+          "error": {
+            "title": "Error",
+            "type": "string"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Field"
+          },
+          "questions": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/QuestionOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Questions"
+          },
+          "stale": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale"
+          },
+          "stamp": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stamp"
+          },
+          "table": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/SeatOut"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Table"
+          },
+          "taken": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TakenOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "RefusedOut",
+        "type": "object"
+      },
+      "RepliedOut": {
+        "description": "This browser's own reply to one invitation: coming or not, and how many people. Not its name or its words.",
+        "properties": {
+          "coming": {
+            "title": "Coming",
+            "type": "boolean"
+          },
+          "headcount": {
+            "title": "Headcount",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "coming",
+          "headcount"
+        ],
+        "title": "RepliedOut",
+        "type": "object"
+      },
+      "ReplyIn": {
+        "description": "A reply. A question that the form does not ask, or that was left empty, has no value here.",
+        "properties": {
+          "answers": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Answers"
+          },
+          "coming": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coming"
+          },
+          "dishes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dishes"
+          },
+          "food_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Food Note"
+          },
+          "headcount": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Headcount"
+          },
+          "household": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Household"
+          },
+          "names": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Names"
+          },
+          "other_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Detail"
+          },
+          "stamp": {
+            "title": "Stamp",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stamp"
+        ],
+        "title": "ReplyIn",
+        "type": "object"
+      },
+      "ReplyOut": {
+        "properties": {
+          "answers": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Answers",
+            "type": "object"
+          },
+          "coming": {
+            "title": "Coming",
+            "type": "boolean"
+          },
+          "dishes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dishes",
+            "type": "array"
+          },
+          "food_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Food Note"
+          },
+          "headcount": {
+            "title": "Headcount",
+            "type": "integer"
+          },
+          "household": {
+            "title": "Household",
+            "type": "string"
+          },
+          "names": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Names"
+          },
+          "other_detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Other Detail"
+          }
+        },
+        "required": [
+          "household",
+          "coming",
+          "headcount",
+          "names",
+          "dishes",
+          "other_detail",
+          "food_note",
+          "answers"
+        ],
+        "title": "ReplyOut",
+        "type": "object"
+      },
+      "ReplyToIn": {
+        "properties": {
+          "address": {
+            "maxLength": 400,
+            "title": "Address",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address"
+        ],
+        "title": "ReplyToIn",
+        "type": "object"
+      },
+      "ReplyToOut": {
+        "description": "The address of the host of one invitation for the email about a reply, with most of it hidden. `state`: none,\nwaiting for its owner to confirm it, or confirmed. `expired`: the confirm email's link no longer works.",
+        "properties": {
+          "expired": {
+            "title": "Expired",
+            "type": "boolean"
+          },
+          "ready": {
+            "title": "Ready",
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "none",
+              "waiting",
+              "confirmed"
+            ],
+            "title": "State",
+            "type": "string"
+          },
+          "to": {
+            "title": "To",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ready",
+          "state",
+          "to",
+          "expired"
+        ],
+        "title": "ReplyToOut",
+        "type": "object"
+      },
+      "SaidOut": {
+        "properties": {
+          "answer": {
+            "title": "Answer",
+            "type": "string"
+          },
+          "households": {
+            "title": "Households",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "answer",
+          "households"
+        ],
+        "title": "SaidOut",
+        "type": "object"
+      },
+      "SavedOut": {
+        "properties": {
+          "calendar": {
+            "$ref": "#/components/schemas/CalendarOut"
+          },
+          "event": {
+            "$ref": "#/components/schemas/EventOut"
+          },
+          "reply": {
+            "$ref": "#/components/schemas/ReplyOut"
+          },
+          "table": {
+            "items": {
+              "$ref": "#/components/schemas/SeatOut"
+            },
+            "title": "Table",
+            "type": "array"
+          }
+        },
+        "required": [
+          "reply",
+          "table",
+          "event",
+          "calendar"
+        ],
+        "title": "SavedOut",
+        "type": "object"
+      },
+      "SeatOut": {
+        "description": "One household at the table, and what it brings.",
+        "properties": {
+          "dishes": {
+            "items": {
+              "$ref": "#/components/schemas/BroughtOut"
+            },
+            "title": "Dishes",
+            "type": "array"
+          },
+          "host": {
+            "title": "Host",
+            "type": "boolean"
+          },
+          "household": {
+            "title": "Household",
+            "type": "string"
+          },
+          "names": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Names"
+          },
+          "number": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Number"
+          },
+          "yours": {
+            "title": "Yours",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "household",
+          "host",
+          "yours",
+          "number",
+          "names",
+          "dishes"
+        ],
+        "title": "SeatOut",
+        "type": "object"
+      },
+      "SelectIn": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "SelectIn",
+        "type": "object"
+      },
+      "ShareOut": {
+        "description": "What a host sends from a row of the list: that invitation's guest link, and its words.",
+        "properties": {
+          "link": {
+            "title": "Link",
+            "type": "string"
+          },
+          "message": {
+            "$ref": "#/components/schemas/MessageOut"
+          }
+        },
+        "required": [
+          "link",
+          "message"
+        ],
+        "title": "ShareOut",
+        "type": "object"
+      },
+      "StandingOut": {
+        "description": "Where the invitation stands for its host (`standing.py`): its stage, what is still to set, and the whole days to\nthe reply-by day and to the party, each None once it has passed.",
+        "properties": {
+          "missing": {
+            "items": {
+              "enum": [
+                "name",
+                "dates"
+              ],
+              "type": "string"
+            },
+            "title": "Missing",
+            "type": "array"
+          },
+          "reply_by_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reply By In"
+          },
+          "stage": {
+            "enum": [
+              "unfinished",
+              "party_day",
+              "after_party",
+              "replying",
+              "soon",
+              "past_reply_by"
+            ],
+            "title": "Stage",
+            "type": "string"
+          },
+          "starts_in": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Starts In"
+          }
+        },
+        "required": [
+          "stage",
+          "missing",
+          "reply_by_in",
+          "starts_in"
+        ],
+        "title": "StandingOut",
+        "type": "object"
+      },
+      "SuggestionOut": {
+        "description": "A dish that a theme's menu suggests. The host keeps it or leaves it out.",
+        "properties": {
+          "host": {
+            "title": "Host",
+            "type": "boolean"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "shared": {
+            "title": "Shared",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "shared",
+          "host"
+        ],
+        "title": "SuggestionOut",
+        "type": "object"
+      },
+      "TakenOut": {
+        "description": "A last name that has a reply already: the page asks whether this is that household.",
+        "properties": {
+          "host": {
+            "title": "Host",
+            "type": "string"
+          },
+          "household": {
+            "title": "Household",
+            "type": "string"
+          },
+          "key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Key"
+          },
+          "names": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Names"
+          }
+        },
+        "required": [
+          "household",
+          "names",
+          "host",
+          "key"
+        ],
+        "title": "TakenOut",
+        "type": "object"
+      },
+      "TestedOut": {
+        "properties": {
+          "sent": {
+            "title": "Sent",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "sent"
+        ],
+        "title": "TestedOut",
+        "type": "object"
+      },
+      "ThemeStartOut": {
+        "properties": {
+          "dishes": {
+            "items": {
+              "$ref": "#/components/schemas/SuggestionOut"
+            },
+            "title": "Dishes",
+            "type": "array"
+          },
+          "group": {
+            "title": "Group",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "theme": {
+            "title": "Theme",
+            "type": "string"
+          }
+        },
+        "required": [
+          "group",
+          "label",
+          "theme",
+          "dishes"
+        ],
+        "title": "ThemeStartOut",
+        "type": "object"
+      },
+      "TotalsOut": {
+        "properties": {
+          "coming": {
+            "title": "Coming",
+            "type": "integer"
+          },
+          "guests": {
+            "title": "Guests",
+            "type": "integer"
+          },
+          "no_number": {
+            "title": "No Number",
+            "type": "integer"
+          },
+          "not_coming": {
+            "title": "Not Coming",
+            "type": "integer"
+          },
+          "people": {
+            "title": "People",
+            "type": "integer"
+          },
+          "replied": {
+            "title": "Replied",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "replied",
+          "coming",
+          "not_coming",
+          "people",
+          "guests",
+          "no_number"
+        ],
+        "title": "TotalsOut",
+        "type": "object"
+      },
+      "TownFoundOut": {
+        "properties": {
+          "says": {
+            "title": "Says",
+            "type": "string"
+          },
+          "town": {
+            "title": "Town",
+            "type": "string"
+          }
+        },
+        "required": [
+          "town",
+          "says"
+        ],
+        "title": "TownFoundOut",
+        "type": "object"
+      },
+      "TownOut": {
+        "description": "The town the opening flight lands on: its name, and its centre point. A town, never a street or a house.",
+        "properties": {
+          "large": {
+            "title": "Large",
+            "type": "boolean"
+          },
+          "lat": {
+            "title": "Lat",
+            "type": "number"
+          },
+          "lon": {
+            "title": "Lon",
+            "type": "number"
+          },
+          "says": {
+            "title": "Says",
+            "type": "string"
+          }
+        },
+        "required": [
+          "says",
+          "lat",
+          "lon",
+          "large"
+        ],
+        "title": "TownOut",
+        "type": "object"
+      },
+      "TownSearchIn": {
+        "properties": {
+          "typed": {
+            "title": "Typed",
+            "type": "string"
+          }
+        },
+        "required": [
+          "typed"
+        ],
+        "title": "TownSearchIn",
+        "type": "object"
+      },
+      "ZoneOut": {
+        "properties": {
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "says": {
+            "title": "Says",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "says"
+        ],
+        "title": "ZoneOut",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "title": "Invitations",
+    "version": "1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/answers": {
+      "post": {
+        "operationId": "answers",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnswersIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnswersOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Save a household's answers to the host's own questions"
+      }
+    },
+    "/api/feedback": {
+      "post": {
+        "description": "Save a note from a guest or the host. Mail is attempted after the save; the person sees success either way.\n\nA note is kept with one invitation. On the list there is none yet.",
+        "operationId": "feedback",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Leave a short note for the host / developer"
+      }
+    },
+    "/api/host": {
+      "get": {
+        "operationId": "host",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Everything the host's panels show"
+      }
+    },
+    "/api/host/dates": {
+      "post": {
+        "operationId": "host_dates",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventRefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Keep the dates a new invitation started with"
+      }
+    },
+    "/api/host/delete": {
+      "post": {
+        "operationId": "host_delete",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Remove a household's reply"
+      }
+    },
+    "/api/host/deselect": {
+      "post": {
+        "operationId": "host_deselect",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationsOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Back to the list, still in host mode"
+      }
+    },
+    "/api/host/email": {
+      "post": {
+        "operationId": "host_email",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Switch the email about a reply on or off"
+      }
+    },
+    "/api/host/email/test": {
+      "post": {
+        "operationId": "host_email_test",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Send the admin one test email"
+      }
+    },
+    "/api/host/event": {
+      "post": {
+        "operationId": "host_event",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSavedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventRefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Change the event's words and dates"
+      }
+    },
+    "/api/host/event/try": {
+      "post": {
+        "description": "What the event would be with the host's tried changes, checked as a saved change is. \"Use these changes\"\nsends them all to `/host/event`, which checks them again against the event as it is then.",
+        "operationId": "host_event_try",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventTryIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventTriedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventRefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Try a change to the event's words and dates, and save nothing"
+      }
+    },
+    "/api/host/event/use": {
+      "post": {
+        "operationId": "host_event_use",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "built_in": {
+                    "default": false,
+                    "title": "Built In",
+                    "type": "boolean"
+                  },
+                  "changes": {
+                    "title": "Changes",
+                    "type": "string"
+                  },
+                  "framing": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Framing"
+                  },
+                  "picture": {
+                    "anyOf": [
+                      {
+                        "format": "binary",
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Picture"
+                  }
+                },
+                "required": [
+                  "changes"
+                ],
+                "title": "MultiPartBodyParams",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSavedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventRefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Save the draft's changes and its picture, all of them or none"
+      }
+    },
+    "/api/host/host-link": {
+      "post": {
+        "operationId": "host_link",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HostLinkIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostLinkOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "One invitation's own host link, made at its first share"
+      }
+    },
+    "/api/host/host-link/new": {
+      "post": {
+        "operationId": "host_link_new",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HostLinkIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostLinkOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "A new host link for one invitation: the old one stops at once"
+      }
+    },
+    "/api/host/invitations": {
+      "get": {
+        "operationId": "host_invitations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationsOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "The host's invitations"
+      },
+      "post": {
+        "operationId": "host_invitation_create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreatedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Start a new invitation"
+      }
+    },
+    "/api/host/invitations/delete": {
+      "post": {
+        "operationId": "host_invitation_delete",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteForGoodIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationsOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Delete one hidden invitation for good, after its copy goes to the admin's email"
+      }
+    },
+    "/api/host/invitations/hide": {
+      "post": {
+        "operationId": "host_invitation_hide",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HideIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationsOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Hide one invitation: only the admin sees it, until it comes back"
+      }
+    },
+    "/api/host/invitations/show": {
+      "post": {
+        "operationId": "host_invitation_show",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HideIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvitationsOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Bring one hidden invitation back"
+      }
+    },
+    "/api/host/invited": {
+      "post": {
+        "operationId": "host_invited",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvitedIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Change the invited list"
+      }
+    },
+    "/api/host/leave": {
+      "post": {
+        "description": "Leave host mode, by \"See it as a guest\". The host of one invitation also loses its entry on Your invitations:\nits host link brings host mode back.",
+        "operationId": "host_leave",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeftOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Leave host mode in this browser"
+      }
+    },
+    "/api/host/map": {
+      "post": {
+        "description": "After \"Save changes\" with a new town: the pictures come from NASA and the USGS, and are kept. A town that\nhas them is not fetched again. A fetch that fails keeps nothing; guests' flight goes on without them.",
+        "operationId": "host_map",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MapOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          }
+        },
+        "summary": "Fetch the flight's pictures of the saved town, once for each town"
+      }
+    },
+    "/api/host/menu": {
+      "post": {
+        "operationId": "host_menu",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MenuIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MenuChangedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Change the menu"
+      }
+    },
+    "/api/host/own": {
+      "post": {
+        "operationId": "host_own",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Set how many people the host's own household is"
+      }
+    },
+    "/api/host/picture": {
+      "post": {
+        "description": "The picture as the host's browser made it. What is kept is made anew from it (`picture.keep`).",
+        "operationId": "host_picture",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "picture": {
+                    "format": "binary",
+                    "title": "Picture",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "picture"
+                ],
+                "title": "FileParams",
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSavedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Keep the host's own picture behind the card"
+      }
+    },
+    "/api/host/picture/remove": {
+      "post": {
+        "operationId": "host_picture_remove",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventSavedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Go back to the built-in picture"
+      }
+    },
+    "/api/host/practice": {
+      "post": {
+        "description": "What a guest would get for this reply, with the table as it would be. The reply goes through the\none way a reply is saved, so each refusal is the real one; then everything it wrote is taken back.",
+        "operationId": "host_practice",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PracticeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "A practice run: check a reply as a real one, and save nothing"
+      }
+    },
+    "/api/host/questions": {
+      "post": {
+        "operationId": "host_questions",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuestionsIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Change the questions"
+      }
+    },
+    "/api/host/reminder.gif": {
+      "get": {
+        "description": "Made on each request, and kept by no one: a phone saves the picture the host shares, and no other. The log line\nnames the invitation alone: never the household or its dishes.",
+        "operationId": "host_reminder",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "The reminder picture the host sends: for every guest, or for one household that said Yes"
+      }
+    },
+    "/api/host/reply": {
+      "post": {
+        "operationId": "host_reply",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HostReplyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostSavedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Reply for a household, as the host"
+      }
+    },
+    "/api/host/reply-to": {
+      "post": {
+        "operationId": "host_reply_to",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplyToIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Save the host's own address for the email about a reply, and send it the confirm email"
+      }
+    },
+    "/api/host/reply-to/clear": {
+      "post": {
+        "operationId": "host_reply_to_clear",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Take away the host's own address for the email about a reply"
+      }
+    },
+    "/api/host/select": {
+      "post": {
+        "operationId": "host_select",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SelectIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HostOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Open one invitation in host mode"
+      }
+    },
+    "/api/host/towns": {
+      "post": {
+        "description": "Up to 8 towns, for the Event panel's \"Town or city\" box; none for fewer than 3 letters.",
+        "operationId": "host_towns",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TownSearchIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TownFoundOut"
+                  },
+                  "title": "Response",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "The US towns whose name starts with what the host typed"
+      }
+    },
+    "/api/invitations": {
+      "get": {
+        "operationId": "invitations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "This browser's own invitations: those it opened by their links"
+      }
+    },
+    "/api/invitations/open": {
+      "post": {
+        "description": "The server decides what the tile opens: host mode of it, while its host entry fits the row's host code now, or\nits guest page. Host mode of another invitation is put away: it stays on the list.",
+        "operationId": "invitation_open",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenedIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChosenOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Make one of this browser's own invitations the open one"
+      }
+    },
+    "/api/invitations/remove": {
+      "post": {
+        "description": "Only this browser forgets it, both its entries: the reply stays, and so does the browser's tie to the reply. When\nit is the one open, as a guest or in host mode, this browser no longer opens it either.",
+        "operationId": "invitation_remove",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenedIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "Take one invitation off this browser's own list, in this browser alone"
+      }
+    },
+    "/api/invite": {
+      "get": {
+        "operationId": "invite",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "The invitation a guest sees"
+      }
+    },
+    "/api/keepalive": {
+      "get": {
+        "description": "The site's host calls this once a day with the site's secret. It needs no link: the secret is its key.\nOne small read is activity enough for a free database, which is paused after about a week with none. Then the\nday's cleanup runs (`cleanup.py`).",
+        "operationId": "keepalive",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AwakeOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          }
+        },
+        "summary": "The daily call that keeps the database awake"
+      }
+    },
+    "/api/reply": {
+      "post": {
+        "operationId": "reply",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReplyIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SavedOut"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorOut"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefusedOut"
+                }
+              }
+            },
+            "description": "Conflict"
+          }
+        },
+        "summary": "Save a household's reply"
+      }
+    }
+  },
+  "servers": []
+}

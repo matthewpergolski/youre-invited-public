@@ -1,0 +1,6 @@
+#!/bin/sh
+# Before every push: the linters and the unit tests, on the commit that is pushed, unless they passed on its files already (PUSH_CHECK_FULL=1 git push runs them anyway).
+# Switch it on once for each clone: README.md, under "Test it", says how.
+# What it decides and runs is in tools/push_check.py. Git gives the refs to push on standard input.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+exec uv run tools/push_check.py

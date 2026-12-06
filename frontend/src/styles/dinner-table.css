@@ -1,0 +1,136 @@
+/* The dinner table: every dish so far, on a wooden top. */
+.table-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 6px;
+  /* The line under the table is clear of its shadow, which would darken the card behind its words. */
+  margin: 1rem 0 1.4rem;
+  padding: 1.1rem 0.5rem 1rem;
+  list-style: none;
+  border-radius: 22px;
+  /* Dark enough for the plates' words: cream is 6 to 1 on it, and a household's own blue-green 5 to 1. */
+  background: repeating-linear-gradient(90deg, #85521f 0 46px, #774a1b 46px 48px);
+  box-shadow:
+    inset 0 0 0 6px #6b3f15,
+    0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* A table for two (an event for one person): a small round top, in the middle, with room for the host and the guest. */
+.table-top.for-two {
+  max-width: 15rem;
+  margin-inline: auto;
+  padding: 1.4rem 0.5rem;
+  border-radius: 50% / 40%;
+}
+
+/* A seat is as wide as its plate, or as the longest word of its dish where that is wider, and never wider than the
+   table. */
+.table-top > li {
+  max-width: 100%;
+}
+
+.plate {
+  width: min-content;
+  min-width: 5.6rem;
+  max-width: 100%;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: center;
+  color: #fff6e6;
+  cursor: pointer;
+}
+
+/* The room under a plate holds its widest glow: a household's own plate, made larger by a tap, at the top of its
+   breath, reaches about 14 px past its edge. The words under it keep the wood behind them. */
+.plate svg {
+  display: block;
+  width: 4.2rem;
+  height: 4.2rem;
+  margin: 0 auto calc(0.35rem + 9px);
+  padding: 0.5rem;
+  border-radius: 50%;
+  background: #f0dfc0;
+  box-shadow:
+    0 0 0 3px #e9dcc6,
+    0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.plate .what {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+/* The family's name, on one line: a name wider than the plate ends in "…", and does not make the plate wider. The
+   plate's name says it whole, and a tap says it under the table. */
+.plate .who {
+  display: block;
+  contain: inline-size;
+  margin-top: 0.1rem;
+  font-size: 0.76rem;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The table is the same wood in every look: the ring has the plate's own light words' colour. */
+.plate:focus-visible {
+  outline: 2px solid #fff6e6;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.plate.picked svg {
+  box-shadow:
+    0 0 0 4px #fffaf3,
+    0 4px 8px rgba(0, 0, 0, 0.3);
+  transform: scale(1.06);
+}
+
+.plate.host svg {
+  box-shadow:
+    0 0 0 3px #f3d7a4,
+    0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* This household's own plates: a blue-green ring that breathes. The wood holds no blue, so it stands out. */
+.plate.mine svg {
+  box-shadow:
+    0 0 0 4px #5ee6f2,
+    0 0 0 7px rgba(94, 230, 242, 0.5),
+    0 4px 10px rgba(0, 0, 0, 0.3);
+  animation: glow 2.2s ease-in-out infinite;
+}
+
+.plate.mine .who {
+  color: #8ff1fa;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes glow {
+  50% {
+    box-shadow:
+      0 0 0 4px #5ee6f2,
+      0 0 0 13px rgba(94, 230, 242, 0),
+      0 4px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.plate.landing {
+  animation: land 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) scale(1.25);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

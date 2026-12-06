@@ -1,0 +1,372 @@
+<title>__TITLE__</title>
+<style>
+/* Layout: a drafting sheet. A title block, the drawing with its controls, a detail card under it, then the tables. */
+:root {
+  --paper: #f2f5f9;
+  --sheet: #ffffff;
+  --ink: #16263a;
+  --ink-soft: #52637a;
+  --line: #b9c5d6;
+  --draft: #2457b2;       /* drafting blue: structure, selection */
+  --draft-wash: #e4ecf9;
+  --swap: #a8690a;        /* a part built to be swapped */
+  --swap-wash: #fbf0d9;
+  --fixed: #6b7686;
+  --lit: #0f7a5c;         /* a part in the chosen highlight */
+  --lit-wash: #dff3ec;
+  /* The reader's own fonts: the page asks nothing of the network, so it opens the same with no connection. */
+  --display: "Avenir Next Condensed", "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d1826; --sheet: #132235; --ink: #e6edf7; --ink-soft: #9db0c8; --line: #34496a;
+    --draft: #7fb0ff; --draft-wash: #1b3355; --swap: #f0b955; --swap-wash: #3a2e14;
+    --fixed: #8a97ab; --lit: #5fd3ae; --lit-wash: #123a30; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d1826; --sheet: #132235; --ink: #e6edf7; --ink-soft: #9db0c8; --line: #34496a;
+  --draft: #7fb0ff; --draft-wash: #1b3355; --swap: #f0b955; --swap-wash: #3a2e14;
+  --fixed: #8a97ab; --lit: #5fd3ae; --lit-wash: #123a30; color-scheme: dark;
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--body); }
+[hidden] { display: none !important; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-inline: 20px; padding-block: 28px 56px; display: grid; gap: 26px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1 { font: 600 2.1rem/1.1 var(--display); letter-spacing: 0.01em; }
+h2 { font: 600 1.35rem/1.2 var(--display); letter-spacing: 0.02em; }
+p { margin: 0; }
+.label { font: 500 0.72rem/1.3 var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); }
+
+.titleblock { display: grid; grid-template-columns: 1fr auto; gap: 18px 32px; align-items: end; padding-bottom: 18px; border-bottom: 2px solid var(--ink); }
+.titleblock p { max-width: 62ch; color: var(--ink-soft); margin-top: 8px; }
+.stamp { display: grid; grid-template-columns: auto auto; gap: 2px 14px; margin: 0; font: 400 0.8rem/1.45 var(--mono); border: 1px solid var(--line); padding: 10px 14px; background: var(--sheet); }
+.stamp dt { color: var(--ink-soft); } .stamp dd { margin: 0; }
+@media (max-width: 720px) { .titleblock { grid-template-columns: 1fr; } }
+
+.controls { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+.group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.group > .label { margin-right: 4px; }
+button.chip { font: 500 0.86rem/1 var(--body); color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 3px; padding: 8px 12px; cursor: pointer; }
+button.chip:hover { border-color: var(--draft); }
+button.chip[aria-pressed="true"] { background: var(--draft); border-color: var(--draft); color: var(--sheet); }
+button.chip.swapchip[aria-pressed="true"] { background: var(--swap); border-color: var(--swap); }
+button.chip.mark[aria-pressed="true"] { background: var(--lit); border-color: var(--lit); }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--draft); outline-offset: 2px; }
+
+.board { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.viewnote { color: var(--ink-soft); max-width: 78ch; }
+.drawing { background: var(--sheet); border: 1px solid var(--line); min-width: 0; }
+.scroll { overflow-x: auto; }
+svg.map { display: block; width: 100%; height: auto; font-family: var(--body); }
+.hint { padding: 9px 14px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.86rem; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; }
+.hint p { flex: 1 1 28ch; min-width: 0; }
+.hint strong { font-weight: 600; color: var(--ink); }
+.zoom { display: flex; gap: 4px; align-items: center; }
+.zoom button { font: 600 0.95rem/1 var(--mono); min-width: 2.1rem; padding: 6px 8px; color: var(--ink); background: var(--sheet); border: 1px solid var(--line); border-radius: 3px; cursor: pointer; }
+.zoom button:hover { border-color: var(--draft); }
+.zoom button:disabled { opacity: 0.4; cursor: default; }
+.lane-title { font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; fill: var(--ink-soft); }
+.frame { fill: none; stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 7 4; }
+.frame-title { font: 500 11.5px var(--mono); fill: var(--ink-soft); }
+.wire { stroke: var(--ink-soft); stroke-width: 1.3; fill: none; }
+.wire.lit { stroke: var(--draft); stroke-width: 2; }
+/* The dashes that move along a lit wire, in the direction it runs. Drawn over the wire, in the sheet's colour. */
+.flow { stroke: var(--sheet); stroke-width: 1.6; fill: none; stroke-dasharray: 4 10; stroke-linecap: butt; display: none; }
+.flow.lit { stroke-width: 2.2; stroke-dasharray: 5 9; }
+@media (prefers-reduced-motion: no-preference) {
+  .flow { display: inline; animation: flow 0.9s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -14; } }
+}
+.wire-label { font: 400 11px var(--body); fill: var(--ink-soft); }
+.wire-label.lit { fill: var(--draft); font-weight: 600; }
+.wire-bg { fill: var(--sheet); }
+.node { cursor: pointer; }
+.node rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.4; }
+.node.person rect, .node.outside rect { stroke-width: 1.1; }
+.node .name { font: 600 14px var(--body); fill: var(--ink); }
+.node .sub { font: 400 11.5px var(--body); fill: var(--ink-soft); }
+.node .tag { font: 600 9.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink-soft); }
+.node.seam rect { stroke: var(--swap); stroke-width: 2; stroke-dasharray: 6 3; }
+.node.seam .tag { fill: var(--swap); }
+.node.selected rect { fill: var(--draft-wash); stroke: var(--draft); stroke-width: 2.4; stroke-dasharray: none; }
+.map.show-swap .node:not(.seam) { opacity: 0.32; }
+.map.show-swap .node.seam rect { fill: var(--swap-wash); }
+.map.show-mark .node:not(.lit) { opacity: 0.3; }
+.map.show-mark .node.lit rect { fill: var(--lit-wash); stroke: var(--lit); stroke-width: 2.2; stroke-dasharray: none; }
+.map.show-swap .wire, .map.show-mark .wire, .map.show-swap .wire-label, .map.show-mark .wire-label, .map.show-swap .flow, .map.show-mark .flow { opacity: 0.35; }
+@media (prefers-reduced-motion: no-preference) { .node, .wire, .wire-label { transition: opacity 0.18s ease; } }
+
+.detail { background: var(--sheet); border: 1px solid var(--line); border-top: 4px solid var(--draft); padding: 18px 18px 20px; display: grid; gap: 14px; }
+.detail .head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.detail h3 { font: 600 1.25rem/1.2 var(--display); letter-spacing: 0.02em; }
+.detail dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 26px; }
+.detail dl > div { min-width: 0; }
+.detail dt { font: 500 0.7rem/1.3 var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 2px; }
+.detail dd { margin: 0; font-size: 0.95rem; overflow-wrap: anywhere; }
+.detail dd.files { font: 400 0.84rem/1.5 var(--mono); }
+.pill { display: inline-block; font: 600 0.7rem/1 var(--mono); letter-spacing: 0.07em; text-transform: uppercase; padding: 5px 8px; border-radius: 2px; border: 1px solid currentColor; }
+.pill.swap { color: var(--swap); background: var(--swap-wash); }
+.pill.fixed { color: var(--fixed); }
+.pill.mark { color: var(--lit); background: var(--lit-wash); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.marknote { background: var(--lit-wash); border-left: 4px solid var(--lit); padding: 12px 16px; font-size: 0.95rem; }
+.marknote strong { font-weight: 600; }
+
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 22px; }
+.card { background: var(--sheet); border: 1px solid var(--line); border-top: 4px solid var(--draft); padding: 18px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.card.easy { border-top-color: var(--swap); } .card.hard { border-top-color: var(--fixed); }
+.tablebox { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th { text-align: left; font: 500 0.7rem/1.3 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); padding: 0 12px 8px 0; border-bottom: 1px solid var(--ink-soft); }
+td { vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); }
+td:first-child { font-weight: 600; min-width: 9.5rem; }
+tr:last-child td { border-bottom: 0; }
+.rule { border-left: 4px solid var(--draft); padding: 4px 0 4px 16px; max-width: 70ch; }
+</style>
+<!--body-->
+<div class="wrap">
+  <header class="titleblock">
+    <div>
+      <div class="label">Architecture map</div>
+      <h1 id="title"></h1>
+      <p id="about"></p>
+    </div>
+    <dl class="stamp" id="stamp"></dl>
+  </header>
+
+  <div class="controls">
+    <div class="group" role="group" aria-label="Which drawing" id="views"><span class="label">Drawing</span></div>
+    <div class="group" role="group" aria-label="Highlight" id="marks"><span class="label">Highlight</span></div>
+  </div>
+
+  <div class="marknote" id="marknote" hidden></div>
+
+  <div class="board">
+    <p class="viewnote" id="viewnote" hidden></p>
+    <div class="drawing">
+      <div class="scroll"><svg class="map" id="map" role="group" aria-label="Architecture drawing"></svg></div>
+      <div class="hint">
+        <p><strong>An arrow runs from the part that starts a talk to the part it calls.</strong> The answer comes back along the same wire. Select a box to read what it is; its own wires turn blue. Dashed amber outline: a part built to be swapped. Dashed grey frame: one deployed unit. A question mark: the reader of the code was not sure.</p>
+        <div class="zoom" role="group" aria-label="Size of the drawing">
+          <button type="button" id="zoom-out" aria-label="Smaller">&minus;</button>
+          <button type="button" id="zoom-fit">Fit</button>
+          <button type="button" id="zoom-in" aria-label="Larger">+</button>
+        </div>
+      </div>
+    </div>
+    <section class="detail" id="detail" aria-live="polite"></section>
+  </div>
+
+  <div class="cols" id="tables"></div>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(() => {
+  // The model and where each box and wire goes are worked out when the page is built. This script only draws.
+  const { model, layouts, built } = JSON.parse(document.getElementById("data").textContent);
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (name, attrs = {}, text) => {
+    const node = document.createElementNS(NS, name);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const html = (name, className, text) => {
+    const node = document.createElement(name);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  const cut = (text, room, perChar) => (text.length * perChar <= room ? text : `${text.slice(0, Math.max(1, Math.floor(room / perChar) - 1))}…`);
+
+  const map = document.getElementById("map");
+  const state = { view: 0, swap: false, mark: null, selected: null, flow: true, zoom: 1 };
+  const view = () => model.views[state.view];
+
+  document.getElementById("title").textContent = model.title;
+  document.getElementById("about").textContent = model.about || "";
+  const stamp = document.getElementById("stamp");
+  const fact = (term, text) => stamp.append(html("dt", "", term), html("dd", "", text));
+  fact("Built", built);
+  fact("Views", String(model.views.length));
+  fact("Parts", String(model.views.reduce((sum, one) => sum + one.parts.length, 0)));
+
+  function drawControls() {
+    const views = document.getElementById("views");
+    views.replaceChildren(html("span", "label", "Drawing"));
+    model.views.forEach((one, index) => {
+      const chip = html("button", "chip", one.name);
+      chip.setAttribute("aria-pressed", String(index === state.view));
+      chip.addEventListener("click", () => set({ view: index, swap: false, mark: null, selected: null }));
+      views.append(chip);
+    });
+    views.hidden = model.views.length < 2;
+    const marks = document.getElementById("marks");
+    marks.replaceChildren(html("span", "label", "Highlight"));
+    if (view().parts.some((part) => part.swap)) {
+      const chip = html("button", "chip swapchip", "Built to be swapped");
+      chip.setAttribute("aria-pressed", String(state.swap));
+      chip.addEventListener("click", () => set({ swap: !state.swap, mark: null }));
+      marks.append(chip);
+    }
+    for (const mark of view().highlights || []) {
+      const chip = html("button", "chip mark", mark.name);
+      chip.setAttribute("aria-pressed", String(state.mark === mark.id));
+      chip.addEventListener("click", () => set({ mark: state.mark === mark.id ? null : mark.id, swap: false }));
+      marks.append(chip);
+    }
+    if ((view().wires || []).length) {
+      // Every wire shows which way it runs, with dashes that move. This switch stills them.
+      const chip = html("button", "chip", "Moving wires");
+      chip.setAttribute("aria-pressed", String(state.flow));
+      chip.addEventListener("click", () => set({ flow: !state.flow }));
+      marks.append(chip);
+    }
+    marks.hidden = marks.children.length < 2;
+    const note = document.getElementById("marknote");
+    const chosen = (view().highlights || []).find((mark) => mark.id === state.mark);
+    note.hidden = !chosen;
+    if (chosen) note.replaceChildren(html("strong", "", `${chosen.name}. `), document.createTextNode(chosen.note || ""));
+    const viewNote = document.getElementById("viewnote");
+    viewNote.hidden = !view().note;
+    viewNote.textContent = view().note || "";
+  }
+
+  function draw() {
+    const current = view();
+    const drawn = layouts[current.id];
+    const lit = new Set(((current.highlights || []).find((mark) => mark.id === state.mark) || {}).parts || []);
+    if (!current.parts.some((part) => part.id === state.selected)) state.selected = (current.parts.find((part) => (part.kind || "part") === "part") || current.parts[0]).id;
+    map.replaceChildren();
+    map.setAttribute("viewBox", `0 0 ${drawn.width} ${drawn.height}`);
+    // "Fit" is the drawing as wide as its sheet (and no smaller than can be read). Larger, it scrolls in its box.
+    map.style.width = `${state.zoom * 100}%`;
+    map.style.minWidth = `${Math.round(Math.min(drawn.width, 900) * state.zoom)}px`;
+    document.getElementById("zoom-out").disabled = state.zoom <= 0.61;
+    document.getElementById("zoom-in").disabled = state.zoom >= 2.39;
+    document.getElementById("zoom-fit").disabled = state.zoom === 1;
+    const defs = svg("defs");
+    const tip = svg("marker", { id: "tip", viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" });
+    tip.append(svg("path", { d: "M0 0 L10 5 L0 10 z", fill: "context-stroke" }));
+    defs.append(tip);
+    map.append(defs);
+    for (const lane of drawn.lanes) map.append(svg("text", { x: lane.x, y: 26, class: "lane-title" }, lane.title));
+    for (const frame of drawn.frames) {
+      map.append(svg("rect", { x: frame.x, y: frame.y, width: frame.w, height: frame.h, class: "frame" }));
+      map.append(svg("text", { x: frame.x + 12, y: frame.y + 20, class: "frame-title" }, cut(frame.title, frame.w - 24, 7)));
+    }
+    // Every wire has dashes that move the way it runs: from the box that starts the talk to the box it calls.
+    // The wires of the selected box are lit as well, and drawn last, so they lie over the others.
+    const lights = (wire) => wire.from === state.selected || wire.to === state.selected;
+    for (const wire of [...drawn.wires].sort((one, two) => lights(one) - lights(two))) {
+      const points = wire.pts.map((point) => point.join(",")).join(" ");
+      const on = lights(wire);
+      map.append(svg("polyline", { points, class: on ? "wire lit" : "wire", "marker-end": "url(#tip)" }));
+      if (state.flow) map.append(svg("polyline", { points, class: on ? "flow lit" : "flow" }));
+      if (wire.labelAt) {
+        const width = wire.label.length * (on ? 6.3 : 5.9) + 8;
+        map.append(svg("rect", { x: wire.labelAt[0] - width / 2, y: wire.labelAt[1] - 11, width, height: 13, class: "wire-bg" }));
+        map.append(svg("text", { x: wire.labelAt[0], y: wire.labelAt[1], class: on ? "wire-label lit" : "wire-label", "text-anchor": "middle" }, wire.label));
+      }
+    }
+    for (const part of current.parts) {
+      const box = drawn.nodes[part.id];
+      const classes = ["node", part.kind || "part", part.swap ? "seam" : "", part.id === state.selected ? "selected" : "", lit.has(part.id) ? "lit" : ""].filter(Boolean).join(" ");
+      const group = svg("g", { class: classes, tabindex: "0", role: "button", "aria-label": `${part.name}${part.sub ? `: ${part.sub}` : ""}` });
+      group.append(svg("title", {}, part.sub ? `${part.name}: ${part.sub}` : part.name));
+      group.append(svg("rect", { x: box.x, y: box.y, width: box.w, height: box.h, rx: part.kind === "person" ? 32 : 3 }));
+      const left = box.x + (part.kind === "person" ? 20 : 12);
+      const room = box.w - (part.kind === "person" ? 40 : 24) - (part.swap || part.unsure ? 30 : 0);
+      group.append(svg("text", { x: left, y: box.y + 27, class: "name" }, cut(part.name, room, 7.4)));
+      if (part.sub) group.append(svg("text", { x: left, y: box.y + 45, class: "sub" }, cut(part.sub, box.w - (part.kind === "person" ? 40 : 24), 5.9)));
+      const tag = [part.swap ? "swap" : "", part.unsure ? "?" : ""].filter(Boolean).join(" ");
+      if (tag) group.append(svg("text", { x: box.x + box.w - 10, y: box.y + 15, class: "tag", "text-anchor": "end" }, tag));
+      const choose = () => set({ selected: part.id });
+      group.addEventListener("click", choose);
+      group.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          choose();
+        }
+      });
+      map.append(group);
+    }
+    map.classList.toggle("show-swap", state.swap);
+    map.classList.toggle("show-mark", Boolean(state.mark));
+    describe(current.parts.find((part) => part.id === state.selected));
+  }
+
+  function describe(part) {
+    const current = view();
+    const name = (id) => current.parts.find((one) => one.id === id).name;
+    const row = (term, text, className) => {
+      const pair = html("div");
+      pair.append(html("dt", "", term), html("dd", className || "", text));
+      return pair;
+    };
+    const pills = html("div", "pills");
+    if (part.kind === "person") pills.append(html("span", "pill fixed", "A person"));
+    else if (part.kind === "outside") pills.append(html("span", "pill fixed", "Outside the repo"));
+    if (part.swap) pills.append(html("span", "pill swap", "Built to be swapped"));
+    if (part.unsure) pills.append(html("span", "pill fixed", "Not sure"));
+    for (const mark of current.highlights || []) if ((mark.parts || []).includes(part.id)) pills.append(html("span", "pill mark", mark.name));
+    const list = html("dl");
+    list.append(row("What it is", part.what));
+    if (part.knows) list.append(row("What it knows", part.knows));
+    if (part.swap) list.append(row("To swap it", part.swap));
+    if (part.then) list.append(row(part.thenLabel || "Then", part.then));
+    // The same thing the lit wires show, in words: what goes out of this part, and what comes in to it.
+    const goes = (current.wires || []).filter((wire) => wire.from === part.id).map((wire) => `${name(wire.to)}${wire.label ? ` (${wire.label})` : ""}`);
+    const comes = (current.wires || []).filter((wire) => wire.to === part.id).map((wire) => `${name(wire.from)}${wire.label ? ` (${wire.label})` : ""}`);
+    if (goes.length) list.append(row("Goes to", goes.join("; ")));
+    if (comes.length) list.append(row("Comes from", comes.join("; ")));
+    if ((part.files || []).length) list.append(row("Files", part.files.join("\n"), "files"));
+    const head = html("div", "head");
+    head.append(html("h3", "", part.name), pills);
+    document.getElementById("detail").replaceChildren(head, list);
+    for (const dd of document.querySelectorAll("#detail dd.files")) dd.style.whiteSpace = "pre-line";
+  }
+
+  function drawTables() {
+    const box = document.getElementById("tables");
+    for (const table of model.tables || []) {
+      const card = html("section", `card ${table.tone || ""}`.trim());
+      card.append(html("h2", "", table.title));
+      const grid = html("table");
+      const headRow = html("tr");
+      for (const cell of table.head) headRow.append(html("th", "", cell));
+      const head = html("thead");
+      head.append(headRow);
+      const body = html("tbody");
+      for (const cells of table.rows) {
+        const tr = html("tr");
+        for (const cell of cells) tr.append(html("td", "", cell));
+        body.append(tr);
+      }
+      grid.append(head, body);
+      const scroller = html("div", "tablebox");
+      scroller.append(grid);
+      card.append(scroller);
+      if (table.note) card.append(html("p", "rule", table.note));
+      box.append(card);
+    }
+    box.hidden = !(model.tables || []).length;
+  }
+
+  function set(change) {
+    Object.assign(state, change);
+    drawControls();
+    draw();
+  }
+  const zoom = (to) => set({ zoom: Math.round(Math.max(0.6, Math.min(2.4, to)) * 100) / 100 });
+  document.getElementById("zoom-out").addEventListener("click", () => zoom(state.zoom - 0.2));
+  document.getElementById("zoom-in").addEventListener("click", () => zoom(state.zoom + 0.2));
+  document.getElementById("zoom-fit").addEventListener("click", () => zoom(1));
+  drawTables();
+  set({});
+})();
+</script>

@@ -1,0 +1,46 @@
+@import "./themes/colours.generated.css";
+
+/* The page's styles, one file for each part, in the order of the cascade: a later rule wins over an earlier one of the
+   same weight. A rule goes in the file of its part. tools/affected_specs.py (STYLE_PARTS) says what each part styles. */
+@import "./styles/base.css";
+@import "./styles/card.css";
+@import "./styles/card-top.css";
+@import "./styles/countdown.css";
+@import "./styles/card-foot.css";
+@import "./styles/speech.css";
+@import "./styles/thanks-turkey.css";
+@import "./styles/card-lines.css";
+@import "./styles/form.css";
+@import "./styles/dishes.css";
+@import "./styles/thanks.css";
+@import "./styles/dinner-table.css";
+@import "./styles/calendar.css";
+@import "./styles/answers-card.css";
+@import "./styles/scene.css";
+@import "./styles/reveal.css";
+@import "./styles/page-room.css";
+@import "./styles/flight.css";
+@import "./styles/landed.css";
+@import "./styles/reduced-motion.css";
+@import "./styles/host-bar.css";
+@import "./styles/invitations.css";
+@import "./styles/way-back.css";
+@import "./styles/new-invitation.css";
+@import "./styles/feedback.css";
+@import "./styles/host-panels.css";
+@import "./styles/event-picture.css";
+@import "./styles/panel-title.css";
+@import "./styles/links.css";
+@import "./styles/buttons.css";
+@import "./styles/links-buttons.css";
+@import "./styles/panel-heads.css";
+@import "./styles/replies.css";
+@import "./styles/host-tools.css";
+@import "./styles/standing.css";
+@import "./styles/menu.css";
+@import "./styles/questions.css";
+@import "./styles/event-panel.css";
+@import "./styles/replies-head.css";
+@import "./styles/menu-count.css";
+@import "./styles/look-picker.css";
+@import "./styles/practice.css";

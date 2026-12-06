@@ -1,0 +1,577 @@
+/* ---- The practice page's bar (PracticePage.tsx): the admin's tools, apart from the card and from the look. It is in
+   the graphite and the serif of the host's list in every look, light or dark, and over the opening flight, so that
+   the way back, the look, and Start over are always in reach. It gives the site's own names to its graphite, so that
+   the look picker in it wears them. Wide (from 1200 pixels) its line holds the invitation and its actions; narrow, it
+   is the way back, the look, and More. ---- */
+body:has(.practice-bar) {
+  --practice-bar: 3.5rem;
+}
+
+.practice-bar {
+  --card: #fbfbfc;
+  --panel: #f1f3f5;
+  --field: #ffffff;
+  --ink: #20262e;
+  --soft-text: #47505c;
+  --quiet-text: #5a6370;
+  --line: rgba(32, 38, 46, 0.38);
+  --line-soft: rgba(32, 38, 46, 0.14);
+  --practice-strong: #2c343e;
+  --practice-strong-words: #ffffff;
+  --practice-chosen: #ffffff;
+  --practice-shade: rgba(20, 24, 30, 0.18);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: var(--practice-bar);
+  padding: 0 16px;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--card);
+  color: var(--ink);
+  font: 1rem / 1.2 var(--serif);
+  box-shadow: 0 8px 20px -12px var(--practice-shade);
+}
+
+:root[data-theme="dark"] .practice-bar {
+  --card: #1f252d;
+  --panel: #282f38;
+  --field: #2a313a;
+  --ink: #eef0f3;
+  --soft-text: #c4cad3;
+  --quiet-text: #a3acb8;
+  --line: rgba(238, 240, 243, 0.34);
+  --line-soft: rgba(238, 240, 243, 0.14);
+  --practice-strong: #d6dadf;
+  --practice-strong-words: #1a1f26;
+  --practice-chosen: #3a434e;
+  --practice-shade: rgba(0, 0, 0, 0.5);
+}
+
+.practice-bar :focus-visible,
+.practice-email :focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.practice-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.practice-space {
+  flex: 1;
+}
+
+/* "Practice" in small capitals, as host mode's "Host mode", at the bar's start. */
+.practice-mark {
+  flex: none;
+  margin: 0 6px 0 10px;
+  color: var(--soft-text);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  line-height: 24px;
+  text-transform: uppercase;
+}
+
+/* The look is the bar's one bold control. It grows with its words, as the fields do, so that larger text stays in it. */
+.practice-bar .look-open {
+  max-width: 21rem;
+  height: auto;
+  min-height: 44px;
+}
+
+/* A field of the invitation, as the look's button is: its name, quiet, over its value. The list lies under the name, so
+   that a press anywhere on the field opens it. */
+.practice-field {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.practice-field-name,
+.practice-field-list {
+  grid-area: 1 / 1;
+}
+
+.practice-field-name {
+  z-index: 1;
+  align-self: start;
+  margin: 0;
+  padding: 0.3rem 0 0 0.75rem;
+  color: var(--quiet-text);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* 16px: a phone zooms the page in for a smaller list. */
+.practice-field-list {
+  min-height: 42px;
+  padding: 1rem 2rem 0.2rem 0.75rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  appearance: none;
+  cursor: pointer;
+}
+
+.practice-field-caret {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--soft-text);
+  pointer-events: none;
+  translate: 0 -50%;
+}
+
+.practice-button,
+.practice-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.practice-toggle {
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.practice-button svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+/* A button's words over a quiet hint: Reopen. */
+.practice-two-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+}
+
+.practice-two-lines small {
+  color: var(--quiet-text);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+@media (hover: hover) {
+  .practice-button:hover,
+  .practice-toggle:hover,
+  .practice-more-open:hover {
+    background: var(--panel);
+  }
+
+  .practice-field:hover {
+    border-color: var(--line);
+  }
+}
+
+/* A switch's track: hollow while it is off, filled with its knob over to the right while it is on. */
+.practice-track {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--quiet-text);
+  border-radius: 999px;
+  transition: background-color 0.15s;
+}
+
+.practice-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--quiet-text);
+  transition: transform 0.15s;
+}
+
+.practice-toggle[aria-checked="true"] .practice-track {
+  border-color: var(--practice-strong);
+  background: var(--practice-strong);
+}
+
+.practice-toggle[aria-checked="true"] .practice-track::after {
+  background: var(--practice-strong-words);
+  transform: translateX(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .practice-track,
+  .practice-track::after {
+    transition: none;
+  }
+}
+
+/* Light or dark: two parts in a tray, the chosen one raised. */
+.practice-scheme {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--line-soft);
+  border-radius: 11px;
+  background: var(--panel);
+}
+
+.practice-scheme label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--soft-text);
+  cursor: pointer;
+}
+
+.practice-scheme label:has(input:checked) {
+  border-color: var(--line-soft);
+  background: var(--practice-chosen);
+  color: var(--ink);
+  box-shadow: 0 1px 2px var(--practice-shade);
+}
+
+.practice-scheme label:has(input:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* The radio button itself lies over its part, unseen: a press anywhere on the part presses it. */
+.practice-scheme input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.practice-scheme svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* The flight lies over the whole window: the bar stays over it. The card leaves room under the bar. */
+body:has(.practice-bar) .voyage {
+  top: var(--practice-bar);
+}
+
+/* Narrow: the look takes the room the two square buttons leave. */
+.practice-bar[data-layout="narrow"] {
+  padding: 0 8px;
+}
+
+.practice-bar[data-layout="narrow"] .practice-space {
+  display: none;
+}
+
+.practice-bar[data-layout="narrow"] .look-picker {
+  flex: 1 1 0;
+}
+
+/* The short list starts at the bar's foot, which grows with larger text: it ends 12 px above the screen's foot, as More
+   does. */
+.practice-bar[data-layout="narrow"] .look-menu {
+  max-height: calc(100dvh - var(--practice-bar) - 16px);
+}
+
+/* On a phone the short list is placed by the bar, as More is, not by the look's button, which starts after the way back:
+   so it stays inside the narrowest screen. Wider, it hangs from its button. */
+@media (max-width: 32.5rem) {
+  .practice-bar[data-layout="narrow"] .look-picker {
+    position: static;
+  }
+
+  .practice-bar[data-layout="narrow"] .look-menu {
+    top: calc(100% + 4px);
+    left: 8px;
+    width: min(20rem, calc(100% - 16px));
+  }
+}
+
+.practice-bar[data-layout="narrow"] .look-open {
+  width: 100%;
+  max-width: none;
+}
+
+/* A long name takes two lines of smaller words, so that it reads whole at 320 pixels. */
+@media (max-width: 720px) {
+  .practice-bar[data-layout="narrow"] .look-open-name {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.9rem;
+    line-height: 1.15;
+  }
+}
+
+/* With large text on the narrowest phone, the bar has no room for a long name's longest word at that size: the name
+   stops growing at 16 px, where the widest word of every look's name ("Housewarming") fits with room to spare. */
+.practice-bar[data-layout="narrow"] {
+  container: practice-bar / inline-size;
+}
+
+@container practice-bar (max-width: 12rem) {
+  .practice-bar[data-layout="narrow"] .look-open-name {
+    font-size: min(0.9rem, 16px);
+  }
+}
+
+/* More: a quiet button with its words, wide; narrow, a square with its three dots alone. */
+.practice-more-open {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.practice-more-open[aria-expanded="true"] {
+  border-color: var(--line-soft);
+  background: var(--panel);
+}
+
+.practice-bar[data-layout="narrow"] .practice-more-open {
+  width: 44px;
+  padding: 0;
+  border-color: var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.practice-bar[data-layout="narrow"] .practice-more-words {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* What More holds, as rows under the bar's right end, under small headings. It is placed by the bar, not by its
+   button, so that it stays inside the narrowest screen. */
+.practice-more {
+  position: absolute;
+  z-index: 45;
+  top: calc(100% + 4px);
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  width: min(330px, calc(100% - 16px));
+  max-height: calc(100dvh - var(--practice-bar) - 16px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+.practice-more[hidden] {
+  display: none;
+}
+
+.practice-more-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.practice-more-group + .practice-more-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.practice-more-group > legend,
+.practice-more-note {
+  margin: 0;
+  float: left;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px 4px;
+  color: var(--quiet-text);
+  font-size: 0.72rem;
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.practice-more-note {
+  font-size: 0.85rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.practice-more-row,
+.practice-more .practice-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 6px 0 10px;
+}
+
+.practice-more .practice-button {
+  justify-content: flex-start;
+  min-height: 48px;
+  gap: 10px;
+  white-space: normal;
+}
+
+/* In More, a field is a row: its name at the start, the list at the end, in a tray as Light or dark is. */
+.practice-more .practice-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 6px 0 10px;
+  border: 0;
+  background: none;
+}
+
+.practice-more .practice-field-name {
+  padding: 0;
+  align-self: center;
+  color: var(--ink);
+  font-size: 1rem;
+  letter-spacing: normal;
+  text-transform: none;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.practice-more .practice-field-list {
+  min-height: 38px;
+  padding: 0 30px 0 10px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.practice-more .practice-field-caret {
+  right: 16px;
+}
+
+/* What each choice of a field does, quiet, under its row: Who's invited. */
+.practice-field-help {
+  margin: 0;
+  padding: 0 10px 8px;
+  color: var(--quiet-text);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+/* The reply email, over the page. Its own colours are the email's: the frame shows it as a mail app would. */
+.practice-email {
+  margin: auto;
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  box-sizing: border-box;
+  padding: 1rem;
+  border: 0;
+  border-radius: 12px;
+  background: #fbfbfc;
+  color: #20262e;
+  font:
+    1rem / 1.4 system-ui,
+    sans-serif;
+}
+
+:root[data-theme="dark"] .practice-email {
+  background: #1f252d;
+  color: #eef0f3;
+}
+
+.practice-email::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.practice-email-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.practice-email h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.practice-email p {
+  margin: 0.5rem 0 0.75rem;
+}
+
+.practice-email .practice-button {
+  border-color: currentcolor;
+  background: transparent;
+  color: inherit;
+}
+
+.practice-email iframe {
+  display: block;
+  width: 100%;
+  height: min(70dvh, 760px);
+  border: 0;
+  border-radius: 8px;
+}

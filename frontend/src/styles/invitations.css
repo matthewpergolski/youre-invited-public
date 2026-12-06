@@ -1,0 +1,508 @@
+/* The mark and the title. Where the title's longest word has no room beside the mark (a large text size), the title goes
+   under it. */
+.invitations-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+#invitations-title {
+  flex: 1 1 0;
+}
+
+.invitations-mark {
+  flex: none;
+  width: 2.5rem;
+  height: 1.75rem;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgba(20, 24, 30, 0.22);
+}
+
+/* Rows stand three times as far apart as a row and its Share: on a phone, Share under its row reads as part of it. */
+.invitations {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0.2rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.invitations button,
+.invitation-new button,
+.invitation-add,
+.invitation-practice,
+.invitation-leave {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.invitations button {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--panel);
+  color: inherit;
+}
+
+.invitations .invitation-share {
+  flex: 1 0 5.5rem;
+  min-height: 44px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.invitation-shared {
+  margin: 0;
+}
+
+.invitation-shared:not(:empty) {
+  margin-top: 0.3rem;
+}
+
+.invitation-name {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.invitation-day {
+  color: var(--quiet-text);
+  font-size: 0.92rem;
+}
+
+/* A guest's own list. Each tile wears its invitation's look: the picture an app shows for its link. On a phone the
+   picture stands over the words; on a wider screen, beside them. A tile is one card with an edge, as the admin's are:
+   its top is the button that opens it, and its foot holds Remove. */
+.opened-tile {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+.invitations .opened-choose {
+  display: grid;
+  grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  gap: 0.6rem 0.95rem;
+  align-items: center;
+  padding: 0.6rem;
+  border: 0;
+  border-radius: 13px 13px 0 0;
+  background: transparent;
+}
+
+.opened-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  border-radius: 6px;
+  /* Dark as every look's picture is, while it loads, and in Storybook, which serves no picture. */
+  background: #2b2a33;
+  box-shadow: 0 2px 6px rgba(20, 24, 30, 0.22);
+}
+
+.opened-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.opened-over {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.opened-reply {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+}
+
+/* Remove: a quiet word at the end of the tile's foot, as the admin's Hide is. At a large text size its lines end at the
+   tile's edge. */
+.invitations .opened-remove {
+  align-self: flex-end;
+  text-align: right;
+  min-height: 44px;
+  margin: 0 0.6rem 0.3rem;
+  padding: 0.45rem 0.6rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--quiet-text);
+  font-size: 0.92rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.invitations .opened-remove:hover:not(:disabled) {
+  color: inherit;
+}
+
+.opened-said {
+  margin: 0;
+}
+
+.opened-said:not(:empty) {
+  margin: 0.6rem 0 0.2rem;
+}
+
+/* Coming up and Earlier, each over its section of a list. A section's title stands apart from the tiles above it. */
+.links-title.list-section {
+  margin-top: 1.1rem;
+  font-weight: 600;
+}
+
+/* Earlier's title is a button, as Hidden is: the heading itself adds nothing to it. */
+.list-section-fold {
+  margin: 1.1rem 0 0.6rem;
+  font: inherit;
+}
+
+.list-nothing {
+  margin: 0.9rem 0 0.2rem;
+}
+
+@media (max-width: 34rem) {
+  .invitations .opened-choose {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The admin's list: a tile for each invitation, made of a guest tile's parts (the link picture, the name, the day), so
+   the two lists look like one family. One column on a phone; on a computer the card grows, and the tiles stand two or
+   three across. */
+@media (min-width: 56rem) {
+  .admin-list {
+    max-width: 60rem;
+  }
+
+  /* The ways to start a new one keep the width they had on the narrow card. */
+  .admin-list .invitation-new {
+    max-width: 29rem;
+  }
+}
+
+.admin-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.admin-tile {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--panel);
+}
+
+/* The tile's top is one button: a tap anywhere on the picture or the words opens that invitation. */
+.invitations .admin-choose {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.6rem 0.6rem 0.5rem;
+  border: 0;
+  border-radius: 13px 13px 0 0;
+  background: transparent;
+}
+
+.admin-choose:hover .opened-picture {
+  box-shadow: 0 4px 14px rgba(20, 24, 30, 0.32);
+}
+
+.invitations .admin-choose:focus-visible,
+.invitation-new .start-tile:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.admin-choose .opened-words {
+  padding: 0 0.25rem;
+}
+
+/* An invitation whose last day has passed keeps its look, faded: it is over. */
+.admin-tile.is-over .opened-picture {
+  filter: grayscale(0.75);
+}
+
+/* The state, on the picture's corner. The pictures are the same in both looks, so the mark is too: a solid backing,
+   so that its words read on any picture (admin-tiles.spec.ts measures them). */
+.admin-mark {
+  position: absolute;
+  top: 1.05rem;
+  left: 1.05rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: #20262e;
+  color: #fbfbfc;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.admin-mark.is-open {
+  background: #fbfbfc;
+  color: #20262e;
+}
+
+.admin-mark.is-open::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #23864f;
+}
+
+.admin-replies {
+  margin-top: 0.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-replies.is-none {
+  color: var(--quiet-text);
+  font-weight: 400;
+}
+
+.admin-no-number {
+  color: var(--quiet-text);
+  font-size: 0.92rem;
+}
+
+/* The look's name is said by the picture; the words are there for a screen reader. */
+.admin-look {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Share with guests and Share with its host side by side, each on one line; where the row has no room for both, one
+   under the other, each the full width. Hide comes last, on a line of its own at the row's end. */
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.6rem 0.6rem;
+}
+
+.admin-shares {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Hide is one tap with an Undo (spec 2026-11-24-hide-and-delete), so it is a quiet word, not a third button as strong as
+   the two shares: a slip of the thumb is less likely. */
+.invitations .admin-actions .admin-hide {
+  flex: 0 0 auto;
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding: 0.45rem 0.6rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--quiet-text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.invitations .admin-actions .admin-hide:hover:not(:disabled) {
+  color: inherit;
+}
+
+.admin-hide:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.invitations .admin-actions .invitation-share {
+  flex: 1 1 0;
+  background: var(--card);
+  /* With a large text size on a narrow phone, the words wrap between words, inside the tile or the row. */
+  white-space: normal;
+}
+
+/* Its width starts at its words, not at an equal share: the words keep to one line where they fit. */
+.invitations .admin-shares .invitation-share {
+  flex: 1 1 max-content;
+}
+
+.admin-tile .invitation-shared {
+  margin: 0 0.85rem;
+}
+
+.admin-tile .invitation-shared:not(:empty) {
+  margin: -0.15rem 0.85rem 0.7rem;
+}
+
+/* What a hide, a bring back, or a delete came to, over the tiles, with the hide's Undo. */
+.admin-said {
+  margin: 0;
+}
+
+.admin-said:not(:empty) {
+  margin: 0 0 0.75rem;
+  /* The Undo button on the words' baseline, not on a line made tall by its own height. */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+}
+
+.admin-undo,
+.admin-hidden-toggle,
+.list-fold {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.admin-undo:focus-visible,
+.admin-hidden-toggle:focus-visible,
+.list-fold:focus-visible,
+.admin-delete input:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* The hidden invitations, under the tiles: one small row each, with no picture. */
+.admin-hidden {
+  margin: 0 0 1rem;
+}
+
+.admin-hidden-rows {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-hidden-row {
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.admin-hidden-row .opened-words {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.85rem 0.2rem;
+}
+
+.admin-hidden-on {
+  color: var(--quiet-text);
+  font-size: 0.92rem;
+}
+
+.admin-kept {
+  align-self: center;
+  margin: 0;
+}
+
+/* The second step of a delete: what goes, the copy, and the typed name. */
+.admin-delete {
+  margin: 0 0.6rem 0.6rem;
+  padding: 0.6rem 0.25rem 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+.admin-delete p {
+  margin: 0 0 0.55rem;
+}
+
+.admin-delete .admin-delete-status:empty {
+  margin: 0;
+}
+
+.admin-delete-confirm {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.55rem;
+}
+
+/* 16px or more, or a phone zooms the page in. */
+.admin-delete input {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--card);
+  color: inherit;
+  font: inherit;
+  font-size: max(1rem, 16px);
+}
+
+.admin-delete .admin-actions {
+  padding: 0;
+}
+
+/* Once the typed name matches, the delete is plainly the dangerous one: the colour of what is refused, as its ground. */
+.invitations .admin-delete .admin-delete-go:enabled {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--card);
+}
+
+/* The menus a new invitation can start from: small pictures of the look it starts in. */
+.start-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr));
+  gap: 0.6rem;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.invitation-new .start-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.5rem 0.5rem 0.65rem;
+  background: var(--panel);
+}
+
+.start-words {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.15rem;
+}
+
+.start-from {
+  color: var(--quiet-text);
+  font-size: 0.85rem;
+}
+
+.start-menu {
+  overflow-wrap: normal;
+  font-weight: 600;
+}

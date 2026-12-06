@@ -1,0 +1,36 @@
+.card {
+  width: 100%;
+  max-width: 32rem;
+  overflow-wrap: break-word; /* a name too long for its line wraps; it does not run off the card */
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 1.7rem min(1.45rem, 23.2px) 1.4rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+}
+
+:root:not([data-occasion]) .card {
+  box-shadow:
+    0 1px 2px rgba(20, 24, 30, 0.12),
+    0 14px 36px rgba(20, 24, 30, 0.16);
+}
+
+.eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 0.35rem;
+}
+
+/* With large text on a phone, the heading stops growing where a word as long as "Thanksgiving" still fits its line. */
+.card h1 {
+  font-weight: normal;
+  font-size: clamp(min(2rem, 12vw), 8.4vw, 2.7rem);
+  line-height: 1.12;
+}
+
+.when {
+  margin-top: 0.45rem;
+  font-size: 1.2rem;
+}

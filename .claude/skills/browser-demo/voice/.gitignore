@@ -1,0 +1,2 @@
+# The environment that uv makes here is never committed.
+.venv/

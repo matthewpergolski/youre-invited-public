@@ -1,0 +1,227 @@
+/* ---- The top of Replies: the replies at a glance. ---- */
+/* Four number tiles in the countdown's style. The people at the table are the one in amber. Four tiles of one width,
+   each word whole and on one line; where the row has no room for the four so (a phone, a large text size), two over
+   two: a pair goes under the other, as the countdown's do. A pair is as wide as its wider word needs twice, so that
+   "not coming" never breaks. */
+.tiles {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0.9rem;
+}
+
+.tiles-pair {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  list-style: none;
+}
+
+/* Two tiles side by side, each word on one line, need about 12rem ("not coming" twice), which a phone with a large
+   text size does not have: below it, a tile has a row of its own, in the same order. */
+@container (max-width: 12rem) {
+  .tiles-pair {
+    flex-basis: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The numbers stay at the top, on one line across the tiles. Each word stands in the middle of the space under its
+   number, so that a tile as tall as a taller one has no empty foot. */
+.tiles li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.55rem 0.2rem 0.5rem;
+  border-radius: 12px;
+  background: linear-gradient(to bottom, var(--tile-top), var(--tile-bottom));
+  color: var(--cream);
+  text-align: center;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.18),
+    inset 0 0 0 1px var(--tile-edge);
+}
+
+/* A tile that chooses the families of the list: the whole tile is its button. The chosen one has a ring. */
+.tiles .chooses {
+  padding: 0;
+}
+
+.tiles .chooses button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0.55rem 0.2rem 0.5rem;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tiles .chooses button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--amber);
+}
+
+.tiles b {
+  display: block;
+  font-weight: normal;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.tiles span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #d9c7a8;
+}
+
+/* The people at the table: a number of another kind than the three that count families. Light, with an edge.
+   Not amber: amber means "yours". */
+.tiles .people {
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.tiles .people span {
+  color: var(--soft-text);
+}
+
+/* The foot of Replies: the switch for the email about a reply. */
+.email-switch {
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.email-switch .switch {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.email-switch input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--amber-deep);
+}
+
+.email-switch .link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* The help link has the page's own colour for a link, not the browser's blue. */
+.email-switch a {
+  color: var(--accent-text);
+}
+
+.email-note:empty {
+  display: none;
+}
+
+/* The host of one invitation's own address for the email: the box, and its buttons under it. */
+.host-email {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0 0;
+  border: none;
+  border-top: 1px solid var(--line-soft);
+  min-width: 0;
+}
+
+.host-email legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.host-email-label {
+  display: block;
+  margin: 0.4rem 0 0.3rem;
+}
+
+.host-email .send-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* "Send the confirm email": the page's own text size, so that its words are one line on a 320 px phone. Outlined until
+   the box holds a valid address, then the amber one (HostEmail.tsx), of the same size, 44 px high. An outlined one stays outlined
+   under the pointer. */
+.host-email button[type="submit"] {
+  min-height: 44px;
+  margin-top: 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid transparent;
+  font-size: inherit;
+  letter-spacing: normal;
+}
+
+/* The site's outlined colours: the words of a filled button would be dark on the dark look's card. */
+.host-email button[type="submit"].open {
+  border-color: var(--accent-line);
+  background: transparent;
+  color: var(--accent-text);
+}
+
+.host-email .where {
+  overflow-wrap: anywhere;
+}
+
+/* Under the tiles: the two parts of the people at the table. */
+.at-table {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--soft-text);
+}
+
+/* A warning under that line: the total may be too high. In the colour of what is wrong. */
+.own-twice {
+  font-size: 0.9rem;
+  color: var(--bad);
+}
+
+/* The host's own household, over the guest list: a card as a family's is, with a box for its number behind Edit. */
+.own-household {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  margin-bottom: 6px;
+}
+
+/* The words that say whose row this is come right after the name, on one line where the row has room; where it has
+   none (a large text size), on a line of their own under the name, and the number under them. */
+.own-household .household-mark {
+  flex: 1 1 auto;
+}
+
+.own-household input {
+  width: 5.5rem;
+  padding: 0.3rem 0.5rem;
+  text-align: center;
+}
+
+/* How many were invited, and how many have not replied. */
+.invited-line b {
+  font-weight: normal;
+  font-style: italic;
+  color: var(--accent-text);
+}

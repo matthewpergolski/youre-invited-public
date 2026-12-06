@@ -1,0 +1,287 @@
+/* ---- The reveal: the card steps aside so that the house can be seen, then comes back up (scene.ts). ---- */
+
+.revealing .card {
+  animation: dip 2.9s ease both;
+  pointer-events: none;
+}
+
+.arriving .card {
+  animation: arrive 2.6s ease both;
+  pointer-events: none;
+}
+
+@keyframes dip {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  15% {
+    opacity: 0;
+    transform: translateY(42vh) rotate(2.5deg) scale(0.95);
+  }
+  66% {
+    opacity: 0;
+    transform: translateY(42vh) scale(0.95);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes arrive {
+  0%,
+  60% {
+    opacity: 0;
+    transform: translateY(42vh) scale(0.95);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Words on a picture, not on the card. The host can choose any picture, and sparks and clouds pass behind the words,
+   so the words bring their own ground: at this strength they pass 4.5 to 1 over pure white and over pure black, with
+   no look at the picture. One blurred layer, so that the edge fades with no line; it reaches past the words by more
+   than its blur, so that it is at full strength under them. The element must be positioned, with a z-index of its own.
+   Keep the words' colour opaque, and at least as light as the reveal's line (#ffe2a8). */
+.words-on-picture {
+  padding: 0.35em 0.5em;
+}
+
+.words-on-picture::before {
+  content: "";
+  position: absolute;
+  inset: -2.3em;
+  z-index: -1;
+  border-radius: 2.6em;
+  background: rgba(18, 18, 22, 0.68);
+  filter: blur(1em);
+}
+
+/* The words over the house while the card is away. On the welcome the mascot is beside them, and goes under them
+   where the screen has no room beside them: the row of the two wraps. */
+.encore {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: flex-end;
+  align-content: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  padding: 0 1.2rem 22vh;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.revealing .encore {
+  animation: encore 2.9s ease both;
+}
+
+.arriving .encore {
+  animation: encore-first 2.6s ease both;
+}
+
+@keyframes encore {
+  0%,
+  12% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  26%,
+  60% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  72%,
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes encore-first {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  16%,
+  54% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  68%,
+  100% {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}
+
+.encore-title {
+  font-size: clamp(2.1rem, 9.5vw, 4.4rem);
+  line-height: 1.08;
+  padding-block: 0.14em; /* the letters' own box is taller than this line: it stays on the words' ground */
+  color: #fff6e3;
+}
+
+/* Over the sparks and the shower, which pass behind the words' own ground. */
+.encore-words {
+  position: relative;
+  z-index: 1;
+}
+
+.encore-line {
+  margin-top: 0.6rem;
+  font-style: italic;
+  font-size: clamp(1rem, 4.2vw, 1.5rem);
+  color: #ffe2a8;
+}
+
+.encore-line:empty {
+  display: none;
+}
+
+/* The look's "Thank you" art on the welcome (components/Mascot.tsx). It pops up after the words, says its line, and
+   leaves with them: it is inside the words' layer, which fades. Its bubble is above it, inside its own box, and opens
+   away from the words: the row of the two keeps room for the bubble, and wraps where the screen has none. */
+.welcome-mascot {
+  display: none;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+}
+
+/* Its line is on the screen from 0.75 s, while the words are fully there (encore-first: 0.4 s to 1.4 s). */
+.arriving .welcome-mascot {
+  display: flex;
+  animation: pop-up 0.5s cubic-bezier(0.3, 1.6, 0.6, 1) 0.15s both;
+}
+
+/* The drawing of a mascot that greets, here and in the flight. */
+.mascot-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 90%;
+}
+
+.welcome-mascot .mascot-art {
+  flex: none;
+  width: 88px;
+  height: 88px;
+}
+
+.arriving .welcome-mascot .mascot-art {
+  animation: waddle 0.9s ease-in-out 0.65s infinite;
+}
+
+/* A line longer than the screen is wide breaks onto a second line. */
+.welcome-mascot .speech {
+  position: relative;
+  left: auto;
+  bottom: auto;
+  max-width: 100%;
+  white-space: normal;
+  transform: none;
+  font-size: 0.9rem;
+  animation: pop-up 0.3s ease-out 0.45s both;
+}
+
+.welcome-mascot .speech::after {
+  left: 26px;
+}
+
+@keyframes pop-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.4);
+  }
+}
+
+@media (max-width: 420px) {
+  .welcome-mascot .mascot-art {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.encore-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.spark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff3c9;
+  box-shadow: 0 0 10px 3px rgba(255, 215, 120, 0.85);
+  opacity: 0;
+  animation: twinkle 1.3s ease-in-out both;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* The shower: Thanksgiving's leaves. Another occasion has its own (themes/colours.generated.css). */
+:root {
+  --shower-0: #e8b15a;
+  --shower-1: #c9842e;
+  --shower-2: #a8431e;
+  --shower-3: #d9a441;
+  --shower-4: #8a2e16;
+  --shower-width: 13px;
+  --shower-height: 19px;
+  --shower-radius: 80% 0 80% 0;
+}
+
+.shower {
+  position: absolute;
+  top: -6vh;
+  width: var(--shower-width);
+  height: var(--shower-height);
+  border-radius: var(--shower-radius);
+  opacity: 0;
+  animation: shower 2.1s cubic-bezier(0.3, 0.2, 0.6, 1) both;
+}
+
+@keyframes shower {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.9;
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin));
+  }
+}

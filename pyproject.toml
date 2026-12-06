@@ -1,0 +1,11 @@
+[project]
+name = "youre-invited"
+version = "0.4.0"
+description = "A one-page invitation site with a potluck reply form"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.16.10",
+]

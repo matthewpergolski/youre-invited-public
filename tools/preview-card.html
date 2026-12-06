@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Link preview card</title>
+  <!-- As it stands, this page is backend/events/open/preview.png, the plain picture: no occasion, date, hour, or place, and no theme's look. With a theme's colours, words, and mascot put in by tests/browser/preview.mjs, it is each picture in open/themes/, still and moving. Nothing private belongs here: these pictures are public. -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 0 90px;
+      color: #f4f5f6;
+      font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+      background: linear-gradient(180deg, #20262e 0%, #333c47 60%, #47525f 100%);
+    }
+
+    .eyebrow {
+      font-size: 30px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 14px 0 18px;
+      font-weight: normal;
+      font-size: 104px;
+      line-height: 1.02;
+    }
+
+    .art {
+      position: absolute;
+      right: 70px;
+      bottom: 40px;
+      width: 330px;
+      height: 330px;
+      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    /* The crosser of a theme whose email picture has it pass: off the picture until it moves. */
+    .crosser {
+      display: none;
+      position: absolute;
+    }
+
+    .speech {
+      position: absolute;
+      right: 150px;
+      bottom: 380px;
+      padding: 12px 22px;
+      border-radius: 26px;
+      background: #fffaf3;
+      color: #2a160c;
+      font-size: 34px;
+      font-weight: 600;
+    }
+
+    .speech:after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -16px;
+      margin-left: -14px;
+      border-width: 18px 14px 0 14px;
+      border-style: solid;
+      border-color: var(--tail, #fffaf3) transparent transparent transparent;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <p class="eyebrow" hidden></p>
+    <h1>You're invited</h1>
+  </div>
+  <span class="speech" hidden></span>
+  <svg class="crosser" aria-hidden="true"></svg>
+  <svg class="art" style="bottom: 150px" viewBox="0 0 64 64" aria-hidden="true">
+    <rect x="6" y="16" width="52" height="36" rx="3" fill="#eef0f2"/>
+    <path d="M7 50 L27 32 M57 50 L37 32" stroke="#c3c9d0" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M6 19 Q6 16 9 16 H55 Q58 16 58 19 L34.5 37 Q32 39 29.5 37 Z" fill="#d7dbe0"/>
+  </svg>
+</body>
+</html>

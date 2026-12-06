@@ -1,0 +1,115 @@
+/* ---- The Event panel: the event's words and dates as rows. A row, and what opens under it with Edit, are a
+   question's (`.questions`, above): the panel uses those classes, as Questions uses the menu's. ---- */
+
+/* A row's name, over what the event holds. */
+.event-rows .menu-label {
+  display: block;
+}
+
+/* In an open row of one box, the row's name is just above the box: the box's own label is for a screen reader. */
+.event-rows .menu-controls > label.event-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A day, a time, and the zone list are a box as a box of words is: one size and one shape, in each browser.
+   16px: a phone does not zoom in on them. */
+.event-rows .menu-controls input[type="date"],
+.event-rows .menu-controls input[type="time"],
+.event-rows .menu-controls select {
+  flex: 1 0 100%;
+  min-width: 0;
+  height: 2.7rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--field);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* An iPhone puts a day's words in the middle of its box. */
+.event-rows .menu-controls input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+/* The list has no arrow of the browser's any more: this one is drawn, in the colour of a row's arrow, which
+   follows the cream look and the dark one. Two halves of a small triangle that points down. */
+.event-rows .menu-controls select {
+  padding-right: 2.2rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent-text) 50%), linear-gradient(135deg, var(--accent-text) 50%, transparent 50%);
+  background-position:
+    right 1.15rem center,
+    right 0.8rem center;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+}
+
+.event-rows .menu-controls select:focus {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* The line keeps its room while it is empty, so that the row does not jump when the day is filled in. */
+.event-reads {
+  min-height: 1.4em;
+}
+
+/* "Use these dates", while no date is set: a pill on one line, and a rounded box, not a circle, when large text on a
+   narrow phone puts its words on two lines or three. 44 px high at least, as a finger needs, as in Links. */
+.event-rows .event-keep-dates {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 1.3em;
+}
+
+/* The towns that start with what the host typed: one tap picks one. Each is a full-width row, large enough for
+   a finger. */
+.town-list {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.town-pick {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.7rem;
+  border: none;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.town-list li:first-child .town-pick {
+  border-top: none;
+}
+
+/* Whether guests' flight has the town's pictures: beside "Saved.", and under its row, in line with the row's words. */
+.event-map {
+  margin: 0.2rem 0 0.4rem;
+}
+
+.event-rows .event-map {
+  margin: -0.3rem 0 0;
+  padding: 0 0.7rem 0.55rem;
+}
+
+.event-map .change-reply {
+  margin-top: 0.3rem;
+}

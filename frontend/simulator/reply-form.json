@@ -1,0 +1,23 @@
+[
+  { "tap": "Yes" },
+  { "wait": 2 },
+  { "seen": "Next" },
+  { "type": "Birch\n" },
+  { "wait": 2.5 },
+  { "seen": "Next" },
+  { "type": "3" },
+  { "wait": 1 },
+  { "tap": "Next" },
+  { "wait": 3 },
+  { "seen": "Next" },
+  { "type": "Anna and Ben\n" },
+  { "wait": 3 },
+  { "tap": "Salad" },
+  { "wait": 2.5 },
+  { "drag": [600, 300] },
+  { "wait": 1.5 },
+  { "tap": "Allergies, or anything the cook should know? (optional)" },
+  { "wait": 2 },
+  { "seen": "Reply" },
+  { "still": "Reply" }
+]

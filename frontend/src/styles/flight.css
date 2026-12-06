@@ -1,0 +1,287 @@
+/* ---- The flight: the opening of a first visit, over the whole page until it is done (flight.ts). ---- */
+
+.voyage {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: #05060d;
+  cursor: pointer;
+}
+
+/* Done: it fades, and is then out of reach of the keyboard and a screen reader. */
+.voyage-done {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 0.7s ease,
+    visibility 0s linear 0.7s;
+}
+
+.stars,
+.earthmap,
+.globe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stars {
+  z-index: 0;
+}
+
+.earthmap,
+.globe {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.show-earth .earthmap {
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.imagery-credit {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  z-index: 3;
+  margin: 0;
+  text-align: center;
+  font-size: 0.5rem;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: #f6efe2;
+  opacity: 0;
+}
+
+.show-earth .imagery-credit {
+  opacity: 1;
+}
+
+.show-house .imagery-credit {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* The house, at the end of the way down: the same photo that is behind the card, framed the same way. */
+.voyage-house {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--photo, url("/api/photo")) var(--frame-at) / cover no-repeat;
+  scale: var(--frame-zoom);
+  transform-origin: var(--frame-at);
+  opacity: 0;
+  transform: scale(1.45);
+}
+
+.show-house .voyage-house {
+  animation: house-in 1.7s ease-out forwards;
+}
+
+.show-house .earthmap {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+@keyframes house-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Clouds close over the map, then part to show the house. */
+.clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  width: 85%;
+  opacity: 0;
+  background:
+    radial-gradient(60% 34% at 62% 22%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(55% 30% at 40% 52%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(60% 34% at 66% 80%, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #b9b3d2 0%, #e9d5cf 55%, #f3d9c2 100%);
+  transition:
+    opacity 0.7s ease,
+    transform 1.7s cubic-bezier(0.55, 0, 0.2, 1);
+}
+
+.cloud-left {
+  left: -12%;
+  -webkit-mask-image: linear-gradient(90deg, #000 62%, transparent);
+  mask-image: linear-gradient(90deg, #000 62%, transparent);
+}
+
+.cloud-right {
+  right: -12%;
+  -webkit-mask-image: linear-gradient(270deg, #000 62%, transparent);
+  mask-image: linear-gradient(270deg, #000 62%, transparent);
+}
+
+.in-clouds .cloud {
+  opacity: 1;
+}
+
+.show-house .cloud-left {
+  transform: translateX(-115%);
+}
+
+.show-house .cloud-right {
+  transform: translateX(115%);
+}
+
+/* The look's crosser crosses the flight once and says its line (components/Mascot.tsx). One that flies or glides
+   crosses in front of the globe, above its middle, as Earth shows; one that walks crosses the clouds. Both are off
+   the screen before the card comes (flight.ts: the card is 7.4 s after Earth shows, the clouds 4.5 s). */
+.flight-mascot {
+  position: absolute;
+  left: 0;
+  z-index: 4;
+  width: 110px;
+  height: 110px;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+}
+
+.flight-mascot.wide {
+  width: min(300px, 62vw);
+  height: min(100px, 21vw);
+}
+
+.flight-mascot .speech {
+  font-size: 0.95rem;
+  opacity: 0;
+}
+
+.flight-mascot[data-way="air"] {
+  top: calc(50% - 14vmin);
+  translate: 0 -50%;
+}
+
+.show-earth .flight-mascot[data-way="air"] {
+  animation: cross-the-sky 2.6s cubic-bezier(0.3, 0.05, 0.6, 0.95) 0.1s both;
+}
+
+/* It moves as it does at the bottom of the page: one that flies floats, and one that glides rises and falls a little. */
+.show-earth .flight-mascot[data-way="air"] .mascot-art {
+  animation: float 1.8s ease-in-out infinite;
+}
+
+.show-earth .flight-mascot.glides .mascot-art {
+  animation: glide 0.9s ease-in-out infinite;
+}
+
+.show-earth .flight-mascot[data-way="air"] .speech {
+  animation: say-mid 2.6s linear 0.1s both;
+}
+
+.flight-mascot[data-way="clouds"] {
+  bottom: 24vh;
+}
+
+.in-clouds .flight-mascot[data-way="clouds"] {
+  animation: cross-the-clouds 2.4s linear 0.2s both;
+}
+
+.in-clouds .flight-mascot[data-way="clouds"] .mascot-art {
+  animation: waddle 0.45s ease-in-out infinite;
+}
+
+.in-clouds .flight-mascot.rolls[data-way="clouds"] .mascot-art {
+  animation: none;
+}
+
+.in-clouds .flight-mascot[data-way="clouds"] .speech {
+  animation: say-mid 2.4s linear 0.2s both;
+}
+
+@keyframes cross-the-sky {
+  0% {
+    opacity: 1;
+    transform: translate(-115%, 8vmin) rotate(-8deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(calc(50vw - 50%), 0) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(100vw + 15%), -8vmin) rotate(-10deg);
+  }
+}
+
+@keyframes cross-the-clouds {
+  0% {
+    opacity: 0;
+    transform: translateX(-105%);
+  }
+  8%,
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100vw);
+  }
+}
+
+/* The line shows in the middle of the crossing, where the crosser is well on the screen. */
+@keyframes say-mid {
+  0%,
+  22%,
+  80%,
+  100% {
+    opacity: 0;
+  }
+  28%,
+  74% {
+    opacity: 1;
+  }
+}
+
+.voyage-label {
+  position: absolute;
+  left: 50%;
+  bottom: 14vh;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100% - 3rem);
+  transform: translateX(-50%);
+  text-align: center;
+  color: #f6efe2;
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  letter-spacing: 0.04em;
+}
+
+.skip-hint {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  color: #f6efe2;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

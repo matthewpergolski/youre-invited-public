@@ -1,0 +1,96 @@
+/* The host's card: the table, and what the host can do from it. The tools are outlined buttons under a small title,
+   not the italic links a guest has, and each is a finger's height. */
+.host-tools {
+  margin-top: 1rem;
+}
+
+/* Over `.thanks p`, the card's own line. */
+.host-tools .host-tools-title {
+  margin: 0 0 0.4rem;
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--title-text);
+}
+
+.host-tools-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.host-tools-buttons .open,
+.hostpanel .reply-for {
+  min-height: 44px;
+}
+
+.hostpanel .reply-for {
+  margin: 0.2rem 0 0.8rem;
+}
+
+.host-families {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.host-family {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* "You are seeing what the ... family sees", and a practice run's line: a dark note over the card, in both looks. */
+.viewing-as {
+  margin-bottom: 0.9rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--note-edge);
+  border-radius: 10px;
+  background: var(--note);
+  color: var(--note-text);
+  font-size: 0.9rem;
+}
+
+/* A picture on trial: the same note, with its two buttons under the words. */
+.trying p {
+  margin: 0;
+}
+
+.trying [role="alert"] {
+  margin-top: 0.3rem;
+  font-style: italic;
+}
+
+.trying-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  margin: 0.5rem 0 0.2rem;
+}
+
+.trying-buttons .next {
+  margin: 0;
+}
+
+/* The words of the second button are on the note's dark ground, in both looks. */
+.trying-buttons .change-reply {
+  margin: 0;
+  color: var(--note-text);
+}
+
+/* A kept draft that did not come back: long words, and a button the host must not hit by mistake. */
+.kept-note [role="alert"] {
+  margin-top: 0;
+  font-style: normal;
+}
+
+.kept-note .trying-buttons button {
+  min-height: 44px;
+}

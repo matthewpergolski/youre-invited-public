@@ -1,0 +1,13 @@
+# Merge attribution deny list
+#
+# One Python regex per line. Matched against each commit's author line,
+# committer line, and trailer lines (Co-Authored-By, Signed-off-by, …).
+# Blank lines and # comments are ignored.
+#
+# An empty file (comments only) keeps the documented defaults in
+# tools/check_merge_attribution.py (AI / Cursor / Codex / bot co-author
+# patterns). Add a non-comment line here to replace those defaults with
+# your own list.
+#
+# Do not deny "GitHub <noreply@github.com>": squash merge stamps that as
+# committer on the published commit, and that is fine.

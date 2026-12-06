@@ -1,0 +1,66 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.0.0/schema.json",
+  "files": { "includes": ["src/**", ".storybook/**", "*.ts", "e2e/narrate.ts", "e2e/held-walk.ts", "e2e/page-checks.ts", "e2e/page-checks.spec.ts", "e2e/layout.spec.ts", "e2e/hunt/kit.ts", "e2e/hunt/sweep.hunt.ts", "e2e/*.demo.ts", "e2e/run-lock.mjs", "!src/api/schema.d.ts", "!src/api/openapi.json", "!src/themes/*.generated.*"] },
+  "formatter": { "enabled": true, "indentStyle": "space", "lineWidth": 140 },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "style": {
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "patterns": [
+              {
+                "group": ["**/themes/*", "!**/themes/theme", "!**/themes/made-up-look", "**/themes/*/**"],
+                "message": "Only themes/registry.generated.ts imports a theme folder. Reach a theme through themes/index.ts."
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["src/themes/*"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["./*", "./*/**", "!./theme", "!./index", "!./generate", "!./preview-cards", "!./registry.generated", "!./mascots.generated", "!./made-up-look", "**/themes/*", "**/themes/*/**", "!**/themes/theme"],
+                    "message": "Only themes/registry.generated.ts imports a theme folder. A new file here that holds no theme goes on this list as `!./name`."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/themes/*/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["..", "../", "../*", "../*/**", "!../theme", "!../../**", "**/themes", "**/themes/*", "**/themes/*/**"],
+                    "message": "A theme folder takes nothing from another theme folder. A shape that two looks share goes in src/drawing.tsx. From here a look reads only ../theme and what is outside themes/."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

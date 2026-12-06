@@ -1,0 +1,185 @@
+/* The invitation's look. The colours and the type are those of today's cream card; the dark look comes in a later slice. */
+:root {
+  --night: #07080c; /* behind the card, until the house photo comes back */
+  --card: #f6efe2;
+  --ink: #2a160c;
+  --accent-text: #8a4e12; /* the italic brown lines */
+  --soft-text: #5c4030;
+  --amber: #e8b15a;
+  --serif: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --cream: #f6efe2; /* text on the night, on the host bar, on a dark tile: the same in both looks */
+  --quiet-text: #776450; /* the maker's line: quiet, and still 4.5 to 1 on the card */
+  --line-soft: rgba(42, 22, 12, 0.16); /* a rule between rows */
+  --bar: #2a160c; /* the host bar */
+  --badge: #2a160c; /* a pressed Edit */
+  --badge-text: #f6efe2;
+  /* A note over the card in host mode ("You are seeing what the ... family sees", a practice run): dark with
+     cream words in both looks. In the dark look it has an edge, because the card is dark too. */
+  --note: #2a160c;
+  --note-text: #f6efe2;
+  --note-edge: transparent;
+  /* What a turkey says. */
+  --speech: #fffaf3;
+  --speech-text: #2a160c;
+  --speech-edge: transparent;
+  --tile-top: #3b2413; /* a countdown tile, a tile of the replies */
+  --tile-bottom: #291809;
+  --tile-edge: transparent;
+  color-scheme: light;
+}
+
+/* A page with no occasion: no invitation is behind it (the host's list, a refused page). It is the host's workspace, in
+   the graphite of the plain link card (`backend/events/open/preview.png`). The server draws no occasion into such a page,
+   so this holds from the first paint. */
+:root:not([data-occasion]) {
+  --night: #e7e9ec;
+  --cream: #20262e;
+  --card: #fbfbfc;
+  --ink: #20262e;
+  --accent-text: #414b58;
+  --soft-text: #47505c;
+  --quiet-text: #5a6370;
+  --title-text: #414b58;
+  --amber: #2c343e;
+  --on-amber: #ffffff;
+  --button: #2c343e;
+  --button-hover: #1d232b;
+  --button-words: #ffffff;
+  --field: #ffffff;
+  --panel: #f1f3f5;
+  --faint: rgba(32, 38, 46, 0.55);
+  --placeholder: rgba(32, 38, 46, 0.68);
+  --line: rgba(32, 38, 46, 0.38);
+  --line-soft: rgba(32, 38, 46, 0.14);
+  --accent-line: rgba(32, 38, 46, 0.3);
+  --bad: #9c2a1c;
+  --ground-top: #eef0f2;
+  --ground-bottom: #dde0e5;
+}
+
+:root:not([data-occasion])[data-theme="dark"] {
+  --night: #171b21;
+  --cream: #eef0f3;
+  --card: #1f252d;
+  --ink: #eef0f3;
+  --accent-text: #c4cad3;
+  --soft-text: #c4cad3;
+  --quiet-text: #a3acb8;
+  --title-text: #c4cad3;
+  --amber: #d6dadf;
+  --on-amber: #1a1f26;
+  --button: #d6dadf;
+  --button-hover: #eff1f3;
+  --button-words: #1a1f26;
+  --field: #2a313a;
+  --panel: #282f38;
+  --faint: rgba(238, 240, 243, 0.55);
+  --placeholder: rgba(238, 240, 243, 0.62);
+  --line: rgba(238, 240, 243, 0.34);
+  --line-soft: rgba(238, 240, 243, 0.14);
+  --accent-line: rgba(238, 240, 243, 0.3);
+  --bad: #ff9d7e;
+  --ground-top: #171b21;
+  --ground-bottom: #2b333d;
+}
+
+/* The dark look. The button on the card sets data-theme; a script in the page's head sets it before the first
+   paint (backend/events/shell.py). It changes the card's own colours and nothing else: the dinner table, its
+   plates, and the night behind the card are the same in both looks. */
+:root[data-theme="dark"] {
+  --ink: #f3e9d8;
+  --card: #1e1510;
+  --field: #2c2018;
+  --panel: #271c15;
+  --accent-text: #e8b15a;
+  --soft-text: #cdbfa9;
+  --quiet-text: #a8957a;
+  --title-text: #cdb08a;
+  --faint: rgba(243, 233, 216, 0.55);
+  --placeholder: rgba(243, 233, 216, 0.62);
+  --line: rgba(243, 233, 216, 0.34);
+  --line-soft: rgba(243, 233, 216, 0.16);
+  --accent-line: rgba(232, 177, 90, 0.5);
+  --bad: #ff9d7e;
+  --chip: rgba(232, 177, 90, 0.24);
+  --chip-off: rgba(243, 233, 216, 0.14);
+  --good: #3f9a66;
+  --bar: #3a2718;
+  --badge: #f3e9d8;
+  --badge-text: #2a160c;
+  --note: #3a2718;
+  --note-text: #f6efe2;
+  --note-edge: rgba(232, 177, 90, 0.5);
+  --speech: #4b301b;
+  --speech-text: #f6efe2;
+  --speech-edge: rgba(232, 177, 90, 0.5);
+  --tile-top: #4b301b;
+  --tile-bottom: #3a2413;
+  --tile-edge: rgba(232, 177, 90, 0.35);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--serif);
+}
+
+/* The ring that shows where the keyboard is: the site's own, in place of the browser's, on every control that has no
+   ring of its own below. It has the colour of the card's brown lines, 3 to 1 or more against the card in each
+   occasion and look (#141). A control on another ground gives its ring the colour of that ground's words. */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* The card starts near the top of the screen, and the page can scroll below it. On a phone, a box a guest
+   types in is then high on the screen, and the page can move when the keyboard comes up. */
+.page {
+  position: relative;
+  z-index: 2; /* over the photo and the leaves, under the pumpkin and the words of a reveal */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 7vh 1rem 12vh;
+}
+
+/* On a wide window the card stands to the left, so that the house can be seen beside it. */
+@media (min-width: 900px) {
+  .page {
+    justify-content: flex-start;
+    padding-left: 7vw;
+  }
+}
+
+/* With no occasion there is no house to stand beside: the card stands in the middle, on the plain card's soft ground. */
+:root:not([data-occasion]) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, var(--ground-top), var(--ground-bottom));
+}
+
+:root:not([data-occasion]) .page {
+  justify-content: center;
+  padding-right: min(1rem, 16px);
+  padding-left: min(1rem, 16px);
+}
+
+:root:not([data-occasion]) textarea::placeholder {
+  color: var(--placeholder);
+}
+
+/* A line by itself (the invitation is locked, or did not load) sits in the middle. */
+.page:has(> .notice) {
+  align-items: center;
+}

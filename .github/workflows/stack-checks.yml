@@ -1,0 +1,86 @@
+# The checks of the new stack (backend/ and frontend/). They need no browser and no secret.
+# A job runs only when its folder changed, so a change to one side does not spend minutes on the other.
+# A draft pull request starts no job; `ready_for_review` runs them when the lead marks it ready.
+# The command is the same one a developer runs: uv run tools/check.py
+name: stack checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ["backend/**", "frontend/**", "tools/check.py", "tools/site_settings.py", "tests/test_site_settings.py", ".github/workflows/stack-checks.yml"]
+  push:
+    branches: [dev, main]
+    paths: ["backend/**", "frontend/**", "tools/check.py", "tools/site_settings.py", "tests/test_site_settings.py", ".github/workflows/stack-checks.yml"]
+
+permissions:
+  contents: read
+
+# A newer commit on a pull request cancels the older run. A push to dev or main gets a group of its own,
+# so nothing cancels it, not even while it waits.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changed:
+    # backend and frontend need this job, so a draft skips them too.
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      backend: ${{ steps.which.outputs.backend }}
+      frontend: ${{ steps.which.outputs.frontend }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: which
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # With no commit to compare with (a new branch), check both sides.
+          if ! files=$(git diff --name-only "$BASE" HEAD 2>/dev/null); then files="tools/check.py"; fi
+          echo "$files"
+          side() { if echo "$files" | grep -Eq "$2"; then echo "$1=true"; else echo "$1=false"; fi >> "$GITHUB_OUTPUT"; }
+          # The API's description lives in the frontend and is made by the backend: a change to it checks both.
+          # The settings tool and its tests are checked with the backend, which the tool calls.
+          # theme_list.py is made from the theme folders, and the frontend's checks compare it with them.
+          side backend '^(backend/|frontend/src/api/|tools/(check|site_settings)\.py$|tests/test_site_settings\.py$|\.github/workflows/stack-checks\.yml$)'
+          side frontend '^(frontend/|backend/events/theme_list\.py$|tools/check\.py$|\.github/workflows/stack-checks\.yml$)'
+
+  backend:
+    needs: changed
+    if: needs.changed.outputs.backend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: invitations
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      # GitHub's own Postgres, made for this run and thrown away after it. Not a secret.
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/invitations
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: The backend's checks
+        run: uv run tools/check.py backend
+
+  frontend:
+    needs: changed
+    if: needs.changed.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: frontend/.bun-version
+      - name: The frontend's checks
+        run: uv run tools/check.py frontend

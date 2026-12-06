@@ -1,0 +1,345 @@
+/* The guest list: a row for each family, one across at every width. The panel is about as wide on a computer as on a
+   phone, and two columns would leave a name a few letters. */
+.households {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin-bottom: 0.6rem;
+}
+
+/* An open row asks how wide it is (the pill under the name, below). */
+.households > li {
+  container: household / inline-size;
+}
+
+.households > li,
+.own-household {
+  min-width: 0;
+  padding: 0.5rem min(0.7rem, 11.2px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--field);
+}
+
+/* The row's words sit beside its arrow, and the arrow stays on the name's first line. */
+.household-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.household-says {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+}
+
+/* In the middle of the name's first line. */
+.household-row > .question-arrow {
+  margin-top: calc((1lh - 0.5rem) / 2);
+}
+
+/* Each family's line is the button that opens it: the row's own look, and an arrow at its end. */
+button.household-row {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Under the guest list's title: what a filter shows, with the way back. */
+.list-tools {
+  margin: 0.2rem 0 0.5rem;
+}
+
+.list-tools .showing {
+  margin: 0;
+}
+
+/* What a filter shows, with the way back; and the other buttons that read as words. */
+.show-all,
+.open-all,
+.still-to-reply {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.still-to-reply[aria-pressed="true"] {
+  font-weight: bold;
+}
+
+/* The count in the invited line reaches 22 px above and below the middle of its words, as a finger needs, and the line
+   keeps its height. */
+.invited-line .still-to-reply {
+  position: relative;
+}
+
+.invited-line .still-to-reply::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 22px) 0;
+}
+
+/* A closed row is one line: a name wider than its room ends in "…" (the button's name holds it whole). The pill goes
+   under the name only where even a short name has no room beside it (a large text size). An open row shows the whole
+   name, broken between its words or at a hyphen: the card's own "anywhere" would break it between any two letters. */
+.household-name {
+  flex: 1 1 0;
+  min-width: min(3em, 100%);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow-wrap: break-word;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+}
+
+.household-mark {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--soft-text);
+}
+
+/* A mark holds a name on one line: where the name leaves it no room (a large text size), it goes under the name whole,
+   and the row has two lines, not four. */
+.household-status {
+  flex: 0 1 auto;
+  white-space: nowrap;
+  padding: 0.1rem 0.6rem;
+  border-radius: 1em;
+  font-size: 0.8rem;
+  font-style: italic;
+  background: var(--chip);
+}
+
+.household-status.coming {
+  background: var(--good);
+  color: var(--field);
+  font-style: normal;
+}
+
+.household-status.not {
+  background: var(--chip-off);
+}
+
+/* Open, the name takes the room its words need: a long one has the line to itself, and the pill goes under it. Its
+   longest word stays whole where it fits the row: then the arrow goes under the name and its pill, at the end. A word
+   wider than the row breaks at the row's edge (max-width keeps it inside). */
+button.household-row[aria-expanded="true"] {
+  flex-wrap: wrap;
+}
+
+button.household-row[aria-expanded="true"] > .household-says {
+  flex-basis: 0;
+  min-width: auto;
+  max-width: 100%;
+}
+
+button.household-row[aria-expanded="true"] .household-name {
+  flex-basis: auto;
+  min-width: auto;
+  max-width: 100%;
+  overflow: visible;
+  white-space: normal;
+}
+
+button.household-row[aria-expanded="true"] > .question-arrow {
+  margin-left: auto;
+}
+
+/* Open, where even a short name has no room beside its pill and the arrow (a large text size on a phone): the name and
+   the arrow keep the first line, and the pill goes under them, whole, as in a closed row. A word too wide to sit beside
+   the arrow still stays whole, and the arrow goes under it. */
+@container household (max-width: 9rem) {
+  button.household-row[aria-expanded="true"] {
+    row-gap: 0.15rem;
+  }
+
+  button.household-row[aria-expanded="true"] > .household-says {
+    display: contents;
+  }
+
+  button.household-row[aria-expanded="true"] .household-name {
+    flex: 1 1 0;
+  }
+
+  button.household-row[aria-expanded="true"] > .question-arrow {
+    order: 1;
+  }
+
+  button.household-row[aria-expanded="true"]::after {
+    content: "";
+    flex-basis: 100%;
+    order: 2;
+  }
+
+  button.household-row[aria-expanded="true"] .household-status {
+    order: 3;
+  }
+}
+
+/* An open row's first line, under a rule: a reply from a household not on the list. */
+.household-off {
+  margin: 0.45rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--soft-text);
+}
+
+/* A row with no reply yet opens to its one button, under the same rule. */
+.household-buttons.household-first {
+  margin-top: 0.45rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* The host's own number, at the end of its row: words, not a pill, for it is not a reply's state. */
+.own-count {
+  font-size: 0.9rem;
+}
+
+.own-count.unset {
+  font-style: italic;
+  color: var(--soft-text);
+}
+
+/* A question's setting: an outlined tag with no ground, so that it is not read as a reply's pill. "required" in the
+   ink's words and edge; "optional" in quiet words; "not asked" in quiet words on a dashed edge. */
+.question-need {
+  flex: 0 1 auto;
+  overflow-wrap: break-word;
+  padding: 0 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 1em;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--soft-text);
+}
+
+.question-need.required {
+  border-color: var(--soft-text);
+  font-style: normal;
+  color: var(--ink);
+}
+
+.question-need.off {
+  border-style: dashed;
+}
+
+/* Edit's arrows and Remove: a row of their own at the card's foot, at its left, as View and Delete are. Where the three
+   do not fit (a large text size), Remove goes under the arrows, its word whole. */
+.household-edit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.household-edit button {
+  min-width: 2.4rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.household-edit button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Remove is in the colour of what cannot be taken back. */
+.household-edit .remove {
+  color: var(--bad);
+  white-space: nowrap;
+  border-color: rgba(138, 46, 22, 0.5);
+}
+
+/* A family's reply: a small label over each part, as the Event panel's rows have it. */
+.household-reply {
+  margin: 0.45rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Under "Not on your list.", which has the rule over it. */
+.household-off + .household-reply {
+  margin-top: 0.2rem;
+  padding-top: 0;
+  border-top: none;
+}
+
+.household-reply > div + div {
+  margin-top: 0.3rem;
+}
+
+.household-reply dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--title-text);
+}
+
+/* A question of the host's own is a sentence: it keeps its own letters, and its own lines when it is long. */
+.household-reply .household-question {
+  font-size: 0.86rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--accent-text);
+}
+
+.household-reply dd {
+  margin: 0;
+}
+
+.household-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+}
+
+/* Outlined, and as tall as a finger needs. */
+.household-buttons .open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Delete their reply: quiet words in the colour of what cannot be taken back, on a line of their own, as tall as a
+   finger needs. */
+.household-delete {
+  display: block;
+  min-height: 44px;
+  padding: 0 0.1rem;
+  border: none;
+  background: none;
+  color: var(--bad);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}

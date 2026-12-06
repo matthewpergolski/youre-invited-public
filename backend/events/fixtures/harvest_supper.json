@@ -1,0 +1,191 @@
+[
+  {
+    "model": "events.event",
+    "pk": 1,
+    "fields": {
+      "name": "Harvest Supper",
+      "starts_at": "2031-10-03T23:00:00Z",
+      "time_zone": "America/Chicago",
+      "place_line": "At the Alder home in Maple Grove.",
+      "host_name": "Ann Alder",
+      "host_household": "Alder",
+      "reply_by": "2031-09-20",
+      "last_day": "2031-10-04",
+      "guest_code": "made-up-code-for-the-browser-tests"
+    }
+  },
+  {
+    "model": "events.dish",
+    "pk": 1,
+    "fields": {
+      "event": 1,
+      "key": "roast chicken",
+      "label": "Roast chicken",
+      "shared": false,
+      "host": true,
+      "place": 0
+    }
+  },
+  {
+    "model": "events.dish",
+    "pk": 2,
+    "fields": {
+      "event": 1,
+      "key": "gravy",
+      "label": "Gravy",
+      "shared": false,
+      "host": true,
+      "place": 1
+    }
+  },
+  {
+    "model": "events.dish",
+    "pk": 3,
+    "fields": {
+      "event": 1,
+      "key": "mashed potatoes",
+      "label": "Mashed potatoes",
+      "shared": false,
+      "host": false,
+      "place": 2
+    }
+  },
+  {
+    "model": "events.dish",
+    "pk": 4,
+    "fields": {
+      "event": 1,
+      "key": "salad",
+      "label": "Salad",
+      "shared": false,
+      "host": false,
+      "place": 3
+    }
+  },
+  {
+    "model": "events.dish",
+    "pk": 5,
+    "fields": {
+      "event": 1,
+      "key": "rolls",
+      "label": "Rolls and butter",
+      "shared": false,
+      "host": false,
+      "place": 4
+    }
+  },
+  {
+    "model": "events.dish",
+    "pk": 6,
+    "fields": {
+      "event": 1,
+      "key": "pumpkin pie",
+      "label": "Pumpkin pie",
+      "shared": false,
+      "host": false,
+      "place": 5
+    }
+  },
+  {
+    "model": "events.dish",
+    "pk": 7,
+    "fields": {
+      "event": 1,
+      "key": "dessert",
+      "label": "Another dessert",
+      "shared": true,
+      "host": false,
+      "place": 6
+    }
+  },
+  {
+    "model": "events.dish",
+    "pk": 8,
+    "fields": {
+      "event": 1,
+      "key": "drinks",
+      "label": "Drinks",
+      "shared": true,
+      "host": false,
+      "place": 7
+    }
+  },
+  {
+    "model": "events.question",
+    "pk": 1,
+    "fields": {
+      "event": 1,
+      "key": "coming",
+      "words": "Can you make it?",
+      "kind": "",
+      "asked": true,
+      "required": true,
+      "place": 0
+    }
+  },
+  {
+    "model": "events.question",
+    "pk": 2,
+    "fields": {
+      "event": 1,
+      "key": "household",
+      "words": "Last name",
+      "kind": "",
+      "asked": true,
+      "required": true,
+      "place": 1
+    }
+  },
+  {
+    "model": "events.question",
+    "pk": 3,
+    "fields": {
+      "event": 1,
+      "key": "headcount",
+      "words": "How many people, including you?",
+      "kind": "",
+      "asked": true,
+      "required": true,
+      "place": 2
+    }
+  },
+  {
+    "model": "events.question",
+    "pk": 4,
+    "fields": {
+      "event": 1,
+      "key": "names",
+      "words": "Who's coming?",
+      "kind": "",
+      "asked": true,
+      "required": true,
+      "place": 3
+    }
+  },
+  {
+    "model": "events.question",
+    "pk": 5,
+    "fields": {
+      "event": 1,
+      "key": "dishes",
+      "words": "What is your family bringing?",
+      "kind": "",
+      "asked": true,
+      "required": true,
+      "place": 4
+    }
+  },
+  {
+    "model": "events.question",
+    "pk": 6,
+    "fields": {
+      "event": 1,
+      "key": "food_note",
+      "words": "Allergies, or anything the cook should know?",
+      "kind": "",
+      "asked": true,
+      "required": false,
+      "place": 5
+    }
+  }
+]

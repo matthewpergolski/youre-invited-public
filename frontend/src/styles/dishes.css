@@ -1,0 +1,96 @@
+/* The dishes: an even grid, two across on a phone, three on a wider screen, every row of dishes the same height.
+   "Other" fills what is left of the last row, so the grid ends as a full rectangle. Alone on its row, it is in an
+   auto row below the dishes' rows, and is as tall as its own words. */
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(var(--dish-rows-2), 1fr);
+  grid-auto-rows: auto;
+  gap: 8px;
+  margin-bottom: 0.6rem;
+}
+
+.dishes label {
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  min-height: 3.1rem;
+  padding: 0.5rem 0.6rem;
+  border-radius: 14px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.dishes label:last-child {
+  grid-column: span var(--last-span-2, 2);
+}
+
+/* Two dishes to a row need about 11rem: below it (large text on a phone), one. The room around the grid is the box that
+   is measured, and it holds the grid's margins, so that they still meet the margins around it. */
+.dish-room {
+  container-type: inline-size;
+  margin: 0.35rem 0 0.6rem;
+}
+
+.dish-room > .dishes {
+  margin: 0;
+}
+
+@media (min-width: 520px) {
+  .dishes {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(var(--dish-rows-3), 1fr);
+  }
+  .dishes label:last-child {
+    grid-column: span var(--last-span-3, 2);
+  }
+}
+
+@container (max-width: 11rem) {
+  .dishes {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .dishes label:last-child {
+    grid-column: auto;
+  }
+}
+
+/* Fewer columns where a word of a tile has no room in one (DishPicker measures the words): two in place of three, or
+   one in place of two. One column is never wider than the room: a word wider than the whole room breaks in its tile. */
+@media (min-width: 520px) {
+  .dishes[data-most="2"] {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(var(--dish-rows-2), 1fr);
+  }
+  .dishes[data-most="2"] label:last-child {
+    grid-column: span var(--last-span-2, 2);
+  }
+}
+
+.dishes[data-most="1"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+}
+
+.dishes[data-most="1"] label:last-child {
+  grid-column: auto;
+}
+
+.dishes .dish-name {
+  min-width: 0;
+}
+
+.dishes .taken-by {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.dishes .taken-by:empty {
+  display: none;
+}
+
+.other-detail {
+  margin-top: 0.35rem;
+}

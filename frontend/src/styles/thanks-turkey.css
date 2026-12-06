@@ -1,0 +1,81 @@
+/* One more beside "Thank you", larger, and it keeps talking. Where the row has no room for "Thank you"'s longest word
+   beside it (large text on the narrowest phone), it goes to a row of its own under the heading, at the right: its bubble
+   then has room above it, inside the card. */
+.thanks-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.thanks-head h2 {
+  flex: 1 1 0;
+}
+
+.thanks-turkey {
+  width: 58px;
+  height: 58px;
+  margin: 1.6rem 1.4rem 0.3rem auto;
+}
+
+/* Its words are larger than the small turkeys' at the foot: its bubble is never narrower than its longest word, so that
+   "Gobble!" stays whole. */
+.thanks-turkey .speech {
+  min-width: min-content;
+  font-size: 0.72rem;
+  animation: none;
+}
+
+/* One with a sign to read: larger, and it sways only as much as still lets a person read it. */
+.thanks-turkey.holds-sign {
+  width: 96px;
+  height: 96px;
+  margin-right: 0.3rem;
+}
+
+/* On the narrowest phones, a little smaller, so that "Thank you" keeps to one line. */
+@media (max-width: 360px) {
+  .thanks-turkey.holds-sign {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+.holds-sign svg {
+  animation-name: sway;
+  animation-duration: 2.4s;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes jig {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(9deg) translateY(-5px);
+  }
+}
+
+@keyframes say {
+  0%,
+  8%,
+  50%,
+  100% {
+    opacity: 0;
+  }
+  14%,
+  44% {
+    opacity: 1;
+  }
+}

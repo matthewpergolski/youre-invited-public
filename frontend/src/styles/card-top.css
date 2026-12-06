@@ -1,0 +1,47 @@
+/* The eyebrow, with the button that changes the look in the card's top corner. Where the row has no room for both (large
+   text on the narrowest phone), the buttons keep the corner and the eyebrow goes under them. */
+.topline {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: min(0.6rem, 10px);
+}
+
+/* The eyebrow goes under the buttons only when its longest word has no room beside them. */
+.topline > .eyebrow {
+  flex: 1 1 0;
+}
+
+/* The card's own buttons, in its top corner: the sound, and the look. */
+.card-buttons {
+  flex: none;
+  display: flex;
+  gap: 0.45rem;
+  margin: -0.4rem -0.3rem 0 auto;
+}
+
+.look-button,
+.sound-button {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 50%;
+  background: var(--field);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+.look-button svg,
+.sound-button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.look-button:focus-visible,
+.sound-button:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}

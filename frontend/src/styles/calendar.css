@@ -1,0 +1,34 @@
+/* Add it to your calendar: three outlined buttons, each at least 44 px tall. */
+#calendar-line {
+  container-type: inline-size;
+  margin-top: 0.8rem;
+}
+
+#calendar-title {
+  margin-bottom: 0.4rem;
+}
+
+.calendar-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.calendar-buttons > a {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+/* Three buttons in a row need about 15.6rem (measured: Outlook's is 5.4rem wide). Below 16.5rem (a 320 px phone, or
+   large text) they stand one under the other, each as wide as the row: never two and one. */
+@container (max-width: 16.5rem) {
+  .calendar-buttons {
+    flex-direction: column;
+  }
+  .calendar-buttons > a {
+    flex: none;
+  }
+}

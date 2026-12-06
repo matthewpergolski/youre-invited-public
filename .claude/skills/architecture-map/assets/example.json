@@ -1,0 +1,231 @@
+{
+  "title": "Corner bookshop",
+  "about": "A made-up small shop site, to show the form of a model. Every file named here is made up too.",
+  "views": [
+    {
+      "id": "today",
+      "name": "Today",
+      "from": "plan",
+      "note": "An example. A real view that is read from code says \"from\": \"code\", and then every part must name files that exist.",
+      "lanes": [
+        {
+          "id": "people",
+          "title": "People"
+        },
+        {
+          "id": "browser",
+          "title": "In the browser"
+        },
+        {
+          "id": "server",
+          "title": "On the server",
+          "cols": 2
+        },
+        {
+          "id": "outside",
+          "title": "Data and outside services"
+        }
+      ],
+      "frames": [
+        {
+          "id": "app",
+          "title": "The shop's app, one process",
+          "lane": "server"
+        }
+      ],
+      "parts": [
+        {
+          "id": "reader",
+          "lane": "people",
+          "kind": "person",
+          "name": "Reader",
+          "sub": "looks for a book",
+          "what": "Someone who visits the shop's site.",
+          "knows": "Nothing about accounts until checkout."
+        },
+        {
+          "id": "owner",
+          "lane": "people",
+          "kind": "person",
+          "name": "Owner",
+          "sub": "keeps the stock",
+          "what": "The person who runs the shop.",
+          "knows": "The owner's sign-in."
+        },
+        {
+          "id": "pages",
+          "lane": "browser",
+          "name": "Shop pages",
+          "sub": "search, a book, the basket",
+          "what": "What a reader sees and taps.",
+          "knows": "Only what the server sends.",
+          "files": [
+            "web/pages"
+          ]
+        },
+        {
+          "id": "assets",
+          "lane": "server",
+          "wide": true,
+          "name": "Pictures and styles",
+          "sub": "served as plain files",
+          "what": "Book covers and the look of the site.",
+          "knows": "Nothing private.",
+          "files": [
+            "web/static"
+          ]
+        },
+        {
+          "id": "signin",
+          "lane": "server",
+          "frame": "app",
+          "name": "Sign-in",
+          "sub": "who is this?",
+          "what": "The one place that knows who a request is from.",
+          "knows": "Sessions.",
+          "swap": "One module. Another way to sign in is a change here alone.",
+          "files": [
+            "app/signin.py"
+          ]
+        },
+        {
+          "id": "routes",
+          "lane": "server",
+          "frame": "app",
+          "name": "Routes",
+          "sub": "search, basket, orders",
+          "what": "The addresses the pages call.",
+          "knows": "Shapes of requests.",
+          "files": [
+            "app/routes.py"
+          ]
+        },
+        {
+          "id": "pay",
+          "lane": "server",
+          "frame": "app",
+          "name": "Payments",
+          "sub": "takes the money",
+          "what": "Asks the payment service to charge a card.",
+          "knows": "No card numbers.",
+          "swap": "Behind one small interface. Another payment service is a change here alone.",
+          "files": [
+            "app/pay.py"
+          ],
+          "unsure": true
+        },
+        {
+          "id": "stock",
+          "lane": "server",
+          "frame": "app",
+          "name": "Stock and orders",
+          "sub": "the shop's rules",
+          "what": "What is for sale, and what has been bought.",
+          "knows": "Every rule, once.",
+          "files": [
+            "app/shop.py"
+          ]
+        },
+        {
+          "id": "db",
+          "lane": "outside",
+          "kind": "outside",
+          "name": "Database",
+          "sub": "books, stock, orders",
+          "what": "Where the shop's data lives.",
+          "knows": "Everything the shop sells.",
+          "swap": "One setting: its address."
+        },
+        {
+          "id": "cards",
+          "lane": "outside",
+          "kind": "outside",
+          "name": "Payment service",
+          "sub": "charges the card",
+          "what": "The outside company that handles cards.",
+          "knows": "The card. The shop never sees it."
+        }
+      ],
+      "wires": [
+        {
+          "from": "reader",
+          "to": "pages"
+        },
+        {
+          "from": "owner",
+          "to": "pages"
+        },
+        {
+          "from": "pages",
+          "to": "assets",
+          "label": "loads"
+        },
+        {
+          "from": "pages",
+          "to": "signin",
+          "label": "requests"
+        },
+        {
+          "from": "signin",
+          "to": "routes"
+        },
+        {
+          "from": "routes",
+          "to": "stock"
+        },
+        {
+          "from": "stock",
+          "to": "db",
+          "label": "address"
+        },
+        {
+          "from": "pay",
+          "to": "cards"
+        },
+        {
+          "from": "stock",
+          "to": "pay"
+        }
+      ],
+      "highlights": [
+        {
+          "id": "checkout",
+          "name": "Checkout",
+          "note": "The parts a purchase passes through.",
+          "parts": [
+            "pages",
+            "signin",
+            "routes",
+            "stock",
+            "pay",
+            "cards"
+          ]
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "Easy to change, by design",
+      "tone": "easy",
+      "head": [
+        "What",
+        "To swap it"
+      ],
+      "rows": [
+        [
+          "How people sign in",
+          "Change one module."
+        ],
+        [
+          "Who takes the money",
+          "Change one module."
+        ],
+        [
+          "Where the data lives",
+          "Change one setting."
+        ]
+      ]
+    }
+  ]
+}

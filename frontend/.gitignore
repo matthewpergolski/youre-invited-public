@@ -1,0 +1,8 @@
+# Made by commands, never committed.
+node_modules
+*.local
+test-results
+playwright-report
+storybook-static
+*.tsbuildinfo
+.DS_Store

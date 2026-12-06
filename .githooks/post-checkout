@@ -1,0 +1,10 @@
+#!/bin/sh
+# After `git worktree add`: link the new worktree's memory-bank to the project's one memory folder.
+# Switch it on once for each clone: README.md, under "Test it", says how.
+# It does nothing where the memory tool is not installed, and it never fails the git command.
+# >>> project-memory >>>
+case "$1" in
+  *[!0]*) ;;
+  *) if command -v memory >/dev/null 2>&1; then memory hook post-checkout || true; fi ;;
+esac
+# <<< project-memory <<<

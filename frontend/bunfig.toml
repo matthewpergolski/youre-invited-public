@@ -1,0 +1,5 @@
+[test]
+# The component tests live beside the components. The browser tests in e2e/ are Playwright's, not Bun's.
+root = "./src"
+# Component tests run in a made-up browser page.
+preload = ["./src/test-setup.ts"]

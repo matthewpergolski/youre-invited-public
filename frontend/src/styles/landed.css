@@ -1,0 +1,44 @@
+/* After the flight the card's lines rise into place, one after another. */
+.landed .eyebrow,
+.landed .card h1,
+.landed .when {
+  animation: rise 1.15s ease both;
+}
+
+.landed .rule {
+  animation: rise 1.15s ease 0.15s both;
+}
+
+.landed .place,
+.landed .reply-by {
+  animation: rise 1.15s ease 0.22s both;
+}
+
+.landed .card form,
+.landed .thanks {
+  animation: rise 1.2s ease 0.42s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* "Watch the flight again". */
+.replay-line {
+  font-size: 0.78rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--quiet-text);
+}
+
+.replay {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

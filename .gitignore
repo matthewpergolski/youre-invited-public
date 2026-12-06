@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+.env*
+!.env.example
+data/
+.vercel/
+.DS_Store
+.ruff_cache/
+originals/
+node_modules/
+memory-bank/
+CLAUDE.local.md
+.vercel
+supabase/.temp/
+.claude/settings.local.json
+# A feature's worktree lives here, inside the repo (the implement-feature skill, step 2).
+.worktrees/
+# A demo's recordings never enter the repo: they are attached to a release (tools/publish_demo.py).
+# (The recorder gives an .mp4; .webm is its raw form, and is listed in case one is ever saved here.)
+*.webm
+*.mp4

@@ -1,0 +1,56 @@
+/* The foot of the card: its links, then the maker's line. Clear of the buttons above it, so that a thumb meant for
+   one does not land on the other. Every link in it is as tall as a thumb needs. */
+.card-foot {
+  margin-top: 2rem;
+}
+
+.replay,
+.feedback-open {
+  min-height: 44px;
+  padding: 0 0.75rem;
+}
+
+/* The maker's line, between two small turkeys that take turns to speak. */
+/* The maker's line between its two turkeys. The room is shared out evenly: the same from the card's edge to a
+   turkey as from a turkey to the words. */
+.made-by-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  margin-top: 2.4rem;
+}
+
+.made-by {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  font-style: italic;
+  text-align: center;
+  color: var(--quiet-text);
+}
+
+.made-by a {
+  color: inherit;
+}
+
+/* At the row's top: where the maker's line is taller than a turkey (a large text size), the bubble over the turkey
+   stays over the row, in the room above it, and not over the maker's link. */
+.mini-turkey {
+  position: relative;
+  flex: none;
+  align-self: flex-start;
+  width: 34px;
+  height: 34px;
+}
+
+.mini-turkey svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 90%;
+  animation: jig 0.9s ease-in-out infinite;
+}
+
+/* The second of the two at the foot is half a step behind the first. */
+.turkey-right svg {
+  animation-delay: -0.45s;
+}

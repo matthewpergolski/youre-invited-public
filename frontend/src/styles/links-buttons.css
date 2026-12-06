@@ -1,0 +1,15 @@
+/* In Links, each button and link is 44 px high at least, as a finger needs, with its words in the middle. Quiet words
+   start where their line starts, also when they wrap. */
+.links-panel .copy,
+.links-panel .open,
+.links-panel .quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+}
+
+.links-panel .quiet {
+  justify-content: flex-start;
+  text-align: start;
+}

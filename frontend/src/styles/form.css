@@ -1,0 +1,265 @@
+/* ---- The reply form. The colours and the sizes are those of today's cream card. ---- */
+:root {
+  --field: #fffaf3; /* a box to type in, a dish button */
+  --faint: rgba(42, 22, 12, 0.5); /* a taken dish */
+  --placeholder: rgba(42, 22, 12, 0.62); /* the example in an empty box: 4.8 to 1 on a box (0.45 was 2.9) */
+  --line: rgba(42, 22, 12, 0.35); /* the edge of a box */
+  --amber-deep: #c9842e;
+  --bad: #8a2e16; /* what is missing, what is refused */
+  --on-amber: #2a160c;
+}
+
+.card header {
+  margin-bottom: 1.3rem;
+}
+
+.field {
+  margin-bottom: 1.15rem;
+}
+
+.step {
+  animation: appear 0.4s ease both;
+  scroll-margin-top: 14px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.field > span,
+label {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+}
+
+.choices {
+  display: flex;
+  gap: 10px;
+  margin-top: 0.35rem;
+  border: none;
+}
+
+/* The host's choices to pick one from: as many as eight, so they wrap. */
+.choices.picks {
+  flex-wrap: wrap;
+}
+
+/* Two choices (Yes and No) are one pair: on one line when they fit, and else stacked, each as wide as the row, never one
+   alone. The row is only as wide as the pair on one line, so a pill has no room to grow there; when the pair does not
+   fit, the row takes the card's width, and each pill fills its own line. At 320 px with text at 200%, No ran past the
+   card (2026-11-29). */
+.choices:not(.picks, .dishes) {
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.choices:not(.picks, .dishes) label {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+/* Each pill is at least 44 px tall, the size of a finger (WCAG 2.5.5). The dishes' own rule sets theirs. */
+.choices label {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+  padding: 0.45rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+  background: var(--field);
+}
+
+.choices input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choices label:has(input:checked) {
+  background: rgba(232, 177, 90, 0.92);
+  color: var(--on-amber);
+  border-color: transparent;
+}
+
+/* A chosen answer is amber, for "yours", but not the filled amber of Next, which is still to press: a pale amber ground,
+   a ring of 2 px inside its edge, and the ink's words. The ring takes no room, so the pill keeps its size. The dishes
+   keep the filled look and their size (#251). */
+.choices:not(.dishes) label:has(input:checked) {
+  background: rgba(232, 177, 90, 0.24);
+  box-shadow: inset 0 0 0 2px rgba(232, 177, 90, 0.92);
+  color: var(--ink);
+}
+
+/* A chosen answer has a check mark before its word, so that it does not look like a button still to press. It is drawn,
+   not written, so a screen reader says only the word. The dishes keep their size (#251): no mark there. */
+.choices:not(.dishes) label:has(input:checked)::before {
+  content: "";
+  flex: none;
+  width: 0.32em;
+  height: 0.62em;
+  margin: -0.18em 0.5em 0 0;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.choices label.taken {
+  border-style: dashed;
+  background: transparent;
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+.choices label.taken .dish-name {
+  text-decoration: line-through;
+}
+
+.choices label:has(input:focus-visible) {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+textarea#names {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  /* 16px or more: a phone does not zoom in on a smaller box. */
+  font-size: 1.05rem;
+}
+
+input:focus,
+textarea#names:focus {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+input.needs,
+textarea#names.needs {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 3px rgba(138, 46, 22, 0.25);
+}
+
+input::placeholder,
+textarea#names::placeholder {
+  color: var(--placeholder);
+}
+
+/* The names' box: one line at first, and as tall as its names up to four lines (ReplyForm.tsx counts their lines);
+   then it scrolls. Every name can be read back. In lines, not pixels: the box keeps its lines when the text grows. */
+textarea#names {
+  display: block;
+  line-height: 1.35;
+  height: calc(var(--lines, 1) * 1lh + 1.2rem + 2px);
+  max-height: calc(4lh + 1.2rem + 2px);
+  resize: none;
+  overflow-y: auto;
+}
+
+.help {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--soft-text);
+}
+
+.step-msg {
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--bad);
+}
+
+.step-msg:empty {
+  display: none;
+}
+
+:root {
+  --button: var(--amber);
+  --button-hover: #f0c27a;
+  --button-words: var(--on-amber);
+}
+
+.next,
+button[type="submit"] {
+  margin-top: 0.6rem;
+  padding: 0.5rem 1.3rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--button);
+  color: var(--button-words);
+  font: inherit;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  padding: 0.7rem 1.6rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+}
+
+.next:hover,
+button[type="submit"]:hover {
+  background: var(--button-hover);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.error {
+  color: var(--bad);
+  font-size: 0.92rem;
+  margin-bottom: 0.8rem;
+}
+
+.change-reply {
+  display: block;
+  margin-top: 0.8rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-style: italic;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* A last name that has a reply: the question under the box, its two answers, and the first names' box. */
+.taken {
+  margin-top: 0.6rem;
+}
+
+.taken-ask {
+  margin: 0;
+}
+
+/* A long name wraps its button: the words stay at the left, as a link's do. */
+.taken .change-reply {
+  text-align: left;
+}
+
+.taken label {
+  display: block;
+  margin-top: 0.7rem;
+}

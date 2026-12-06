@@ -1,0 +1,114 @@
+/* The small label of the days to go, beside the date. A large countdown in the card takes its place. It goes under
+   the date when the line has no room for it, and its words wrap only where the card has no room for them on one line,
+   as at a large text size: then it is a box with round corners, not a pill. */
+.countdown {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 1em;
+  background: var(--chip);
+  font-size: 0.8rem;
+  vertical-align: middle;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.countdown:empty,
+.card:has(.bigcount) .countdown {
+  display: none;
+}
+
+/* The days left to reply, beside the day to reply by: the same small label, and solid amber in the last three. */
+.reply-days {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 1em;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: 0.8rem;
+  vertical-align: middle;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.reply-days.soon {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+/* The large countdown: a household that is coming sees it on its thanks, and the host on the host's own card. */
+.bigcount {
+  margin: 1rem 0 1.3rem;
+  text-align: center;
+}
+
+.thanks .bigcount-lead {
+  margin-bottom: 0.5rem;
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+/* Four tiles of one width, unless a number needs more: then its tile grows and the others give it the room. Where the
+   row has no room for the four (a large text size), two over two: a pair goes under the other, never one tile alone. */
+.bigcount-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 27rem;
+  margin: 0 auto;
+}
+
+.bigcount-pair {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(min-content, 1fr));
+  gap: 0.5rem;
+}
+
+:root {
+  --tile-odd-top: var(--tile-top);
+  --tile-odd-bottom: var(--tile-bottom);
+}
+
+.bigcount-pair div {
+  padding: 0.7rem 0.2rem 0.55rem;
+  border-radius: 14px;
+  background: linear-gradient(to bottom, var(--tile-top), var(--tile-bottom));
+  color: var(--cream);
+  box-shadow:
+    0 6px 14px rgba(41, 24, 9, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px var(--tile-edge);
+  overflow: hidden;
+}
+
+.bigcount-pair div:nth-child(odd) {
+  background: linear-gradient(to bottom, var(--tile-odd-top), var(--tile-odd-bottom));
+}
+
+.bigcount-tiles b {
+  display: block;
+  font-size: clamp(1.7rem, 7.5vw, 2.7rem);
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  overflow-wrap: normal; /* a number is not broken, as the card's long words are */
+}
+
+.bigcount-tiles b.turn {
+  animation: turn 0.45s ease both;
+}
+
+.bigcount-tiles span {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--amber);
+}
+
+@keyframes turn {
+  from {
+    transform: translateY(-35%);
+    opacity: 0;
+  }
+}

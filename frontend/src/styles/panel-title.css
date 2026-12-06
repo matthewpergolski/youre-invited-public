@@ -1,0 +1,9 @@
+/* A panel's title, in capitals with room between them. The room shrinks where large text meets a narrow screen, so that
+   a word like "invitation" still fits on one line. */
+.links-title {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: min(0.12em, 0.6vw);
+  text-transform: uppercase;
+  color: var(--title-text);
+}

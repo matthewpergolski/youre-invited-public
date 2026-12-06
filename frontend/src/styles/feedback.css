@@ -1,0 +1,147 @@
+/* The version and the commit this site was built from. Quiet: it is for a report, not for reading. */
+.host-version-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+}
+
+.host-version {
+  opacity: 0.75;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 0.74rem;
+}
+
+/* Quiet door into the feedback form: shared page foot for guest and host. */
+.feedback-foot {
+  text-align: center;
+}
+
+.feedback-open {
+  border: 0;
+  background: none;
+  color: var(--quiet-text);
+  font: inherit;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.feedback-form {
+  margin: 0.55rem 0 0;
+  /* Top padding + legend background clear the fieldset stroke (legend-on-border). */
+  padding: 0.55rem 0.85rem 0.8rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+  text-align: left;
+}
+
+.feedback-form legend {
+  padding: 0 0.35rem;
+  background: var(--panel);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--title-text);
+}
+
+.feedback-label {
+  display: block;
+  margin: 0.35rem 0 0.4rem;
+  font-size: 0.85rem;
+}
+
+.feedback-box {
+  display: block;
+  width: 100%;
+  min-height: 5.5rem;
+  box-sizing: border-box;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  line-height: 1.35;
+  resize: vertical;
+}
+
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 0.8rem;
+}
+
+.feedback-send,
+.feedback-cancel {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.feedback-send {
+  background: var(--amber, #c47a2c);
+  border-color: transparent;
+  color: var(--on-amber, #fff);
+}
+
+.feedback-alert {
+  margin: 0.4rem 0 0;
+  color: var(--bad, #a33);
+  font-size: 0.85rem;
+}
+
+.feedback-status {
+  margin: 0.45rem 0 0;
+  color: var(--quiet-text);
+  font-size: 0.78rem;
+}
+
+.feedback-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedback-row {
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.feedback-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.feedback-meta,
+.feedback-body,
+.feedback-context {
+  margin: 0;
+}
+
+.feedback-meta {
+  font-size: 0.78rem;
+  color: var(--quiet-text);
+}
+
+.feedback-body {
+  margin-top: 0.25rem;
+  white-space: pre-wrap;
+}
+
+.feedback-context {
+  margin-top: 0.3rem;
+  font-size: 0.72rem;
+  color: var(--quiet-text);
+  opacity: 0.9;
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Browser demo: the test page</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; min-height: 100vh; display: grid; grid-template-rows: 1fr auto; place-items: start center; background: #f3efe6; color: #2a2118; font: 18px/1.5 system-ui, sans-serif; }
+    main { box-sizing: border-box; width: min(34rem, calc(100% - 32px)); margin: 12vh 16px 0; padding: 1.5rem; border-radius: 16px; background: #fffaf0; box-shadow: 0 8px 30px rgba(42, 33, 24, 0.12); }
+    h1 { margin: 0 0 0.3rem; font-size: 1.6rem; }
+    p { margin: 0 0 1.1rem; }
+    label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
+    input { width: 100%; box-sizing: border-box; padding: 0.6rem 0.75rem; border: 1px solid #b9ab94; border-radius: 10px; font: inherit; background: #fff; }
+    button { margin-top: 0.9rem; padding: 0.6rem 1.3rem; border: 0; border-radius: 999px; font: inherit; font-weight: 600; background: #c9702a; color: #fff; cursor: pointer; }
+    #result { margin: 1.1rem 0 0; min-height: 1.6em; font-size: 1.3rem; font-weight: 600; }
+    footer { align-self: end; padding: 0.6rem 1rem; font-size: 0.95rem; color: #6b5a44; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>A small page to demo</h1>
+    <p>It needs no app and no network. A demo types a name here and presses the button that says Say hello.</p>
+    <label for="name">Your name</label>
+    <input id="name" type="text" autocomplete="off" />
+    <button type="button" id="greet">Say hello</button>
+    <p id="result" role="status"></p>
+  </main>
+  <footer id="last">This is the last line of the page.</footer>
+  <script>
+    document.getElementById("greet").addEventListener("click", () => {
+      const result = document.getElementById("result");
+      const name = document.getElementById("name").value.trim();
+      result.textContent = name ? "Hello, " + name + "." : "Type a name first.";
+      result.classList.add("shown");
+    });
+  </script>
+</body>
+</html>

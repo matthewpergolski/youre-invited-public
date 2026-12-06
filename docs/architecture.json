@@ -1,0 +1,306 @@
+{
+  "title": "Invitations app",
+  "about": "A one-page invitation with a potluck reply form, opened by a secret link, with no accounts. This map shows what it is made of today.",
+  "views": [
+    {
+      "id": "today",
+      "name": "Today",
+      "from": "code",
+      "note": "The app as it runs on the dev and prod sites: Django with a typed API, React, and Postgres used directly. Built in backend/ and frontend/.",
+      "lanes": [
+        {
+          "id": "people",
+          "title": "People"
+        },
+        {
+          "id": "browser",
+          "title": "In the browser"
+        },
+        {
+          "id": "vercel",
+          "title": "On Vercel",
+          "cols": 2
+        },
+        {
+          "id": "data",
+          "title": "Data and outside services"
+        }
+      ],
+      "frames": [
+        {
+          "id": "django",
+          "title": "Django, one function",
+          "lane": "vercel"
+        }
+      ],
+      "parts": [
+        {
+          "id": "guest",
+          "lane": "people",
+          "kind": "person",
+          "name": "Guest",
+          "sub": "opens the guest link",
+          "what": "One person who opens the invitation. The guest link is the only key a guest has.",
+          "knows": "No account: there are none, and there will be none."
+        },
+        {
+          "id": "host",
+          "lane": "people",
+          "kind": "person",
+          "name": "Host",
+          "sub": "opens the host link",
+          "what": "Whoever holds the host link. Co-hosts share it. A lost one is replaced by the person who deploys.",
+          "knows": "No user name and no password."
+        },
+        {
+          "id": "react",
+          "lane": "browser",
+          "name": "React app",
+          "sub": "components, typed by the API",
+          "what": "The page a guest or the host sees, made of small components: the event's card, the reply form, the dinner table, the host's panels. Storybook shows each one by itself.",
+          "knows": "Only what the API tells it. Its TypeScript types are generated from the API's description, so a mismatch fails the build, not a guest.",
+          "swap": "The frontend knows only the API's description. Replace it, or the backend, without touching the other side.",
+          "files": [
+            "frontend/src",
+            "frontend/package.json"
+          ]
+        },
+        {
+          "id": "umami",
+          "lane": "browser",
+          "kind": "outside",
+          "name": "Umami",
+          "sub": "visit counts, no names",
+          "what": "The host's own analytics service. The browser tells it that a page was opened, and a few taps. Host mode is never counted.",
+          "knows": "Nothing personal.",
+          "swap": "Optional, by settings. With none, nothing is loaded."
+        },
+        {
+          "id": "flight",
+          "lane": "browser",
+          "name": "The flight",
+          "sub": "a plain script, outside React",
+          "what": "The opening flight and the script that sets the look before the first paint. They start the instant the page loads, so they stay outside the React bundle.",
+          "knows": "The map pictures and the house photo, which it gets only after the link check.",
+          "files": [
+            "frontend/src/flight.ts",
+            "frontend/src/components/Flight.tsx"
+          ]
+        },
+        {
+          "id": "cdn",
+          "lane": "vercel",
+          "wide": true,
+          "name": "The app's code",
+          "sub": "on Vercel's CDN, open without the link",
+          "what": "The built JavaScript and CSS. Anyone who guesses the address can fetch it (agreed). It holds nothing personal.",
+          "knows": "No data, no names, no pictures.",
+          "files": [
+            "frontend/vite.config.ts",
+            "backend/pyproject.toml"
+          ]
+        },
+        {
+          "id": "access",
+          "lane": "vercel",
+          "frame": "django",
+          "name": "Access",
+          "sub": "who is asking?",
+          "what": "The one place that decides whether a request comes from a guest, the host, or nobody. Every other part asks it, and never reads the cookie or the code itself.",
+          "knows": "The two link codes and the signed cookie.",
+          "swap": "One module. Links today. Accounts, another kind of link, or no check at all is a change here alone. A test fails if other code reads the cookie.",
+          "files": [
+            "backend/access/__init__.py"
+          ]
+        },
+        {
+          "id": "api",
+          "lane": "vercel",
+          "frame": "django",
+          "name": "API",
+          "sub": "typed routes",
+          "what": "The typed routes the browser calls: the invitation, a reply, the host's panels. Built with Django Ninja.",
+          "knows": "The shapes of requests and answers. No rules of its own.",
+          "swap": "The contract between the two sides. Its description is generated, and the frontend's types come from it.",
+          "files": [
+            "backend/events/api.py"
+          ]
+        },
+        {
+          "id": "pictures",
+          "lane": "vercel",
+          "frame": "django",
+          "name": "Private pictures",
+          "sub": "house photo, map",
+          "what": "The house photo and the map pictures. Served by Django, only after Access says yes.",
+          "knows": "No address and no house-level coordinates. As ever.",
+          "files": [
+            "backend/events/pages.py",
+            "backend/events/private"
+          ]
+        },
+        {
+          "id": "rules",
+          "lane": "vercel",
+          "frame": "django",
+          "name": "Models, rules",
+          "sub": "Event, Reply, Dish",
+          "what": "The things the app is about and what must hold for them: an Event, a Household's Reply, Questions and Answers, Dishes and the Menu. One dish cannot be claimed twice.",
+          "knows": "Every rule, once. Django's migrations own the tables.",
+          "files": [
+            "backend/events/models.py",
+            "backend/events/replies.py",
+            "backend/events/menu.py"
+          ]
+        },
+        {
+          "id": "ping",
+          "lane": "vercel",
+          "frame": "django",
+          "name": "Daily call",
+          "sub": "keeps the data up",
+          "what": "Vercel calls the app once a day, so that the free database is not paused.",
+          "knows": "One secret, so that nobody else can make the call.",
+          "files": [
+            "backend/vercel.json"
+          ]
+        },
+        {
+          "id": "mailer",
+          "lane": "vercel",
+          "frame": "django",
+          "name": "Email sender",
+          "sub": "emails the host",
+          "what": "Sends the host one email for a new or changed reply, when the switch is on. A failed email never reaches the guest.",
+          "knows": "The mail account's settings.",
+          "files": [
+            "backend/events/mail.py"
+          ]
+        },
+        {
+          "id": "db",
+          "lane": "data",
+          "name": "Postgres",
+          "sub": "today on Supabase, a schema per site",
+          "what": "The database. Supabase is a hosted Postgres, and Django talks to it directly as Postgres, through a login that can reach only its own schema.",
+          "knows": "Replies, the menu, the invited list, the questions. Each table points at its event.",
+          "swap": "One setting: its address. Any Postgres can stand behind it. No code names Supabase.",
+          "files": [
+            "backend/events/migrations"
+          ]
+        },
+        {
+          "id": "smtp",
+          "lane": "data",
+          "kind": "outside",
+          "name": "Mail server",
+          "sub": "the host's own mail account",
+          "what": "The mail account that carries the email to the host.",
+          "knows": "Only the message it is given.",
+          "swap": "Any mail server: it is named by settings. With none, nothing is sent."
+        }
+      ],
+      "wires": [
+        {
+          "from": "guest",
+          "to": "react"
+        },
+        {
+          "from": "host",
+          "to": "react"
+        },
+        {
+          "from": "react",
+          "to": "cdn",
+          "label": "loads its code"
+        },
+        {
+          "from": "react",
+          "to": "access",
+          "label": "requests"
+        },
+        {
+          "from": "react",
+          "to": "umami",
+          "label": "visits"
+        },
+        {
+          "from": "access",
+          "to": "api"
+        },
+        {
+          "from": "api",
+          "to": "rules"
+        },
+        {
+          "from": "rules",
+          "to": "db",
+          "label": "address"
+        },
+        {
+          "from": "flight",
+          "to": "pictures"
+        },
+        {
+          "from": "mailer",
+          "to": "smtp"
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "title": "By design: easy to change, by design",
+      "tone": "easy",
+      "head": [
+        "What",
+        "To swap it"
+      ],
+      "rows": [
+        [
+          "Who may open what",
+          "Change one module. Links today; accounts, another kind of link, or no check at all are the same size of change."
+        ],
+        [
+          "Where the data lives",
+          "Change one setting, the database's address. Any Postgres can stand behind it."
+        ],
+        [
+          "Where it is hosted",
+          "Rewrite the one small place that holds what is special to Vercel. Not tried on another host yet."
+        ],
+        [
+          "Frontend or backend",
+          "Replace either side. They share only the API's description."
+        ],
+        [
+          "Email, analytics",
+          "Leave their settings empty, or point them elsewhere."
+        ]
+      ]
+    },
+    {
+      "title": "By design: not easy, and not promised",
+      "tone": "hard",
+      "head": [
+        "What",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Another backend framework",
+          "Django is the backend, not a part of it: the models, the migrations, the requests. FastAPI in its place is a rewrite of the backend. The frontend would not change."
+        ],
+        [
+          "Another kind of database",
+          "The app leans on what Postgres does well, such as two households claiming one dish at the same instant."
+        ],
+        [
+          "Cloudflare's main product",
+          "It runs JavaScript, with limited Python. Not a natural home for Django. Not tested."
+        ]
+      ],
+      "note": "The rule: a part is made swappable only where something really varies. Every extra joint is code that must be kept working for a swap that may never come."
+    }
+  ]
+}

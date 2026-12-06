@@ -1,0 +1,39 @@
+/* The way to Your invitations, the card's first line for every viewer: as quiet as the maker's line, so the invitation
+   still opens on its own words. It sits in the card's top padding, and its arrow lines up with the words under it. As
+   large as any button on a phone. */
+.way-back {
+  margin: -1.15rem 0 0.2rem -0.5rem;
+  font-size: 0.85rem;
+  color: var(--quiet-text);
+}
+
+.way-back a,
+.way-back button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  min-height: 44px;
+  padding: 0 0.25rem 0 0.5rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* The arrow grows with the words, also with large text. */
+.way-back svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
+.way-back span {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.way-back .error {
+  margin: 0 0 0.5rem 0.5rem;
+}

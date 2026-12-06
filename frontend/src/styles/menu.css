@@ -1,0 +1,415 @@
+/* The Menu panel: a card for each dish, three across, with the dish's picture on a plate. A card has one
+   mark at most: amber is the host's own dish, and a green label names each household that brings it. A card is never
+   narrower than 4.5rem, room for a word such as "potatoes": where a third of the row is less, two across, or one. */
+.menu-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(4.5rem, (100% - 16px) / 3), 1fr));
+  gap: 8px;
+  margin: 0.3rem 0 0.7rem;
+}
+
+/* A group holds its heading, its buttons, and its own cards. */
+.menu-group {
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.menu-group-name {
+  margin: 0.15rem 0 0;
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Under a line, so that the add card and "Other" do not read as a part of the last group. */
+.menu-rest {
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+.menu-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+  min-height: 7rem;
+  padding: 0.6rem 0.3rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  text-align: center;
+  position: relative;
+}
+
+button.menu-card {
+  cursor: pointer;
+}
+
+.menu-card.yours {
+  background: rgba(232, 177, 90, 0.34);
+  border-color: rgba(201, 132, 46, 0.7);
+}
+
+.menu-card.brought {
+  border-color: var(--good);
+}
+
+/* Still on the host's list, and not on the menu guests see. It comes after the marks: a hidden dish of the host's
+   must not look like one that is on the menu. The name stays readable. */
+.menu-card.off-menu {
+  border-style: dashed;
+  border-color: var(--line);
+  background: transparent;
+}
+
+.menu-hidden {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* The dish whose controls are open. */
+.menu-card[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px var(--amber-deep);
+}
+
+/* The ring goes outside the mark of the open dish, not over it, and stays there when the dish opens. */
+.menu-card:focus-visible {
+  outline-offset: 4px;
+}
+
+.menu-card.add {
+  justify-content: center;
+  border: 2px dashed var(--accent-line);
+  background: transparent;
+  color: var(--accent-text);
+}
+
+.menu-plus {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.menu-plate {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  padding: 0.36rem;
+  border-radius: 50%;
+  background: #f0dfc0;
+  box-shadow: 0 0 0 2px #e3d3b4;
+}
+
+.menu-card.off-menu .menu-plate {
+  opacity: 0.45;
+}
+
+.menu-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The small plus on the plate of a dish that several families may bring; the same mark is in the legend. */
+.menu-several,
+.menu-legend .several {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: var(--accent-text);
+  color: var(--card); /* cream on brown, and dark on amber in the dark look */
+  font-size: 0.95rem;
+  line-height: 1.2rem;
+  text-align: center;
+}
+
+/* On the upper right edge of the plate, which is in the middle of the card. */
+.menu-several {
+  position: absolute;
+  top: 0.35rem;
+  left: calc(50% + 0.6rem);
+  box-shadow: 0 0 0 2px var(--field);
+}
+
+.menu-dish {
+  max-width: 100%;
+  font-size: 0.88rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* A mark holds a name on one line: a name wider than the card ends in "…", and the whole name is the mark's title.
+   It keeps its height: a box that clips may shrink to nothing in a column (Safari did, at 320 px). */
+.menu-by {
+  flex: none;
+  max-width: 100%;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: var(--good);
+  color: var(--field);
+  font-size: 0.74rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* On "Other": one family, with what it brings under its name in plain words. */
+.menu-other {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: 100%;
+}
+
+.menu-other + .menu-other {
+  margin-top: 0.25rem;
+}
+
+.menu-what {
+  max-width: 100%;
+  color: var(--accent-text);
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* "yours" is said by the card's colour; the word is there for a screen reader. */
+.menu-yours {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A hidden card has no amber, so the word shows. */
+.menu-card.off-menu .menu-yours {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* What changes the open dish, under its row of cards. */
+.menu-controls {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+  padding: 0.7rem;
+  border: 2px solid var(--amber-deep);
+  border-radius: 14px;
+  background: var(--field);
+}
+
+.menu-controls > label:not(.switch),
+.menu-label {
+  flex: 1 0 100%;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--title-text);
+}
+
+/* Without Edit, under the row of the card that was tapped: each household's whole name, in plain words. It follows its
+   card; while it is open, the cards after it fill the rest of that row first, at three, two, or one to a row. */
+.menu-cards:has(> .menu-names) {
+  grid-auto-flow: row dense;
+}
+
+.menu-names {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 2px solid var(--amber-deep);
+  border-radius: 14px;
+  background: var(--field);
+}
+
+.menu-names .menu-label {
+  margin-bottom: 0.3rem;
+}
+
+.menu-names ul {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-names li {
+  font-size: 0.9rem;
+  line-height: 1.3;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.menu-controls input[type="text"] {
+  flex: 1 0 100%;
+}
+
+.menu-controls .switch {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.menu-controls input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--amber-deep);
+}
+
+.menu-pictures {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  border: none;
+}
+
+.menu-pictures button:not(.menu-follow) {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0.28rem;
+  border: none;
+  border-radius: 50%;
+  background: #f0dfc0;
+  box-shadow: 0 0 0 1px #e3d3b4;
+  cursor: pointer;
+}
+
+.menu-pictures button[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* The ring goes outside the mark of the picked picture, not over it. */
+.menu-pictures button:focus-visible {
+  outline-offset: 4px;
+}
+
+.menu-acts {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.menu-group .menu-acts {
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+
+/* The two arrows of a group wrap to the next line together. */
+.menu-arrows {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.menu-acts .menu-label {
+  flex: none;
+}
+
+.menu-acts button:not(.next),
+.menu-follow {
+  min-width: 2.6rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu-acts .next {
+  margin: 0;
+}
+
+.menu-acts .remove {
+  margin-left: auto;
+  color: var(--bad);
+  border-color: rgba(138, 46, 22, 0.5);
+}
+
+.menu-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.menu-why {
+  flex: 1 0 100%;
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--bad);
+}
+
+.menu-why:empty {
+  display: none;
+}
+
+/* What the marks mean: one row of items, the mark first. On a phone the row wraps between items. */
+.menu-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  list-style: none;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--soft-text);
+}
+
+/* An item wraps its own words only when it is wider than the row by itself (a large text size). */
+.menu-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.menu-legend .mark {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 5px;
+  font-style: normal;
+}
+
+.menu-legend .yours {
+  background: rgba(232, 177, 90, 0.6);
+  border: 1px solid rgba(201, 132, 46, 0.7);
+}
+
+.menu-legend .by {
+  height: 0.8rem;
+  border-radius: 999px;
+  background: var(--good);
+}
+
+.menu-legend .several {
+  border-radius: 50%;
+}
+
+.menu-legend .off {
+  border: 1px dashed var(--soft-text);
+}

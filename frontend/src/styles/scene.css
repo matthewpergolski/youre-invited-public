@@ -1,0 +1,352 @@
+/* A guest who asked for less motion gets none of it. */
+/* ---- Around the card: the house photo, the leaves, the pumpkin, the large turkey. For the eye only. ---- */
+
+/* The picture behind everything, over the whole window: the built-in house photo, or the host's own. It is
+   served behind the link. The page gets `--photo` from the server (`shell.html`), and a change in the page sets it (App.tsx).
+   It is as tall as the window with the browser's bars hidden (`lvh`): on a phone the bars come and go as the
+   page scrolls, and a picture sized to the window as it is would grow and shrink, and move, each time. */
+.bg {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100lvh;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, rgba(196, 112, 42, 0.12) 0%, rgba(120, 52, 18, 0.05) 30%, rgba(0, 0, 0, 0) 55%),
+    var(--photo, url("/api/photo")) var(--frame-at) / cover no-repeat;
+  scale: var(--frame-zoom);
+  transform-origin: var(--frame-at);
+}
+
+/* How the host framed the picture, for this shape of window: a window at least as tall as it is wide is a phone's.
+   The server gives each screen's numbers in the page itself (`picture.framed`), and a change in the page sets them
+   (picture.ts). With none, the picture is in the middle. The picture is laid to just fill the box at that place,
+   then made larger from that same place: whatever the numbers, it covers the whole box, and no gap shows. */
+:root {
+  --frame-at: var(--computer-at, 50% 50%);
+  --frame-zoom: var(--computer-zoom, 1);
+}
+
+@media (orientation: portrait) {
+  :root {
+    --frame-at: var(--phone-at, 50% 50%);
+    --frame-zoom: var(--phone-zoom, 1);
+  }
+}
+
+.leaves {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* One thing that falls: a leaf, a turkey, a pie. Its path and its pace are set on it (Scene.tsx). */
+.leaf {
+  position: absolute;
+  top: -12vh;
+  animation: drift linear infinite;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.25));
+}
+
+.sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  animation:
+    tumble linear infinite,
+    fade linear infinite;
+  animation-duration: inherit;
+  animation-delay: inherit;
+}
+
+/* What a falling thing says sits above it at full strength, so the fall ends only when the words too have left the screen. */
+@keyframes drift {
+  0% {
+    transform: translate3d(0, -8vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--dx), calc(115vh + 3rem), 0);
+  }
+}
+
+/* The thing itself fades as it falls. What it says does not: those are words on the picture. */
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--peak, 0.85);
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes tumble {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(var(--spin));
+  }
+}
+
+/* The pumpkin, in the bottom corner, in front. Its height off the foot and its size are named, so that one that
+   flies can keep clear above it. */
+:root {
+  --corner-foot: 14px;
+  --corner-size: 72px;
+}
+
+.pumpkin {
+  position: fixed;
+  right: 18px;
+  bottom: var(--corner-foot);
+  z-index: 3;
+  width: var(--corner-size);
+  height: var(--corner-size);
+  pointer-events: none;
+  transform-origin: 50% 90%;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+  transition: opacity 0.25s ease;
+  /* The entry holds nothing after it ends (`backwards`, not `both`): a held opacity of 1 would hide the fade. */
+  animation:
+    settle 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) backwards,
+    sway 4.8s ease-in-out 1.15s infinite;
+}
+
+/* A part of the card is over the corner (scene.ts, `stepAside`): the pumpkin stays in its corner and is see-through, and
+   is at full strength again when the card has moved on. The `opacity` property, never `filter: opacity()`: Safari on an
+   iPad kept drawing a filter fade after it was taken off, and draws this one right (iOS Simulator, 2026-11-13). */
+.pumpkin.away {
+  opacity: 0.12;
+}
+
+/* The walking turkey has bumped it. scene.ts puts three classes on, one after the other, and knows the first
+   two drawings by their class's name: "fly" (the pumpkin is lobbed off the screen), "fall" (a new one comes
+   down from the sky), "home" (it sways as before, without the entry of the page's first moment). In the air
+   it is behind the card: it crosses the house, never the form. */
+.pumpkin.fly,
+.pumpkin.fall {
+  z-index: 1;
+}
+
+/* It slides up out of the way of a crosser that walks or rolls, frame by frame as the crosser comes near (scene.ts,
+   `makeRoomWhenNear`), and settles back down once the crosser has gone by. Out of its place it is behind the card, as
+   in a lob: where the card is above its corner, it goes up behind the card, never over the form. */
+.pumpkin.making-room,
+.pumpkin.settling {
+  z-index: 1;
+}
+
+.pumpkin.settling {
+  transition:
+    opacity 0.25s ease,
+    translate 0.5s ease-in-out;
+}
+
+/* A lob, drawn point by point: even across, slower as it rises to near the top of the screen, faster as it
+   comes down and out at the left. (One drawing: a spin and a rise with a pace of its own would turn the rise.) */
+.pumpkin.fly {
+  animation: fly 2.4s linear both;
+}
+
+@keyframes fly {
+  0% {
+    transform: translate(-0vw, 0vh) rotate(-0deg);
+  }
+  12.5% {
+    transform: translate(-15.625vw, -41.2vh) rotate(-112.5deg);
+  }
+  25% {
+    transform: translate(-31.25vw, -70.2vh) rotate(-225deg);
+  }
+  37.5% {
+    transform: translate(-46.875vw, -87.2vh) rotate(-337.5deg);
+  }
+  50% {
+    transform: translate(-62.5vw, -92vh) rotate(-450deg);
+  }
+  62.5% {
+    transform: translate(-78.125vw, -84.7vh) rotate(-562.5deg);
+  }
+  75% {
+    transform: translate(-93.75vw, -65.2vh) rotate(-675deg);
+  }
+  87.5% {
+    transform: translate(-109.375vw, -33.7vh) rotate(-787.5deg);
+  }
+  100% {
+    transform: translate(-125vw, 10vh) rotate(-900deg);
+  }
+}
+
+/* A new pumpkin, from above the screen into the corner: slower as it comes near, rocking a little, with a soft
+   landing. It ends as the sway begins. */
+.pumpkin.fall {
+  animation: fall 2.8s linear both;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-115vh) rotate(-16deg);
+  }
+  30% {
+    transform: translateY(-70vh) rotate(12deg);
+  }
+  55% {
+    transform: translateY(-35vh) rotate(-9deg);
+  }
+  78% {
+    transform: translateY(-10vh) rotate(6deg);
+  }
+  92% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  96% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+  100% {
+    transform: translateY(0) rotate(-2.5deg);
+  }
+}
+
+.pumpkin.home {
+  animation: sway 4.8s ease-in-out infinite;
+}
+
+@keyframes settle {
+  0% {
+    transform: translateY(-36px) rotate(-12deg);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(4px) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+/* The large turkey that walks across the bottom of the window. */
+.strutter {
+  position: fixed;
+  left: 0;
+  bottom: 6px;
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  pointer-events: none;
+  transform: translateX(var(--start, -180px));
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+}
+
+/* Santa's sleigh is wider than a turkey: it starts further off the left edge. */
+.strutter.wide {
+  --start: -340px;
+  width: 300px;
+  height: 90px;
+}
+
+/* The angel flies: over the ground, and it floats where a turkey waddles. It never bumps the corner, so it keeps clear
+   above it, also on a short screen: the corner is in front, and it would seem to fly behind it. */
+.strutter.flies {
+  bottom: max(14vh, calc(var(--corner-foot) + var(--corner-size) + 10px));
+}
+
+.strutter .speech {
+  font-size: 0.95rem;
+}
+
+.strutter-turkey {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 90%;
+}
+
+.go {
+  animation: strut 9s linear both;
+}
+
+.go .strutter-turkey {
+  animation: waddle 0.5s ease-in-out infinite;
+}
+
+.go.flies .strutter-turkey {
+  animation: float 1.8s ease-in-out infinite;
+}
+
+/* A crosser that glides (Santa's sleigh over the snow) rises and falls a little, where the others rock from side to
+   side. */
+.go.glides .strutter-turkey {
+  animation: glide 0.9s ease-in-out infinite;
+}
+
+/* One that rolls (the retirement deckchair) keeps its wheels on the ground: it does not rock. */
+.go.rolls .strutter-turkey {
+  animation: none;
+}
+
+@keyframes glide {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes strut {
+  from {
+    transform: translateX(var(--start, -180px));
+  }
+  to {
+    transform: translateX(calc(100vw + 60px));
+  }
+}
+
+@keyframes waddle {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-5px);
+  }
+}
+
+@media (max-width: 420px) {
+  :root {
+    --corner-foot: 10px;
+    --corner-size: 58px;
+  }
+
+  .pumpkin {
+    right: 10px;
+  }
+
+  .strutter {
+    width: 84px;
+    height: 84px;
+  }
+}

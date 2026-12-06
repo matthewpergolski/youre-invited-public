@@ -1,0 +1,193 @@
+/* ---- The picture behind the card, in the Event panel: the one in use, and the editor of a chosen one. ---- */
+
+/* The picture's part of its open row: the buttons, and the editor under them, in the row's whole width. */
+.event-picture {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+/* A small view at the end of the Picture row, in the shape of the built-in picture. A picture of another
+   shape shows its middle. */
+.event-picture-now {
+  flex: none;
+  width: 3.4rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  object-fit: cover;
+  background: var(--night);
+}
+
+.event-picture-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.picture-editor .event-picture-buttons {
+  margin: 0.6rem 0;
+}
+
+.event-picture-buttons .change-reply {
+  margin-top: 0;
+}
+
+.picture-editor {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* The picture as it will be sent, with the spots over it at their places. */
+.picture-whole {
+  position: relative;
+  line-height: 0;
+}
+
+.picture-whole canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* A hidden spot: a box that a finger or the mouse moves. The page does not scroll under a finger on it. */
+.spot {
+  position: absolute;
+  padding: 0;
+  border: none;
+  /* Its edge is drawn outside the box, so that all of the painted spot can be seen, however small it is. */
+  outline: 2px dashed #fff;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.45);
+  background: transparent;
+  cursor: move;
+  touch-action: none;
+}
+
+/* Over any picture: the dashes close into a solid white line, with the spot's dark edge still around it. */
+.spot:focus-visible {
+  outline: 3px solid #fff;
+}
+
+/* The corner that sizes it: outside the box, and large enough for a finger. */
+.spot-corner {
+  position: absolute;
+  right: -26px;
+  bottom: -26px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.6);
+  background: #fff;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.picture-frames {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 0.7rem 0 0.2rem;
+}
+
+/* The two frames share the row's width, with their controls under them: on a narrow phone each frame gets
+   smaller, in its shape. */
+.picture-frames figure {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+/* A frame, with the button over it that a finger, the mouse, or the arrow keys move the picture by. The page does not
+   scroll under a finger on it. */
+.picture-frame {
+  position: relative;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.picture-frames canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.frame-mover {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.frame-mover:active {
+  cursor: grabbing;
+}
+
+.frame-mover:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* Zoom and Reset under each frame, each as large as a finger. The slider has the frame's whole width. */
+.frame-zoom {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+}
+
+.frame-zoom input {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--amber-deep);
+}
+
+.picture-frames .frame-reset {
+  min-width: 44px;
+  min-height: 44px;
+  margin-top: 0;
+  text-align: left;
+}
+
+/* After a move by key, where the picture is now: for a screen reader. */
+.frame-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.picture-frames figcaption {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--soft-text);
+}
+
+.picture-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.picture-switch input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--amber-deep);
+}
+
+.picture-reminder {
+  margin: 0.7rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: var(--field);
+  border: 1px solid var(--line);
+}

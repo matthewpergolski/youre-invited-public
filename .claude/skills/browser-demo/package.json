@@ -1,0 +1,8 @@
+{
+  "name": "browser-demo-skill",
+  "private": true,
+  "description": "What the browser-demo skill needs when the repo it is copied into has no browser library of its own.",
+  "dependencies": {
+    "puppeteer-core": "^25.12.0"
+  }
+}

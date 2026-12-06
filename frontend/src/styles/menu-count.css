@@ -1,0 +1,29 @@
+/* The line under the menu's title is there always, for a screen reader; with no words it takes no room. */
+.menu-hint:empty {
+  margin: 0;
+}
+
+/* Beside the menu's title: how many dishes nobody brings yet. Small enough that the title, the count, and Edit share
+   one line on a phone, and Edit stays where it is in every panel. While Edit is on, or when every dish has a home, it
+   is plain italic words. */
+.open-count {
+  margin-left: 0.4rem;
+  font-size: 0.86rem;
+  letter-spacing: 0;
+  text-transform: none;
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+/* While there is a dish to find, the count is a switch: a tap shows only the open ones. It wears the look of every
+   word that is a button (.open-all, .still-to-reply): upright, underlined, in the accent colour. While it is on, its
+   words are "Show all dishes" (MenuPanel.tsx): bold words would be wider, and push the count under the title on a phone. */
+button.open-count {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-style: normal;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -1,0 +1,62 @@
+.host-panel {
+  /* A panel's name is one word on one line: the row is laid out so that it has the room. */
+  white-space: nowrap;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(246, 239, 226, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* A panel's button is filled exactly while its panel is open. */
+.host-panel[aria-expanded="true"] {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--on-amber);
+}
+
+/* A card that is narrower than its five buttons side by side (a phone): two rows, three over two, each button
+   as wide as its share of the row. Where a name needs more than a third of the row (a large text size), fewer to a
+   row, down to one. */
+@media (max-width: 560px) {
+  .hostbar {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .hostbar strong {
+    flex: 1 1 100%;
+  }
+
+  .host-panel {
+    flex: 1 1 30%;
+  }
+}
+
+/* Only a real pointer hovers. On a phone a hover style stays after a tap and looks like a selection. */
+@media (hover: hover) {
+  .host-panel:not([aria-expanded="true"]):hover {
+    background: rgba(246, 239, 226, 0.14);
+  }
+}
+
+.hostpanel {
+  margin-bottom: 1.3rem;
+  padding: 0.9rem min(0.9rem, 14.4px) 0.7rem;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.hostpanel p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+/* 16px at least: an iPhone zooms the page in when a box with smaller text is tapped. */
+.hostpanel input[type="text"],
+.hostpanel input[type="email"] {
+  font-size: 1rem;
+}

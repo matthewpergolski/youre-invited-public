@@ -1,0 +1,8 @@
+{
+  "speaks": "mlx-community/chatterbox-turbo-4bit",
+  "revisions": {
+    "mlx-community/chatterbox-turbo-4bit": "c63817725071d7b5269c7b558772d6e8cbf59cec",
+    "mlx-community/S3TokenizerV2": "e0c9886f0e1c35ae85b1f27277416fb19fc72bec"
+  },
+  "about": "The model that speaks, and the one it needs. Each at the revision that was listened to. To take a newer one on purpose: change its revision here, make a recording, and listen to it."
+}

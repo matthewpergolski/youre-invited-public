@@ -1,0 +1,90 @@
+/* The list of households, and the Edit button that shows what changes it. A panel's title has Edit at the end of its
+   row. Where the title would have less than 8 of its letters' widths beside Edit (a large text size), Edit goes under
+   it, at the end. */
+.households-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.9rem;
+}
+
+/* In Menu and Questions that row is the first thing in the panel: it starts where a panel's first line starts. */
+.hostpanel > .households-head:first-child {
+  margin-top: 0;
+}
+
+.edit {
+  /* The button keeps its shape beside a long title: the title wraps, the button does not. */
+  flex: none;
+  white-space: nowrap;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.households-head > .links-title {
+  flex: 1 1 8em;
+}
+
+.households-head > .edit {
+  margin-left: auto;
+}
+
+/* In Replies, Open all (or Close all) and Edit sit side by side. On a phone (under 700 px) they have the row under the
+   title, at its end, so the title keeps one line; on desktop they are at the end of the title's row. Where the two do
+   not fit side by side (large text), Edit goes under Open all, at the end. Each is 44 px high, as a finger needs. */
+.list-actions {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  max-width: 100%;
+}
+
+.list-actions > button {
+  min-height: 44px;
+}
+
+/* With no Open all (no reply yet, or one guest), Edit alone has room beside the title, as in Menu and Questions. */
+.list-actions:not(:has(> .open-all)) {
+  flex: none;
+  margin-left: auto;
+}
+
+@media (min-width: 700px) {
+  .list-actions {
+    flex: none;
+    margin-left: auto;
+  }
+}
+
+/* Room under the Replies head, as Questions has under its own: Edit is drawn 44 px high, and its edge never touches the
+   first row's. */
+.households-head:has(> .list-actions) {
+  margin-bottom: 0.6rem;
+}
+
+/* The Event panel's "Try changes", on a line of its own under the panel's head. */
+/* A row of the Event panel whose draft differs from the event in use. */
+.event-changed {
+  color: var(--accent-text);
+}
+
+/* While the draft has changes, the Event panel says so under its head, as the line over the card does. */
+.trying-note {
+  margin: 0.6rem 0 0;
+}
+
+.edit[aria-pressed="true"] {
+  background: var(--badge);
+  border-color: var(--badge);
+  color: var(--badge-text);
+}
