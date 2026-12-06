@@ -93,7 +93,7 @@ class InvitationsTest(AtAKnownTime):
                 "ready": True,
                 "share": {
                     "link": f"http://testserver/?k={CODE}",
-                    "message": {"subject": "Harvest Supper", "text": "You're invited to Harvest Supper at the Alder home in Maple Grove on Friday, October 3, 2031, at 6 pm Central. Kindly reply here by September 20:"},
+                    "message": {"subject": "Harvest Supper", "text": "You're invited to Harvest Supper at the Alder home in Cane Creek on Friday, October 3, 2031, at 6 pm Central. Kindly reply here by September 20:"},
                 },
                 "replied": 0,
                 "people": 0,
@@ -323,7 +323,7 @@ class InvitationsTest(AtAKnownTime):
         self.assertEqual((new.reply_by, new.last_day), (datetime.date(2031, 6, 22), datetime.date(2031, 6, 29)))
         self.assertEqual((new.mail_hour, new.mail_count), (None, 0))
         self.assertEqual(new.email_replies, True)
-        self.assertEqual((new.host_name, new.host_household, new.host_headcount, new.place_line), ("Ann Alder", "Alder", 3, "At the Alder home in Maple Grove."))
+        self.assertEqual((new.host_name, new.host_household, new.host_headcount, new.place_line), ("Ann Alder", "Alder", 3, "At the Alder home in Cane Creek."))
         self.assertEqual((new.town, new.town_says, new.town_lat, new.town_lon, new.time_zone, new.theme), ("2700144", "Maple Grove, Minnesota", 45.072, -93.455, "America/Chicago", "thanksgiving"))
         self.assertEqual(new.replies.count(), 0)
         self.assertEqual(new.invited.count(), 0)

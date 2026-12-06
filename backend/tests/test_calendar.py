@@ -36,7 +36,7 @@ class CalendarTest(AtAKnownTime):
         self.assertIn("SUMMARY:Harvest Supper", lines)
         self.assertEqual(lines.count("BEGIN:VEVENT"), lines.count("END:VEVENT"))
         location = next(line for line in lines if line.startswith("LOCATION:"))
-        self.assertEqual(location, "LOCATION:At the Alder home in Maple Grove")
+        self.assertEqual(location, "LOCATION:At the Alder home in Cane Creek")
         self.assertFalse(any(ch.isdigit() for ch in location))
 
     def test_the_entry_has_one_alarm_the_day_before_its_start(self):
@@ -112,7 +112,7 @@ class CalendarTest(AtAKnownTime):
 
     def test_the_google_link_holds_the_same_times_and_place(self):
         asked = parse_qs(urlparse(calendar.google(an_event())).query)
-        self.assertEqual(asked, {"action": ["TEMPLATE"], "text": ["Harvest Supper"], "dates": ["20311003T230000Z/20311004T020000Z"], "location": ["At the Alder home in Maple Grove"]})
+        self.assertEqual(asked, {"action": ["TEMPLATE"], "text": ["Harvest Supper"], "dates": ["20311003T230000Z/20311004T020000Z"], "location": ["At the Alder home in Cane Creek"]})
 
 
 def _unfolded(text: str) -> list[str]:

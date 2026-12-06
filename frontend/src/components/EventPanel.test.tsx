@@ -133,7 +133,7 @@ test("the panel shows the event as rows, in the words a guest reads", () => {
   expect(rows()).toEqual([
     ["Name", "Harvest Supper"],
     ["When", "Friday, October 3, 2031, at 6 pm Central"],
-    ["Where", "At the Alder home in Maple Grove."],
+    ["Where", "At the Alder home in Cane Creek."],
     ["Place on the map", "Decatur, Alabama"],
     ["Host", "Ann Alder"],
     ["Host's family name", "Alder"],

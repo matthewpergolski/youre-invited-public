@@ -5,7 +5,7 @@ import { aFreshEvent } from "./fresh";
 const LOCKED = "This invitation opens from its link. Open the host's message and tap the link again. If it still does not open, ask the host for yours.";
 // A link whose code opens no invitation (spec 2026-11-24-hide-and-delete, item 8).
 const OPENS_NOTHING = "This link does not open an invitation now. It may be closed, or part of the link may be missing. Open the link from the host's message again, or ask the host for yours.";
-const CARD = ["You're invited", "Harvest Supper", "Friday, October 3, 2031, at 6 pm Central", "At the Alder home in Maple Grove.", "Kindly reply by September 20."];
+const CARD = ["You're invited", "Harvest Supper", "Friday, October 3, 2031, at 6 pm Central", "At the Alder home in Cane Creek.", "Kindly reply by September 20."];
 
 test.beforeEach(aFreshEvent);
 
@@ -70,7 +70,7 @@ test("the app's code is reachable without the link, and holds nothing of the eve
     const got = await stranger.get(file);
     expect(got.status(), file).toBe(200);
     const text = await got.text();
-    for (const word of ["Harvest Supper", "Alder", "Maple Grove", GUEST_CODE]) expect(text.includes(word), `${word} in ${file}`).toBe(false);
+    for (const word of ["Harvest Supper", "Alder", "Cane Creek", GUEST_CODE]) expect(text.includes(word), `${word} in ${file}`).toBe(false);
   }
   await stranger.dispose();
 });

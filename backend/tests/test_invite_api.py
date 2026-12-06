@@ -27,7 +27,7 @@ class InviteRouteTest(AtAKnownTime):
             {
                 "name": "Harvest Supper",
                 "when_line": "Friday, October 3, 2031, at 6 pm Central",
-                "place_line": "At the Alder home in Maple Grove.",
+                "place_line": "At the Alder home in Cane Creek.",
                 "reply_line": "Kindly reply by September 20.",
                 # The same day, for the days left to reply that the page counts.
                 "reply_by": "2031-09-20",

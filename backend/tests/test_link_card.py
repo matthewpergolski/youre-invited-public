@@ -40,7 +40,7 @@ class LinkCardTest(AtAKnownTime):
         an_event(
             name="Harvest Supper",
             theme="christmas-santa",
-            place_line="At the Alder home in Maple Grove.",
+            place_line="At the Alder home in Cane Creek.",
             host_name="Rowan Alder",
             host_household="Alder",
             starts_at=datetime.datetime(2031, 10, 4, 3, 0, tzinfo=datetime.UTC),
@@ -76,7 +76,7 @@ class LinkCardTest(AtAKnownTime):
         self.assertIn('<script>location.replace("/");</script>', text)
         self.assertNotIn('http-equiv="refresh"', text)
         self.assertEqual(answer["Cache-Control"], "no-store")
-        for private in (CODE, HOST, "Maple Grove", "Rowan", "Alder"):
+        for private in (CODE, HOST, "Cane Creek", "Rowan", "Alder"):
             self.assertNotIn(private, text, private)
         self.assertEqual(browser.get("/api/invite").json()["event"]["name"], "Harvest Supper")
 

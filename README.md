@@ -80,9 +80,9 @@ Anyone who has the host link is the host. To take it back, change `HOST_CODE` an
 ## The example event
 
 The site is set up for one gathering at a time. The one in the repo is made up: Harvest Supper, at the Alder home in
-Maple Grove, on Friday, October 3, 2031, at 6 pm Central (`backend/events/fixtures/harvest_supper.json`). Replies are
-asked for by September 20. The invite closes itself after October 4, 2031. The flight lands on Decatur, Alabama, the
-built-in town, until the host picks another in the Event panel.
+Cane Creek, on Friday, October 3, 2031, at 6 pm Central (`backend/events/fixtures/harvest_supper.json`). Replies are
+asked for by September 20. The invite closes itself after October 4, 2031. Cane Creek is made up; the flight lands on
+Decatur, Alabama, the built-in town, until the host picks another in the Event panel.
 
 What names the event, and where:
 

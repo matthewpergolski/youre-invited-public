@@ -4,7 +4,7 @@ import type { Calendar, Dish, Event, Host, HostQuestion, Household, Invite, Ques
 export const supper: Event = {
   name: "Harvest Supper",
   when_line: "Friday, October 3, 2031, at 6 pm Central",
-  place_line: "At the Alder home in Maple Grove.",
+  place_line: "At the Alder home in Cane Creek.",
   reply_line: "Kindly reply by September 20.",
   reply_by: "2031-09-20",
   starts_at: "2031-10-03T23:00:00Z",
@@ -165,7 +165,7 @@ export function aHost(change: Partial<Host> = {}): Host {
         { name: "America/Denver", says: "Mountain" },
         { name: "America/Los_Angeles", says: "Pacific" },
       ],
-      place_line: "At the Alder home in Maple Grove.",
+      place_line: "At the Alder home in Cane Creek.",
       town: "0120104",
       town_says: "Decatur, Alabama",
       map: "ready",
@@ -213,7 +213,7 @@ export function aHost(change: Partial<Host> = {}): Host {
     },
     message: {
       subject: "Harvest Supper",
-      text: "You're invited to Harvest Supper at the Alder home in Maple Grove on Friday, October 3, 2031, at 6 pm Central. Kindly reply here by September 20:",
+      text: "You're invited to Harvest Supper at the Alder home in Cane Creek on Friday, October 3, 2031, at 6 pm Central. Kindly reply here by September 20:",
     },
     site: "local",
     version: "v0.1.0 \u00b7 local",

@@ -146,7 +146,7 @@ demo(
       await page.getByRole("button", { name: panel, exact: true }).click();
       await say(`The ${panel} panel.`);
     }
-    await expect(page.locator(".hostpanel")).toContainText("Maple Grove, Anywhere");
+    await expect(page.locator(".hostpanel")).toContainText("Cane Creek, Anywhere");
     await page.getByRole("button", { name: "Replies", exact: true }).click();
     await expect(page.locator(".hostpanel")).toContainText("Birch");
     await say("The Replies panel again.");

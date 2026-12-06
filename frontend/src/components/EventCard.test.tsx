@@ -14,7 +14,7 @@ test("the card says what the event is, when, where, and when to reply by", () =>
   expect(screen.getByText("You're invited")).toBeTruthy();
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Harvest Supper");
   expect(screen.getByText("Friday, October 3, 2031, at 6 pm Central")).toBeTruthy();
-  expect(screen.getByText("At the Alder home in Maple Grove.")).toBeTruthy();
+  expect(screen.getByText("At the Alder home in Cane Creek.")).toBeTruthy();
   expect(screen.getByText("Kindly reply by September 20.")).toBeTruthy();
 });
 

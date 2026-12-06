@@ -110,7 +110,7 @@ test("a new invitation from a theme's checklist: leave a dish out, fill it in, a
 
   // Each box goes into the draft by itself, whichever comes first, and Save takes them all.
   await startEditing(page);
-  await fillRow(page, "Where", "Where", "At the Alder home in Maple Grove.");
+  await fillRow(page, "Where", "Where", "At the Alder home in Cane Creek.");
   await fillRow(page, "Name", "Name", "Christmas Eve");
   await fillRow(page, "Host", "Host", "Ann Alder");
   await fillRow(page, "Host's family name", "Host's family name", "Alder");
@@ -185,8 +185,8 @@ test("a tab that another tab moved the selection under writes nothing, says so, 
   await expect(page.locator(".host-title")).toHaveText("Host mode · Christmas Eve");
   await expect(page.getByRole("button", { name: "Delete the Birch reply" })).toBeVisible();
 
-  expect(await holds(browser, baseURL, "Harvest Supper")).toEqual({ replied: 1, name: "Harvest Supper", place: "At the Alder home in Maple Grove." });
-  expect(await holds(browser, baseURL, "Christmas Eve")).toEqual({ replied: 1, name: "Christmas Eve", place: "At the Alder home in Maple Grove." });
+  expect(await holds(browser, baseURL, "Harvest Supper")).toEqual({ replied: 1, name: "Harvest Supper", place: "At the Alder home in Cane Creek." });
+  expect(await holds(browser, baseURL, "Christmas Eve")).toEqual({ replied: 1, name: "Christmas Eve", place: "At the Alder home in Cane Creek." });
 
   // The way back: the list, then the same invitation. The page loads again, with the draft.
   await page.locator(".way-back").getByRole("button", { name: "Your invitations" }).click();
@@ -197,7 +197,7 @@ test("a tab that another tab moved the selection under writes nothing, says so, 
   await saveLine(page).getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByText("Saved. Guests see these changes at their next visit.")).toBeVisible();
   expect(await holds(browser, baseURL, "Christmas Eve")).toEqual({ replied: 1, name: "Christmas Eve", place: "At the Birch barn." });
-  expect((await holds(browser, baseURL, "Harvest Supper")).place).toBe("At the Alder home in Maple Grove.");
+  expect((await holds(browser, baseURL, "Harvest Supper")).place).toBe("At the Alder home in Cane Creek.");
   // Tab B now shows what is no longer selected, and is refused in its turn.
   await panelButton(tabB, "Replies").click();
   tabB.once("dialog", (dialog) => dialog.accept());
@@ -229,8 +229,8 @@ test("a Save that waits for a change while another tab switches writes to neithe
   await openAsHost(tabB);
   letGo();
   await expect(saveLine(page).getByRole("alert")).toContainText("Nothing was saved.");
-  expect(await holds(browser, baseURL, "Harvest Supper")).toEqual({ replied: 0, name: "Harvest Supper", place: "At the Alder home in Maple Grove." });
-  expect(await holds(browser, baseURL, "Christmas Eve")).toEqual({ replied: 0, name: "Christmas Eve", place: "At the Alder home in Maple Grove." });
+  expect(await holds(browser, baseURL, "Harvest Supper")).toEqual({ replied: 0, name: "Harvest Supper", place: "At the Alder home in Cane Creek." });
+  expect(await holds(browser, baseURL, "Christmas Eve")).toEqual({ replied: 0, name: "Christmas Eve", place: "At the Alder home in Cane Creek." });
 });
 
 test("the host link always opens on the list, and a selection ends with it", async ({ page }) => {

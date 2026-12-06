@@ -110,7 +110,7 @@ test("Links only sends: the message with the guest link, this site's admin link,
   await page.getByRole("button", { name: "Links", exact: true }).click();
   const origin = new URL(page.url()).origin;
   const guestLink = `${origin}/?k=${GUEST_CODE}`;
-  const words = "You're invited to Harvest Supper at the Alder home in Maple Grove on Friday, October 3, 2031, at 6 pm Central. Kindly reply here by September 20:";
+  const words = "You're invited to Harvest Supper at the Alder home in Cane Creek on Friday, October 3, 2031, at 6 pm Central. Kindly reply here by September 20:";
   const message = `${words} ${guestLink}`;
   // The message on the screen shows the guest link masked. What it sends holds the whole link.
   await expect(page.locator(".send-text")).toHaveText(`${words} ${new URL(origin).host}/?k=••••`);

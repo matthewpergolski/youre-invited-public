@@ -28,7 +28,7 @@ def reply_line(reply_by: datetime.date) -> str:
 def send_text(event) -> str:
     """The message the host sends to guests, in full sentences. The guest link goes after it.
 
-    "You're invited to Harvest Supper at the Alder home in Maple Grove on Friday, October 3, 2031, at 6 pm
+    "You're invited to Harvest Supper at the Alder home in Cane Creek on Friday, October 3, 2031, at 6 pm
     Central. Kindly reply here by September 20:"
     """
     when = when_line(event.starts_at, event.time_zone)
@@ -36,7 +36,7 @@ def send_text(event) -> str:
     reply = f"Kindly reply here by {event.reply_by:%B} {event.reply_by.day}:"
     place = event.place_line.strip().rstrip(".")
     if place.lower().startswith(("at ", "in ", "on ")):
-        # A place line such as "At the Alder home in Maple Grove." goes into the sentence.
+        # A place line such as "At the Alder home in Cane Creek." goes into the sentence.
         return f"You're invited to {event.name} {place[0].lower()}{place[1:]} on {when}. {reply}"
     # Any other words for the place would break that sentence: they keep a line of their own.
     return f"You're invited to {event.name} on {when}. {event.place_line} {reply}"

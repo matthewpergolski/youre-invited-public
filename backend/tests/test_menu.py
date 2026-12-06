@@ -38,7 +38,7 @@ AN_OLD_EVENT = {
     "name": "Harvest Supper",
     "starts_at": datetime.datetime(2999, 10, 3, 23, 0, tzinfo=datetime.UTC),
     "time_zone": "America/Chicago",
-    "place_line": "At the Alder home in Maple Grove.",
+    "place_line": "At the Alder home in Cane Creek.",
     "host_name": "Ann Alder",
     "host_household": "Alder",
     "reply_by": datetime.date(2999, 9, 20),

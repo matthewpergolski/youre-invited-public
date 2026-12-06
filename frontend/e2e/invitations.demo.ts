@@ -33,7 +33,7 @@ demo(
     await expect(title).toHaveText("Host mode · New invitation");
     await panel("Event").click();
 
-    const where = page.getByText("At the Alder home in Maple Grove.").first();
+    const where = page.getByText("At the Alder home in Cane Creek.").first();
     await say("It keeps the place and the host. The name is empty, and the dates are a placeholder.", where);
 
     await say("The menu and the questions stay too.", panel("Menu"));

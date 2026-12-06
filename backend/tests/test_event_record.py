@@ -25,7 +25,7 @@ AS_IT_IS = {
     "day": "2031-10-03",
     "time": "18:00",
     "time_zone": "America/Chicago",
-    "place_line": "At the Alder home in Maple Grove.",
+    "place_line": "At the Alder home in Cane Creek.",
     "host_name": "Ann Alder",
     "host_household": "Alder",
     "reply_by": "2031-09-20",

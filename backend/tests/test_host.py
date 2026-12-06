@@ -176,7 +176,7 @@ class HostModeTest(AtAKnownTime):
     def test_the_message_to_send_says_what_where_when_and_by_when_in_full_sentences_and_holds_no_link(self):
         self.assertEqual(
             self.view()["message"],
-            {"subject": "Harvest Supper", "text": "You're invited to Harvest Supper at the Alder home in Maple Grove on Friday, October 3, 2031, at 6 pm Central. Kindly reply here by September 20:"},
+            {"subject": "Harvest Supper", "text": "You're invited to Harvest Supper at the Alder home in Cane Creek on Friday, October 3, 2031, at 6 pm Central. Kindly reply here by September 20:"},
         )
 
     def test_a_place_that_does_not_fit_the_sentence_keeps_a_line_of_its_own(self):

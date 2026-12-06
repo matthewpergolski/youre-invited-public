@@ -6,14 +6,14 @@
       "name": "Harvest Supper",
       "starts_at": "2031-10-03T23:00:00Z",
       "time_zone": "America/Chicago",
-      "place_line": "At the Alder home in Maple Grove.",
+      "place_line": "At the Alder home in Cane Creek.",
       "host_name": "Ann Alder",
       "host_household": "Alder",
       "reply_by": "2031-09-20",
       "last_day": "2031-10-04",
       "guest_code": "made-up-code-for-the-browser-tests",
       "town": "0000000",
-      "town_says": "Maple Grove, Anywhere",
+      "town_says": "Cane Creek, Anywhere",
       "town_lat": 45.0,
       "town_lon": -90.0
     }
